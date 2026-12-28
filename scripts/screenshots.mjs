@@ -109,17 +109,39 @@ async function capture() {
     });
     page.setDefaultTimeout(7500);
     let cookie = "";
-    // Forward local GETs through Node, which trusts only the generated certificate for this demo.
+    // Forward local requests through Node, which trusts only the generated certificate for this demo.
     await page.route("**/*", async (route) => {
       const request = route.request(),
         url = new URL(request.url());
       if (
-        request.method() !== "GET" ||
+        (request.method() !== "GET" &&
+          !(
+            request.method() === "POST" &&
+            ["/poc/new/indicators", "/poc/new"].includes(url.pathname)
+          )) ||
         url.origin !== origin ||
         !url.pathname.startsWith("/poc/")
       )
         return route.abort();
-      const res = await fetch(url, { headers: { cookie }, redirect: "manual" });
+      let res = await fetch(url, {
+        method: request.method(),
+        headers: {
+          cookie,
+          origin,
+          "content-type":
+            request.headers()["content-type"] ||
+            "application/x-www-form-urlencoded",
+        },
+        body: request.postDataBuffer() || undefined,
+        redirect: "manual",
+      });
+      if (res.status === 303) {
+        assert.equal(res.headers.get("location"), "/poc/cases/84");
+        res = await fetch(origin + "/poc/cases/84", {
+          headers: { cookie },
+          redirect: "manual",
+        });
+      }
       await route.fulfill({
         status: res.status,
         contentType:
@@ -168,6 +190,48 @@ async function capture() {
         assert.ok(
           await page.evaluate(() => document.fonts.check("16px Roboto")),
         );
+        if (url === "/new" && user?.startsWith("kund")) {
+          assert.equal(await page.locator("[name=cid]").count(), 0);
+          await page.selectOption("[name=team]", "TI");
+          await page.fill(
+            "[name=title]",
+            "Nya DNS-uppslag från en arbetsstation",
+          );
+          await page.fill(
+            "[name=description]",
+            "Klienten anslöt till 192.0.2.44 och dns-test.example. Adressen 192.0.2.90 tillhör vår testmiljö.",
+          );
+          const row = page
+            .locator("#suggestions .line")
+            .filter({ hasText: "192.0.2.90" });
+          await row.locator("button").click();
+          await row.locator("button").click();
+          await row.locator("button").click();
+          await page.fill("[name=manual]", "2001:db8::8");
+          await page.check("[name=copy][value=las01]");
+          await page.check("[name=group][value=IRT]");
+          await page.fill("[name=external]", "kontakt@example.org");
+          await page.selectOption("[name=tlp]", "TLP:AMBER");
+          await page.fill("[name=technique]", "T1071.004");
+          await page.locator("#intake [type=submit]:enabled").waitFor();
+          assert.equal(await page.locator("#suggestions .omitted").count(), 1);
+          assert.ok(
+            await page.locator("#intake").evaluate((el) => el.reportValidity()),
+          );
+          await page.locator("[name=technique]").blur();
+          assert.ok(
+            await page.evaluate(
+              () => document.documentElement.scrollWidth <= innerWidth,
+            ),
+          );
+        }
+        if (id === "copied")
+          assert.match(
+            await page.locator("main").innerText(),
+            /Kopia av ärende/,
+          );
+        if (id === "reply")
+          assert.equal(await page.locator("select[name=mode]").count(), 0);
         for (const selector of options.open || [])
           await page.locator(selector).first().click();
         if (options.focus)
@@ -175,7 +239,7 @@ async function capture() {
             .locator(options.focus)
             .first()
             .evaluate((el) => el.scrollIntoView({ block: "start" }));
-        if (options.full || (!options.focus && !mobile))
+        if (options.full || url === "/new" || (!options.focus && !mobile))
           await page.evaluate(() => window.scrollTo(0, 0));
         const visible = await page.locator("body").innerText();
         assert.ok(!Object.values(accounts).some((p) => visible.includes(p)));
@@ -214,6 +278,14 @@ async function capture() {
             animations: "disabled",
             fullPage: options.full || false,
           });
+        if (id === "new") {
+          await page.click("#intake [type=submit]");
+          await page.waitForSelector("#ioc");
+          const indicators = await page.locator("#ioc").innerText();
+          assert.match(indicators, /2001:db8::8/);
+          assert.match(indicators, /192.0.2.44/);
+          assert.doesNotMatch(indicators, /192.0.2.90/);
+        }
         gallery.push(
           "### " + title,
           "",
@@ -253,9 +325,41 @@ const sections = [
       [
         "new",
         "Rapportera en händelse",
-        "En kund rapporterar en observation till SOC. Organisationen hämtas från inloggningen.",
+        "Kunden väljer TI, lägger till kopior, taggar IRT och tar bort en felträff. Organisationen hämtas från inloggningen.",
         "kund01",
         "/new",
+        { full: true },
+      ],
+      [
+        "classified",
+        "Klassning på ärendet",
+        "TLP och MITRE ATT&CK syns i ärendehuvudet. Godkända indikatorer finns i IoC-listan.",
+        "kund01",
+        "/cases/84",
+        { full: true },
+      ],
+      [
+        "tags",
+        "Taggar och kopior",
+        "Här kan en handläggare lägga till fler personer och grupper efter registreringen.",
+        "irt",
+        "/cases/84",
+        { open: ["#tags summary"], panel: "#tags" },
+      ],
+      [
+        "copied",
+        "Notis till kopiemottagare",
+        "Kundens andra konto får en länk i sin egen notislista.",
+        "las01",
+        "/alerts",
+      ],
+      [
+        "reply",
+        "Kundens svar",
+        "Kunden skriver sitt svar direkt i dialogen.",
+        "kund01",
+        "/cases/84",
+        { panel: "#dialog" },
       ],
       [
         "cases",
@@ -582,6 +686,14 @@ const sections = [
   [
     "Mobilvy",
     [
+      [
+        "mobile-new",
+        "Skapa ärende på mobil",
+        "Formuläret staplas i en kolumn på en smal skärm.",
+        "kund01",
+        "/new",
+        { mobile: true },
+      ],
       [
         "mobile-customers",
         "Kundkort på mobil",

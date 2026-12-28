@@ -71,8 +71,13 @@ if (!h.includes("Vi har tagit emot rapporten. IRT"))
   });
 if (!h.includes("Skicka inga"))
   await k(path + "/post", {
-    mode: "OpenPGP",
+    mode: "Portal",
     body: "Skicka inga uppgifter utanför övningsmiljön. Vi kan bekräfta att det gäller klient 14.",
+  });
+if (!h.includes("Vi återkommer efter analys."))
+  await s(path + "/post", {
+    mode: "OpenPGP",
+    body: "Vi återkommer efter analys.",
   });
 if (!h.includes("Intern bedömning"))
   await ti(path + "/post", {

@@ -190,24 +190,24 @@ test("CDC isolerad HTTPS", async (ctx) => {
     },
   );
   await ctx.test(
-    "S/MIME och OpenPGP, båda riktningar, isolerad EML",
+    "S/MIME och OpenPGP för personal, kunder svarar enbart i portalen",
     async () => {
-      for (const mode of ["S/MIME", "OpenPGP"])
-        for (const [n, sender] of [s, k].entries()) {
-          const body = "Leverans åäö " + mode + " " + n;
-          await sender.post("/cases/81/post", { mode, body });
-          const page = await (sender === s ? k : s).get("/cases/81");
-          assert.ok(page.includes(body));
-          assert.match(page, /Signatur verifierad/);
-          const url = page.match(/href="\/poc(\/cases\/81\/mail\/\d+)"/)[1];
-          const eml = await sender.get(url);
-          assert.ok(!eml.includes(body));
-          assert.match(
-            eml,
-            mode === "S/MIME" ? /pkcs7-mime/ : /BEGIN PGP MESSAGE/,
-          );
-          await foreign.get(url, 404);
-        }
+      for (const mode of ["S/MIME", "OpenPGP"]) {
+        await k.post("/cases/81/post", { mode, body: "Test" }, 403);
+        const body = "Leverans åäö " + mode;
+        await s.post("/cases/81/post", { mode, body });
+        const page = await k.get("/cases/81");
+        assert.ok(page.includes(body));
+        assert.match(page, /Signatur verifierad/);
+        const url = page.match(/href="\/poc(\/cases\/81\/mail\/\d+)"/)[1];
+        const eml = await k.get(url);
+        assert.ok(!eml.includes(body));
+        assert.match(
+          eml,
+          mode === "S/MIME" ? /pkcs7-mime/ : /BEGIN PGP MESSAGE/,
+        );
+        await foreign.get(url, 404);
+      }
     },
   );
   await ctx.test("Bilagor och interna anteckningar", async () => {
@@ -422,7 +422,10 @@ test("CDC isolerad HTTPS", async (ctx) => {
         await k.get("/cases/81"),
         /Vinter|Höst|kvällspasset|Endast i hotbild/,
       );
-      await k.get("/alerts", 403);
+      assert.doesNotMatch(
+        await k.get("/alerts"),
+        /kvällspasset|Omnämnd av soc|Bevakat ärende/,
+      );
       await k.post(action + "watch", {}, 403);
       await s.post("/alerts/read", {});
     },
@@ -924,6 +927,135 @@ test("CDC isolerad HTTPS", async (ctx) => {
       assert.match(await member.get("/cases"), /<html lang="en"/);
       await second.post("/account/language", { language: "default" });
       assert.match(await member.get("/account"), />Min profil</);
+    },
+  );
+
+  const report = {
+    title: "Specifik incident",
+    priority: "Medium",
+    description: "192.0.2.11, 192.0.2.11:443 192.0.2.12 och test[.]example.",
+  };
+  await a.post("/admin/group", { role: "Kundläsare", read: "yes", kpi: "yes" });
+  const ccReader = client();
+  await ccReader.login("las03");
+  await ctx.test(
+    "Kund utan kundval, fem köer och spärrad manipulation",
+    async () => {
+      const page = await member.get("/new");
+      assert.doesNotMatch(page, /name="cid"|kund02|las01|value="admin"/);
+      assert.match(page, /las03/);
+      await member.get("/new/people?cid=C03", 403);
+      await ccReader.get("/new", 403);
+      await ccReader.post("/new/indicators", { text: "test" }, 403);
+      assert.match(await a.get("/new"), /name="cid"/);
+      assert.doesNotMatch(await a.get("/new/people?cid=C03"), /kund02/);
+      for (const key of ["person", "copy"])
+        await member.post("/new", { ...report, [key]: "kund02" }, 404);
+      for (const bad of [
+        { team: "Admin" },
+        { tlp: "TLP:WHITE" },
+        { group: "Admin" },
+        { external: "bad@email" },
+        { technique: "1234" },
+        { manual: "192.0.2.987" },
+      ])
+        await member.post("/new", { ...report, ...bad }, 400);
+      assert.doesNotMatch(
+        await a.get("/cases?search=Specifik"),
+        /Specifik incident/,
+      );
+      for (const team of ["SOC", "TI", "IRT", "SDM", "Pentest"]) {
+        const url = (
+          await member.post("/new", {
+            ...report,
+            title: "Ärende för " + team,
+            team,
+          })
+        ).location.slice(4);
+        const html = await member.get(url);
+        assert.match(html, /SK03-/);
+        assert.doesNotMatch(html, /name="mode"|SMTP OpenPGP|Lokal e-post/);
+        assert.ok(
+          (await a.get("/cases?team=" + team)).includes("Ärende för " + team),
+        );
+        await member.post(url + "/post", { body: "Enkelt svar" });
+        assert.match(await a.get(url), /Enkelt svar/);
+        for (const mode of ["Intern", "S/MIME", "OpenPGP", "SMTP S/MIME"])
+          await member.post(url + "/post", { body: "fel", mode }, 403);
+      }
+      assert.match(await a.get("/alerts"), /Ärende för Pentest/);
+    },
+  );
+  await ctx.test(
+    "Manuella och föreslagna indikatorer, bortvald IP och sökbar klassning",
+    async () => {
+      const text =
+        report.description +
+        " [2001:db8::1]:80 https://test.example/?a=2 " +
+        "a".repeat(64);
+      const preview = JSON.parse(
+        (await member.post("/new/indicators", { text }, 200)).text,
+      );
+      assert.equal(preview.list.length, 6);
+      const url = (
+        await member.post("/new", {
+          ...report,
+          description: text,
+          review: "yes",
+          exclude: "192.0.2.12",
+          manual: "192.0.2.11\nmanual.example",
+          tlp: "TLP:AMBER+STRICT",
+          technique: "t1071.004, T1078",
+        })
+      ).location.slice(4);
+      for (const u of [a, member, ccReader]) {
+        const html = await u.get(url);
+        assert.match(html, /T1071.004 DNS · T1078 Valid Accounts/);
+        assert.match(html, /TLP:AMBER\+STRICT/);
+        assert.match(html, /IOC:er · 6/);
+        assert.match(html, /manual.example/);
+        assert.doesNotMatch(
+          html.split('id="ioc"')[1].split("</section>")[0],
+          /192\.0\.2\.12/,
+        );
+        assert.match(
+          await u.get("/cases?search=T1071.004"),
+          /Specifik incident/,
+        );
+      }
+      assert.doesNotMatch(
+        await foreign.get("/cases?search=T1071.004"),
+        /Specifik incident/,
+      );
+    },
+  );
+  await ctx.test(
+    "Kopior och taggar aviserar behöriga användare utan kundläckage",
+    async () => {
+      const url = (
+        await member.post("/new", {
+          ...report,
+          title: "Ny notifiering",
+          copy: "las03",
+          group: "TI",
+          external: "demo@example.org, demo@example.org",
+        })
+      ).location.slice(4);
+      assert.match(await ccReader.get("/alerts"), /Kopia av ärende/);
+      assert.match(await multi.get("/alerts"), /Din grupp har taggats/);
+      assert.doesNotMatch(await foreign.get("/alerts"), /Ny notifiering/);
+      assert.doesNotMatch(await ccReader.get(url), /demo@example.org/);
+      assert.equal((await a.get(url)).match(/demo@example.org/g).length, 1);
+      await ccReader.post(url + "/tag", { group: "TI" }, 403);
+      await member.post(url + "/tag", { person: "kund02" }, 404);
+      await member.post(url + "/tag", { person: "las03", group: "IRT" });
+      assert.match(await ccReader.get("/alerts"), /Du har taggats/);
+      await ccReader.post("/alerts/read", {});
+      await a.post(url + "/tag", { person: "cdc" });
+      assert.doesNotMatch(await member.get(url), /value="cdc"|>cdc<\/span>/);
+      await a.post(url + "/post", { body: "Privat @las03", mode: "Intern" });
+      assert.doesNotMatch(await ccReader.get("/alerts"), /Privat|Omnämnd av/);
+      await foreign.get(url, 404);
     },
   );
 });

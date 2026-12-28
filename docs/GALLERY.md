@@ -22,9 +22,33 @@ Följ öppna ärenden, svarstider och närmaste frist. Klicka på ett team eller
 
 ### Rapportera en händelse
 
-En kund rapporterar en observation till SOC. Organisationen hämtas från inloggningen.
+Kunden väljer TI, lägger till kopior, taggar IRT och tar bort en felträff. Organisationen hämtas från inloggningen.
 
 ![Rapportera en händelse](screenshots/new.png)
+
+### Klassning på ärendet
+
+TLP och MITRE ATT&CK syns i ärendehuvudet. Godkända indikatorer finns i IoC-listan.
+
+![Klassning på ärendet](screenshots/classified.png)
+
+### Taggar och kopior
+
+Här kan en handläggare lägga till fler personer och grupper efter registreringen.
+
+![Taggar och kopior](screenshots/tags.png)
+
+### Notis till kopiemottagare
+
+Kundens andra konto får en länk i sin egen notislista.
+
+![Notis till kopiemottagare](screenshots/copied.png)
+
+### Kundens svar
+
+Kunden skriver sitt svar direkt i dialogen.
+
+![Kundens svar](screenshots/reply.png)
 
 ### Ärendekö
 
@@ -263,6 +287,12 @@ Demon skapar nycklar för funktionerna vid första brevet. Här finns publika ny
 ![Funktionsbrevlådor](screenshots/mailboxes.png)
 
 ## Mobilvy
+
+### Skapa ärende på mobil
+
+Formuläret staplas i en kolumn på en smal skärm.
+
+<img src="screenshots/mobile-new.png" width="345" alt="Skapa ärende på mobil">
 
 ### Kundkort på mobil
 

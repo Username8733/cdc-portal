@@ -1090,3 +1090,154 @@ body .login-shell {
     max-width: 76px;
   }
 }
+
+.intake {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(320px, 1fr);
+  align-items: start;
+  gap: 22px;
+  max-width: 1220px;
+}
+.intake .stack,
+.split-fields {
+  gap: 16px;
+  min-width: 0;
+}
+.intake .panel {
+  padding: 24px;
+}
+.intake h2,
+#tags h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.intake small,
+#tags small {
+  line-height: 1.5;
+  color: #486480;
+}
+.split-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.people-picker {
+  padding: 0;
+  border: 0;
+  margin: 0;
+  min-width: 0;
+}
+.people-picker legend {
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.check-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  max-height: 172px;
+  overflow: auto;
+  padding: 2px;
+}
+.check-list label {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  flex-direction: row;
+  background: #f2f6fa;
+  color: #123e67;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border: 1px solid #d5e0eb;
+  border-radius: 5px;
+  overflow-wrap: anywhere;
+}
+.check-list input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #004182;
+}
+.check-list label:has(:checked) {
+  background: #e2effd;
+  border-color: #004182;
+}
+.intake-submit {
+  grid-column: 1/-1;
+  justify-content: flex-end;
+  border-top: 1px solid #cad6e1;
+  padding-top: 18px;
+}
+#suggestions .line {
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #d6e0ea;
+  overflow-wrap: anywhere;
+}
+#suggestions .line span {
+  flex: 1;
+  min-width: 0;
+}
+#suggestions .omitted span {
+  text-decoration: line-through;
+  color: #617389;
+}
+#tags .chip,
+.case-labels .chip {
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+#tags summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#tags details[open] summary {
+  margin-bottom: 15px;
+}
+.case-labels {
+  margin: 0 0 16px;
+}
+.tlp {
+  background: #000;
+  color: white;
+  padding: 5px 9px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+.tlp[data-tlp="TLP:RED"] {
+  color: #ff2b2b;
+}
+.tlp[data-tlp^="TLP:AMBER"] {
+  color: #ffc000;
+}
+.tlp[data-tlp="TLP:GREEN"] {
+  color: #33ff00;
+}
+@media (max-width: 850px) {
+  .intake {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .intake .panel {
+    padding: 17px;
+  }
+  .split-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.case-three-columns .detail-aside > #tags {
+  display: flex;
+  padding: 20px;
+  min-width: 0;
+  gap: 14px;
+}
+#tags .line {
+  margin-top: 6px;
+  gap: 6px;
+}
+#tags form {
+  margin-top: 12px;
+}

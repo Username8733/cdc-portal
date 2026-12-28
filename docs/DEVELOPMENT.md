@@ -34,7 +34,7 @@ npm test
 - Flera roller kan ge rättigheter samtidigt. Ett personligt nekande väger tyngre och en återkallad session ger ingen åtkomst.
 - Ett kundkonto kan inte skapas utan kund eller kombineras med en intern roll.
 - En tidigare ansvarig förlorar åtkomst till interna mötesanteckningar vid byte. Delade och opublicerade texter kontrolleras var för sig.
-- Övningsbrev signeras, krypteras, dekrypteras och verifieras i båda riktningarna. Separata kompatibilitetsprov beskrivs i [Funktionspost](../MAIL.md).
+- Personalens övningsbrev signeras, krypteras, dekrypteras och verifieras. Kunder svarar via portalen. Separata kompatibilitetsprov beskrivs i [Funktionspost](../MAIL.md).
 
 Testerna kan även köras i en separat container efter bygge med `docker compose run --rm --no-deps portal npm test`.
 
@@ -63,3 +63,9 @@ Kör `node scripts/showcase.mjs` i projektroten för att skapa en fristående HT
 Servern väljer språk för varje HTTP-anrop. En rad i `user_language` går före `settings.portal.language`. Saknas båda används svenska. Ett konto som följer standarden saknar egen rad. Befintliga databaser får tabellen vid start. Inloggningssidan tillåter ett tillfälligt språk via `?lang=en` eller `?lang=sv`.
 
 Skriv gränssnittstexter på svenska i `tr(...)` och lägg till engelska motsvarigheter i `en.json`. Översätt endast visningsetiketter. Behåll formulärvärden, lagrade meddelanden och identifierare. `i18n.js` sköter även datumformat. Testerna täcker bland annat behörighetskontroll, felaktiga val, personliga undantag, samtidiga sessioner, återgång till standard och oförändrade ärendetexter.
+
+## Ärendeformuläret
+
+`intake.js` validerar klassning och kopiemottagare samt bygger personlistor och IoC-förslag. `public/intake.js` skickar förhandsgranskningen till den egna servern. Indikatorerna hämtas aldrig från nätet. När ärendet registreras beräknar servern förslagen igen, tar hänsyn till bortval och lägger till manuella indikatorer. Registreringen sker i samma databastransaktion som ärendet och notiserna. Tabellerna `classification` och `recipients` samt gruppen Pentest läggs till automatiskt.
+
+Bildguiden skapar även ett fjärde övningsärende i sin tillfälliga installation. Skriptet kontrollerar att en borttagen IP-adress saknas i IoC-listan, att manuellt angiven IPv6 finns med och att kundens andra konto har fått en notis.

@@ -1,4 +1,6 @@
 <div class="section-heading"><h1><%= tr("Notiser") %></h1><form action="/poc/alerts/read" method="post"><button class="secondary"><%= tr("Markera ärendenotiser som lästa") %></button></form></div>
+<% if(staff){ %>
 <% if(pending.length){ %><%- include("meetQueue") %><% } %>
 <section class="panel pad"><h2><%= tr("Att ta över") %></h2><% for(const a of shifts){ %><a class="row" href="/poc/cases/<%= a.ticket %>#coord"><%= num(a.ticket) %> · <%= a.sender %> · <%= a.title %></a><% } if(!shifts.length){ %><p><%= tr("Inga väntande överlämningar.") %></p><% } %></section>
-<section class="panel pad"><h2><%= tr("Dina notiser") %></h2><% for(const a of alerts){ %><a class="row" href="/poc/cases/<%= a.ticket %>#coord"><small><%= date(a.at) %> · <%= num(a.ticket) %></small> <%= a.seen?"":"●" %> <b><%= systemLabel(a.reason) %></b> · <%= a.title %></a><% } if(!alerts.length){ %><p><%= tr("Bevaka ett ärende för att följa uppdateringar här.") %></p><% } %></section>
+<% } %>
+<section class="panel pad"><h2><%= tr("Dina notiser") %></h2><% for(const a of alerts){ %><a class="row" href="/poc/cases/<%= a.ticket %>"><small><%= date(a.at) %> · <%= num(a.ticket) %></small> <%= a.seen?"":"●" %> <b><%= systemLabel(a.reason) %></b> · <%= a.title %></a><% } if(!alerts.length){ %><p><%= staff?tr("Bevaka ett ärende för att följa uppdateringar här."):tr("Du har inga notiser.") %></p><% } %></section>

@@ -29,7 +29,7 @@ export const techniques = {
   T1021: "Remote Services",
   T1486: "Data Encrypted for Impact",
 };
-const tlps = [
+export const tlps = [
   "TLP:RED",
   "TLP:AMBER+STRICT",
   "TLP:AMBER",
@@ -326,20 +326,23 @@ export function features(
   });
   router.get("/alerts", (r, s) => {
     can(r, "read");
-    check(personal(r.u), 403);
     view(s, "alerts", {
       alerts: all(
-        "select a.*,t.title from alerts a join tickets t on a.ticket=t.id where a.person=? order by seen,id desc limit 150",
+        "select a.*,t.title from alerts a join tickets t on a.ticket=t.id where a.person=? and (? is null or t.cid=?) order by seen,id desc limit 150",
         r.u.name,
+        r.u.cid,
+        r.u.cid,
       ),
-      shifts: all(
-        "select h.*,t.title from handovers h join tickets t on t.id=h.ticket where h.recipient=? and accepted is null",
-        r.u.name,
-      ),
+      shifts: !personal(r.u)
+        ? []
+        : all(
+            "select h.*,t.title from handovers h join tickets t on t.id=h.ticket where h.recipient=? and accepted is null",
+            r.u.name,
+          ),
     });
   });
   router.post("/alerts/read", (r, s) => {
-    check(personal(r.u), 403);
+    can(r, "read");
     run("update alerts set seen=1 where person=?", r.u.name);
     go(s, "/alerts");
   });

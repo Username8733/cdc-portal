@@ -2,7 +2,15 @@ import { locale, validLanguage } from "./i18n.js";
 import { settings, attachPreferences, caseOrder } from "./preferences.js";
 import { customerContext, attachSDM, serviceKeys, assign } from "./sdm.js";
 import { attachMail, destination, outbound } from "./connector.js";
-import { features, details, prefixFor } from "./features.js";
+import {
+  directory,
+  recipients,
+  addRecipients,
+  candidates,
+  saveIndicators,
+  classify,
+} from "./intake.js";
+import { features, details, prefixFor, techniques, tlps } from "./features.js";
 import {
   memberships,
   roleOptions,
@@ -42,6 +50,7 @@ import {
   event,
   extract,
   record,
+  indicator,
 } from "./store.js";
 import { deliver } from "./mail.js";
 
@@ -174,9 +183,14 @@ router.use((r, s, next) => {
       one("select display,email,phone from people where name=?", u.name) || {},
     me: u.name,
     shared: demoMode(),
-    unread: staff
-      ? one("select count(*) n from alerts where person=? and seen=0", u.name)
-          .n + delivery.pending.filter((x) => x.state === "new").length
+    unread: allowed(u, "read")
+      ? one(
+          "select count(*) n from alerts a join tickets t on a.ticket=t.id where a.person=? and a.seen=0 and (? is null or t.cid=?)",
+          u.name,
+          u.cid,
+          u.cid,
+        ).n +
+        (staff ? delivery.pending.filter((x) => x.state === "new").length : 0)
       : 0,
     staff,
     role: memberships(u).map(s.locals.tr).join(" · "),
@@ -264,6 +278,15 @@ router.get("/cases", (r, s) => {
       str,
     ).map((i) => i.ticket),
   );
+  if (str)
+    for (const match of all(
+      "select c.ticket from classification c join tickets t on t.id=c.ticket where (? is null or t.cid=?) and (instr(lower(c.technique),?) or instr(lower(c.tlp),?))",
+      r.u.cid,
+      r.u.cid,
+      str,
+      str,
+    ))
+      hits.add(match.ticket);
   const rows = list(r).filter(
     (t) =>
       (!q.status ||
@@ -324,13 +347,38 @@ router.get("/customers", (r, s) => {
 });
 router.get("/new", (r, s) => {
   can(r, "create");
-  view(s, "new");
+  can(r, "read");
+  const cid = r.u.cid || s.locals.customers[0]?.cid;
+  view(s, "new", { directory: directory(r.u, cid), techniques, tlps });
+});
+router.get("/new/people", (r, s) => {
+  can(r, "create");
+  can(r, "read");
+  check(personal(r.u), 403);
+  const cid = field(r.query.cid, 7);
+  check(
+    s.locals.customers.some((c) => c.cid === cid),
+    404,
+  );
+  s.json(directory(r.u, cid));
+});
+router.post("/new/indicators", (r, s) => {
+  can(r, "create");
+  can(r, "read");
+  const list = candidates(field(r.body.text, 10201, 0));
+  const manual = field(r.body.manual ?? "", 10000, 0)
+    .split(/[\s;]+/)
+    .filter(Boolean);
+  s.json({
+    list: list.map(({ type, value }) => ({ type: s.locals.tr(type), value })),
+    invalid: manual.find((x) => !indicator(x)) || "",
+  });
 });
 router.post("/new", (r, s) => {
   can(r, "create");
   can(r, "read");
   const b = r.body,
-    c = one("select * from customers where cid=?", scope(r, b.cid));
+    c = one("select * from customers where cid=?", scope(r, b.cid ?? r.u.cid));
   check(c);
   const title = field(b.title),
     description = field(b.description, 10000),
@@ -338,17 +386,21 @@ router.post("/new", (r, s) => {
     now = Date.now();
   const id = transaction(() => {
     const id = run(
-      "insert into tickets(cid,title,description,kind,team,owner,priority,status,created,replyDue,due) values(?,?,?,'Rapport','SOC','',?,'New',?,?,?)",
+      "insert into tickets(cid,title,description,kind,team,owner,priority,status,created,replyDue,due) values(?,?,?,'Rapport',?,'',?,'New',?,?,?)",
       c.cid,
       title,
       description,
+      pick(b.team ?? "SOC", teams),
       priority,
       now,
       now + c.response * 3600000,
       now + c.resolution * 3600000,
     ).lastInsertRowid;
+    classify(id, b, tlps, check);
+    saveIndicators(id, r.u, b, title + " " + description, check);
+    const cursor = one("select coalesce(max(id),0) id from alerts").id;
     event(id, r.u.name, "Rapport registrerad");
-    extract(id, title + " " + description, "Rapport");
+    addRecipients({ id, cid: c.cid }, r.u, b, check, cursor);
     return id;
   });
   go(s, "/cases/" + id);
@@ -423,6 +475,9 @@ router.get("/cases/:id", (r, s) => {
     tasks,
     iocs,
     ...details(t, r.u),
+    classification: one("select * from classification where ticket=?", id),
+    recipients: recipients(t, r.u),
+    directory: allowed(r.u, "reply") ? directory(r.u, t.cid) : [],
     external: staff ? destination(t) : null,
     links,
     people,
@@ -473,8 +528,25 @@ router.post("/cases/:id/:op", async (r, s) => {
     author = r.u.name;
   const log = (msg, internal = true) => event(id, author, msg, internal);
   let anchor = "dialog";
+  if (op === "tag") {
+    can(r, "reply");
+    transaction(() => {
+      addRecipients(t, r.u, b, check);
+      run(
+        "insert into events(ticket,author,body,internal,at,channel) values(?,?,?,?,?,?)",
+        id,
+        author,
+        "Taggar tillagda",
+        +personal(r.u),
+        Date.now(),
+        "Portal",
+      );
+    });
+    return go(s, "/cases/" + id + "#tags");
+  }
   if (op === "post") {
-    const mode = pick(b.mode, [
+    if (!personal(r.u)) check(b.mode === undefined || b.mode === "Portal", 403);
+    const mode = pick(b.mode ?? "Portal", [
         "Portal",
         "Intern",
         "S/MIME",

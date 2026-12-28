@@ -21,7 +21,8 @@ export function transaction(fn) {
     throw e;
   }
 }
-export const teams = ["SOC", "IRT", "TI"];
+export const coreTeams = ["SOC", "IRT", "TI"];
+export const teams = [...coreTeams, "SDM", "Pentest"];
 export const rights = {
   read: "Visa ärenden",
   create: "Skapa ärenden",
@@ -39,12 +40,12 @@ export const roles = {
   Kundläsare: ["read", "kpi"],
   SOC: [...customer, "work", "ioc"],
   IRT: [...customer, "work", "ioc"],
+  Pentest: [...customer, "work", "ioc"],
   TI: [...customer, "work", "ioc"],
   Admin: Object.keys(rights),
 };
 export const personal = (u) => !u.cid;
-export const roleOptions = (cid) =>
-  cid ? ["Kund", "Kundläsare"] : [...teams, "SDM"];
+export const roleOptions = (cid) => (cid ? ["Kund", "Kundläsare"] : teams);
 export function memberships(u) {
   return [
     u.role,
@@ -220,6 +221,8 @@ BEGIN SELECT RAISE(ABORT,'invalid additional role'); END;
 CREATE TRIGGER IF NOT EXISTS membership_immutable BEFORE UPDATE ON additional_roles
 BEGIN SELECT RAISE(ABORT,'replace membership instead'); END;
 CREATE TABLE IF NOT EXISTS tickets(id integer primary key,cid text references customers,title text,description text,kind text,team text,owner text,priority text,status text,created integer,replyDue integer,due integer,first integer,finished integer,ref text default '',contact text default '',revision integer default 1);
+CREATE TABLE IF NOT EXISTS classification(ticket integer primary key references tickets,tlp text,technique text);
+CREATE TABLE IF NOT EXISTS recipients(ticket integer references tickets,kind text,value text,author text references users,primary key(ticket,kind,value));
 CREATE TABLE IF NOT EXISTS events(id integer primary key,ticket integer references tickets,author text,body text,internal integer,at integer,channel text,eml blob);
 CREATE TABLE IF NOT EXISTS tasks(id integer primary key,ticket integer references tickets,team text,title text,done integer default 0);
 CREATE TABLE IF NOT EXISTS links(a integer references tickets,b integer references tickets,primary key(a,b));
@@ -250,7 +253,7 @@ if (!one("select 1 from groups"))
       credentials[name] = secret;
     }
     account("admin", "Admin");
-    for (const team of teams) account(team.toLowerCase(), team);
+    for (const team of coreTeams) account(team.toLowerCase(), team);
     for (const c of load("customers")) {
       if (!c.synthetic) throw Error("Endast syntetiska data");
       run(
@@ -328,7 +331,7 @@ export function audit(cid, author, body) {
       body,
     );
 }
-export function initProfile(c, author, prefix, services = teams) {
+export function initProfile(c, author, prefix, services = coreTeams) {
   run(
     "insert into profiles(cid,prefix,services) values(?,?,?)",
     c.cid,
@@ -355,6 +358,11 @@ transaction(() => {
     "select * from customers where cid not in (select cid from profiles)",
   ))
     initProfile(c, "System", "SK" + c.cid.slice(1));
+  run(
+    "insert or ignore into groups values(?,?)",
+    "Pentest",
+    JSON.stringify(roles.Pentest),
+  );
   // Only explicit historical public replies count as an acknowledgement proxy on migration.
   if (!one("select 1 from settings where key='v2'")) {
     run(
@@ -387,6 +395,8 @@ function notify(id, author, body) {
   const watching = new Set(
     all("select person from watching where ticket=?", id).map((x) => x.person),
   );
+  const unstaffed =
+    !t.owner && !staff.some((u) => memberships(u).includes(t.team));
   for (const u of staff) {
     if (u.name === author) continue;
     const reason = mentions.has(u.name)
@@ -395,7 +405,9 @@ function notify(id, author, body) {
         ? "Bevakat ärende uppdaterat"
         : t.owner === u.name
           ? "Ditt ärende uppdaterat"
-          : !t.owner && memberships(u).includes(t.team)
+          : !t.owner &&
+              (memberships(u).includes(t.team) ||
+                (unstaffed && allowed(u, "admin")))
             ? "Ändring i teamets kö"
             : null;
     if (reason) alert(u.name, id, reason);

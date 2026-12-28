@@ -1,6 +1,6 @@
 # Installation och användning
 
-Den här guiden gäller CDC Portal 0.5.0. Kör kommandona i projektets rotkatalog. [Tillbaka till projektet](../README.md) · [Bildguide](GALLERY.md)
+Den här guiden gäller CDC Portal 0.6.0. Kör kommandona i projektets rotkatalog. [Tillbaka till projektet](../README.md) · [Bildguide](GALLERY.md)
 
 [Starta](#starta-en-ny-demo) · [Konton](#konton-och-kundregister) · [Tjänster](#sdm-möten-och-tjänster) · [Mätetal](#vad-som-mäts) · [Flytta](#flytta-eller-stoppa)
 
@@ -61,12 +61,21 @@ docker compose exec -T -e NODE_EXTRA_CA_CERTS=/app/state/web-localhost.crt porta
 
 Språkvalet styr gränssnitt, datumvisning och CSV-rubriker. Ärendetexter, e-post, mötesanteckningar och sparad historik behåller sitt originalspråk.
 
+## Skapa och följa ett ärende
+
+1. Öppna **Skapa ärende**. Kundens organisation hämtas från inloggningen. Personal väljer kund och formuläret laddar om listan med tillgängliga personer. Välj SOC, TI, IRT, SDM eller Pentest som mottagare. SOC är förvalt.
+2. Ange rubrik och beskrivning. Granska förslagen under **Indikatorer**. Välj **Ta bort** för att utesluta en felträff eller **Ångra** för att ta med den igen. Lägg till egna värden, ett per rad. Exempel är `192.0.2.44`, `2001:db8::8` och `test.example`. Samma värde sparas bara en gång per ärende. Kundens granskade indikatorer syns hos den egna organisationen. Personalens indikatorer är interna tills de delas.
+3. Välj vid behov en märkning enligt [TLP 2.0](https://www.first.org/tlp/) och ange ett eller flera [MITRE ATT&CK-ID:n](https://attack.mitre.org/techniques/enterprise/). Åtta teknikförslag finns lokalt. Andra ID:n kontrolleras mot formatet, utan uppslag i en extern katalog. Märkningen syns i ärendehuvudet och kan sökas i ärendelistan. **TLP styr vidare delning och ändrar inte läsbehörigheten i portalen.** Lägg endast in uppgifter som hela den behöriga kretsen får läsa.
+4. Välj konton under **Kopia till**. De får en notis med länk till ärendet. Kunder kan välja den egna organisationens aktiva konton med läsrätt. Personal kan även välja andra interna konton. Externa adresser sparas som referens. Inga mejl skickas till dem och de ger ingen portalåtkomst.
+5. Under **Tagga personer och grupper** kan flera behöriga personer och arbetsgrupper aviseras. Du kan även lägga till taggar senare i ärendet. Taggar ändrar varken ansvar eller åtkomst. Öppna klockan för att läsa notiser. Kundens svar går direkt till portaldialogen.
+6. Aktivera rollen Pentest för berörd personal under Administration. En obemannad kö aviserar tills vidare administratörer med läsrätt. Val av grupp påverkar inte kundens tjänsteavtal.
+
 ## Konton och kundregister
 
 1. Logga in som admin. Välj Kunder och Ny kund. Ett ledigt kund-ID föreslås. Ange namn, bransch, kontaktadress, tjänster och eventuell kundansvarig. Du kan välja eget ärendeprefix. När du sparar öppnas kundkortet.
 2. Välj Nytt kundkonto på kundkortet. Organisationen är förvald. Via Administration och Nytt konto måste du själv välja organisation för ett kundkonto. Kundläsare är förvalt med läsrätt. Kund ger även skrivrätt som standard. Kundens organisation kan inte bytas genom att ändra roller.
-3. Välj Intern personal i Nytt konto för att kombinera SOC, IRT, TI och SDM. På befintliga konton väljer du roller under Administration och Personer. Personliga tillåtelser och nekanden går före rollernas samlade rättigheter. Interna roller och kundroller måste hållas isär. En sparad personändring avslutar personens aktiva sessioner. Kundkontonas ändringar loggas på kundkortet, interna rolländringar under Inställningar.
-4. Det nya interna kontot `cdc` skapas en gång med alla fyra roller utan administratörsrätt. Det får samma lösenord som övriga i gemensamt demoläge. På en ren installation finns det i kontolistan. Befintliga konton och kundansvar bevaras. För att se kunder i Mina kunder måste du först få ett kundansvar. Vid överlämning behålls ärendets team om mottagaren tillhör det.
+3. Välj Intern personal i Nytt konto för att kombinera SOC, IRT, TI, SDM och Pentest. På befintliga konton väljer du roller under Administration och Personer. Personliga tillåtelser och nekanden går före rollernas samlade rättigheter. Interna roller och kundroller måste hållas isär. En sparad personändring avslutar personens aktiva sessioner. Kundkontonas ändringar loggas på kundkortet, interna rolländringar under Inställningar.
+4. Det nya interna kontot `cdc` skapas en gång med SOC, IRT, TI och SDM utan administratörsrätt. Det får samma lösenord som övriga i gemensamt demoläge. På en ren installation finns det i kontolistan. Befintliga konton och kundansvar bevaras. För att se kunder i Mina kunder måste du först få ett kundansvar. Vid överlämning behålls ärendets team om mottagaren tillhör det.
 5. Under Kunder kan du välja Kort eller Lista, söka på namn, kund-ID, prefix, bransch eller SDM och samtidigt filtrera på aktiv tjänst. Klicka på kortet för att öppna kundprofilen. Siffrorna för öppna ärenden och aktiva användare leder till respektive vy.
 
 ## SDM, möten och tjänster
@@ -95,7 +104,7 @@ Rapporter visar vald registreringsmånad och fem tidigare månader med aktuell s
 
 ## E-post och avgränsningar
 
-Intern SMTP-leverans mellan en kundfunktion och ärendets aktuella funktion SOC, IRT eller TI. Både S/MIME och OpenPGP/MIME signeras, krypteras, dekrypteras och verifieras. Nycklar skapas per funktion vid första användning. Avsändaren i loggen är den inloggade användaren. Funktionsadressen används i brevet. Mottagare och avsändare hanteras av samma process med en tillfällig SMTP-lyssnare på loopback. Den lokala kanalen behöver ingen extern brevlåda. Se [funktionspost](../MAIL.md) för den valfria SMTP- och IMAP-integrationen, nyckelbyte och begränsningar. Självsignerade S/MIME-certifikat gäller ett år. Privata nycklar, initiala lösenord och läsbar ärendehistorik lagras i volymen. Använd bara syntetiska data. Bilagor upp till 2 MiB sparas i ärendet, inte i breven.
+Personal kan välja lokal krypterad funktionspost till en kundfunktion. Kunden svarar i portalen. Både S/MIME och OpenPGP/MIME signeras, krypteras, dekrypteras och verifieras. Nycklar skapas per funktion vid första användning. Avsändaren i loggen är den inloggade användaren. Funktionsadressen används i brevet. Mottagare och avsändare hanteras av samma process med en tillfällig SMTP-lyssnare på loopback. Den lokala kanalen behöver ingen extern brevlåda. Se [funktionspost](../MAIL.md) för den valfria SMTP- och IMAP-integrationen, nyckelbyte och begränsningar. Självsignerade S/MIME-certifikat gäller ett år. Privata nycklar, initiala lösenord och läsbar ärendehistorik lagras i volymen. Använd bara syntetiska data. Bilagor upp till 2 MiB sparas i ärendet, inte i breven.
 
 ## Flytta eller stoppa
 
@@ -104,11 +113,11 @@ För en ny installation räcker källpaketet. För samma befintliga demo flyttas
 ```sh
 set -euo pipefail
 : "${TARGET:?Ange intern målvärd}"
-docker image save cdc-poc:0.5.0 | ssh "$TARGET" docker image load
+docker image save cdc-poc:0.6.0 | ssh "$TARGET" docker image load
 ssh "$TARGET" 'cd cdc-poc && ! docker volume inspect cdc-poc_state >/dev/null 2>&1 && docker compose create --no-build'
 docker compose stop
-docker run --rm --network none -v cdc-poc_state:/data:ro cdc-poc:0.5.0 tar -C /data -cf - . |
-  ssh "$TARGET" 'docker run --rm -i --network none -v cdc-poc_state:/data cdc-poc:0.5.0 tar -C /data -xf -'
+docker run --rm --network none -v cdc-poc_state:/data:ro cdc-poc:0.6.0 tar -C /data -cf - . |
+  ssh "$TARGET" 'docker run --rm -i --network none -v cdc-poc_state:/data cdc-poc:0.6.0 tar -C /data -xf -'
 ssh "$TARGET" 'cd cdc-poc && docker compose up -d --no-build'
 ```
 

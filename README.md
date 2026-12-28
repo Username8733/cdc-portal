@@ -1,12 +1,18 @@
 # CDC Portal
 
-**Incidenthantering och kundsamarbete på svenska och engelska** · Version 0.5.0 · Teknisk prototyp
+**Incidenthantering och kundsamarbete på svenska och engelska** · Version 0.6.0 · Teknisk prototyp
 
 En kund rapporterar ovanlig DNS-trafik. SOC tar emot ärendet, IRT utreder händelsen och TI bedömer indikatorerna. Alla tre teamen arbetar i samma incident. Kunden kan följa vad som händer, svara och se vilka åtgärder som återstår. Interna anteckningar och hotbedömningar stannar hos personalen.
 
-[Se alla 48 skärmdumpar](docs/GALLERY.md) · [Installera och prova](docs/GUIDE.md) · [Konfigurera funktionspost](MAIL.md) · [Teknik och tester](docs/DEVELOPMENT.md)
+[Se alla 53 skärmdumpar](docs/GALLERY.md) · [Installera och prova](docs/GUIDE.md) · [Konfigurera funktionspost](MAIL.md) · [Teknik och tester](docs/DEVELOPMENT.md)
 
 ![Incident SK01-0081 med analys, uppdateringar och ansvar](docs/screenshots/incident.png)
+
+## Rapportera en händelse
+
+[Öppna formuläret i bildguiden](docs/GALLERY.md#rapportera-en-händelse) · [Följ ett ärende steg för steg](docs/GUIDE.md#skapa-och-följa-ett-ärende)
+
+Kunden väljer mottagande grupp, granskar automatiska IoC-förslag och anger MITRE ATT&CK och TLP direkt i rapporten. Kopiemottagare och taggade personer eller grupper får en notis. Externa adresser sparas utan utskick. Kunden svarar direkt i portalen.
 
 ## Välj språk
 

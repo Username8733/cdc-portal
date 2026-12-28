@@ -1,6 +1,53 @@
-<form class="panel pad stack narrow" method="post" action="/poc/new"><span class="eyebrow"><%= tr("NY RAPPORT · SOC") %></span><h1><%= tr("Skapa ärende") %></h1>
-<label><%= tr("Kund") %><select name="cid"><% for(const c of customers){ %><option value="<%= c.cid %>"><%= c.name %></option><% } %></select></label>
+<div class="section-heading"><div><span class="eyebrow"><%= staff?tr("NY RAPPORT"):customers[0].name %></span><h1><%= tr("Skapa ärende") %></h1></div>
+<a class="secondary" href="/poc/cases"><%= tr("Till ärenden") %></a></div>
+<form id="intake" class="intake" method="post" action="/poc/new">
+<div class="stack">
+<section class="panel pad stack">
+<h2><%= tr("Ärendedetaljer") %></h2>
+<% if(staff){ %><label><%= tr("Kund") %><select name="cid" required><% for(const c of customers){ %><option value="<%= c.cid %>"><%= c.name %></option><% } %></select></label><% } %>
+<div class="split-fields"><label><%= tr("Mottagande grupp") %><select name="team" required><% for(const g of teams){ %><option value="<%= g %>"><%= g %></option><% } %></select></label>
+<label><%= tr("Prioritet") %><select name="priority"><% for(const [k,v] of Object.entries(priorities)){ %><option value="<%= k %>" <%= k==='Medium'?'selected':'' %>><%= v %></option><% } %></select></label></div>
 <label><%= tr("Rubrik") %><input name="title" maxlength="200" required></label>
-<label><%= tr("Prioritet") %><select name="priority"><% for(const [k,v] of Object.entries(priorities)){ %><option value="<%= k %>" <%= k==='Medium'?'selected':'' %>><%= v %></option><% } %></select></label>
 <label><%= tr("Beskrivning") %><textarea name="description" rows="6" maxlength="10000" required></textarea></label>
-<p><%= tr("Kunden ser rubriken och beskrivningen. Lägg intern analys i en intern anteckning efter registrering.") %></p><button class="primary"><%= tr("Registrera rapport") %></button></form>
+<% if(staff){ %><small><%= tr("Kunden ser rubriken och beskrivningen. Lägg intern analys i en intern anteckning efter registrering.") %></small><% } %>
+</section>
+<section class="panel pad stack" id="indicators">
+<h2><%= tr("Indikatorer") %> · IoC</h2>
+<small><%= tr("Vi föreslår IP-adresser, domäner, länkar och SHA-256 från rubrik och beskrivning. Ta bort felträffar före registrering.") %></small>
+<div id="suggestions" aria-live="polite" data-remove="<%= tr('Ta bort') %>" data-undo="<%= tr('Ångra') %>" data-empty="<%= tr('Inga indikatorer hittades.') %>"></div>
+<label><%= tr("Lägg till manuellt") %><textarea name="manual" data-invalid="<%= tr('Ogiltig indikator') %>" maxlength="10000" rows="2" placeholder="<%= tr('En indikator per rad') %>"></textarea></label>
+<span role="alert" id="invalid-ioc"></span>
+<input type="hidden" name="review" value="yes">
+<small><%= staff?tr("Indikatorerna är interna tills de delas."):tr("Dina indikatorer blir synliga i organisationens ärende.") %></small>
+</section>
+<section class="panel pad stack">
+<h2><%= tr("Klassning") %></h2>
+<label>Traffic Light Protocol · TLP 2.0<select name="tlp"><option value=""><%= tr("Ej klassat") %></option><% for(const code of tlps){ %><option value="<%= code %>"><%= code %> · <%= tr({"TLP:RED":"Endast mottagarna","TLP:AMBER+STRICT":"Endast inom organisationen","TLP:AMBER":"Organisation och kunder vid behov","TLP:GREEN":"Inom berörd gemenskap","TLP:CLEAR":"Fri spridning"}[code]) %></option><% } %></select></label>
+<small><%= tr("TLP anger hur information får delas. Märkningen ändrar inte vilka som kan läsa ärendet här.") %></small>
+<label>MITRE ATT&amp;CK<input name="technique" list="techniques" placeholder="T1071.004, T1078" maxlength="220" pattern="[Tt][0-9]{4}([.][0-9]{3})?([,; ]+[Tt][0-9]{4}([.][0-9]{3})?)*"></label>
+<datalist id="techniques"><% for(const [id,label] of Object.entries(techniques)){ %><option value="<%= id %>"><%= label %></option><% } %></datalist>
+<small><%= tr("Välj ett förslag eller skriv teknik-ID:n separerade med kommatecken.") %></small>
+</section>
+</div>
+<aside class="stack">
+<section class="panel pad stack">
+<h2><%= tr("Kopia till") %></h2>
+<small><%= tr("Valda konton får en notis med länk till ärendet.") %></small>
+<div class="check-list" data-people="copy">
+<% for(const u of directory){ %><label><input type="checkbox" name="copy" value="<%= u.name %>"><%= u.display?u.display+" · "+u.name:u.name %></label><% } %>
+</div>
+<label><%= tr("Externa e-postadresser") %><input name="external" type="email" multiple maxlength="2000" placeholder="team@example.com, info@example.com"></label>
+<small><%= tr("Separera adresser med komma. Adresserna sparas utan att mejl skickas.") %></small>
+</section>
+<section class="panel pad stack">
+<h2><%= tr("Tagga personer och grupper") %></h2>
+<small><%= tr("Taggade får en notis. Ärendets ansvar och behörigheter är oförändrade.") %></small>
+<%- include("tagFields",{existing:[]}) %>
+</section>
+</aside>
+<div class="intake-submit line">
+<p id="intake-error" role="alert" hidden><%= tr("Kunde inte hämta uppgifterna. Försök igen.") %> <button class="secondary" type="button"><%= tr("Försök igen") %></button></p>
+<a class="secondary" href="/poc/cases"><%= tr("Avbryt") %></a><button type="submit" class="primary"><%= tr("Skapa ärende") %></button>
+</div>
+</form>
+<script src="/poc/static/intake.js" defer></script>
