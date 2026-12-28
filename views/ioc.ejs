@@ -1,0 +1,4 @@
+<div class="section-heading"><div><span class="eyebrow">INDIKATORER</span><h1>IOC-arbetsyta</h1><p><%= groups.size %> unika indikatorer · Öppna en rad för att se kopplade ärenden.</p></div></div>
+<section class="panel"><form class="filters"><input name="search" placeholder="Sök indikator" aria-label="Indikator" value="<%= q.search||'' %>"><%- include("scope") %><button class="primary">Sök</button><a href="/poc/ioc" class="secondary">Rensa</a></form>
+<% for(const [value,hits] of groups){ %><details class="row pad" <%= groups.size===1?"open":"" %>><summary><span class="chip purple"><%= hits[0].type %></span> <%= value %> · <%= hits.length %> ärenden</summary>
+<% for(const i of hits){ %><a class="row" href="/poc/cases/<%= i.ticket %>#ioc"><%= i.cid %> · <%= num(i.ticket) %> · <%= i.title %><br><small><%= i.verdict %><%= staff?" · "+i.source+(i.visible?" · Kundsynlig":" · Intern"):"" %></small></a><% } %></details><% } %></section>

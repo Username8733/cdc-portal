@@ -1,0 +1,19 @@
+<div class="section-heading"><div><span class="eyebrow"><%= role %> · <%= me %></span><h1>Min profil</h1></div>
+<% if(!staff&&can("read")){ %><a class="secondary" href="/poc/customers/<%= customers[0].cid %>">Min organisation →</a><% } %></div>
+<% if(saved){ %><p class="feedback" role="status">Kontaktuppgifterna har sparats.</p><% } if(error){ %><p class="error-banner" role="alert"><%= error %></p><% } %>
+<div class="pair">
+<form class="panel pad stack" method="post" action="/poc/account">
+<h2>Kontaktuppgifter</h2>
+<label>Visningsnamn<input name="display" maxlength="100" required value="<%= profile.display||me %>"></label>
+<label>E-post<input type="email" name="email" maxlength="150" value="<%= profile.email||'' %>"></label>
+<label>Telefon<input type="tel" name="phone" maxlength="50" value="<%= profile.phone||'' %>"></label>
+<small>Användarnamnet för inloggning är fortfarande <%= me %>.</small>
+<button class="primary">Spara profil</button></form>
+<form class="panel pad stack" method="post" action="/poc/account/password">
+<h2>Byt lösenord</h2>
+<label>Nuvarande lösenord<input type="password" name="current" autocomplete="current-password" required></label>
+<label>Nytt lösenord<input type="password" name="next" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+<label>Upprepa nytt lösenord<input type="password" name="repeat" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+<small>Minst 12 tecken. Efter bytet loggas ditt konto ut på alla enheter.</small>
+<button class="primary">Byt lösenord</button></form>
+</div>

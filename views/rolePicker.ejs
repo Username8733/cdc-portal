@@ -1,0 +1,7 @@
+<fieldset class="role-picker">
+<legend>Roller · välj minst en</legend>
+<div class="line"><% for(const g of roleOptions(customerRole)){ %>
+<label><input name="role" type="checkbox" value="<%= g %>" <%= selected.includes(g)?"checked":"" %>> <%= g %></label>
+<% } %></div>
+<small><%= customerRole?"Kundläsare kan som standard läsa ärenden och se nyckeltal. Kund ger även skrivrättigheter.":"SOC, IRT och TI ger åtkomst till teamens arbete. SDM visar Mina kunder. Tilldela ansvar på kundkortet." %></small>
+</fieldset>

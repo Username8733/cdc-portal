@@ -1,0 +1,15 @@
+<div class="section-heading"><div><span class="eyebrow">ADMINISTRATION</span><h1>Inställningar</h1></div><div class="line"><a class="secondary" href="/poc/admin">Användare och grupper</a><a class="secondary" href="/poc/mailboxes">Funktionsbrevlådor</a></div></div>
+<% if(saved){ %><p class="feedback">Inställningarna har sparats.</p><% } %>
+<div class="profile-layout"><form class="panel pad stack" method="post" action="/poc/settings">
+<input type="hidden" name="revision" value="<%= portal.revision %>">
+<h2>Portal</h2><label>Portalnamn<input name="label" required maxlength="26" value="<%= portal.label %>"></label>
+<label>Kontaktinformation i sidfoten<input name="contact" maxlength="180" value="<%= portal.contact %>"></label>
+<label><input name="requests" type="checkbox" value="yes" <%= portal.requests?"checked":"" %>> Tillåt mötesförfrågningar från tjänstekatalogen</label>
+<h2>Standardavtal för nya kunder</h2><div class="fields">
+<label>Svarstid i timmar<input required type="number" min="1" max="8760" name="response" value="<%= portal.response %>"></label>
+<label>Lösningstid i timmar<input required type="number" min="1" max="8760" name="resolution" value="<%= portal.resolution %>"></label></div>
+<small>Befintliga kundavtal och ärenden behåller sina tidsfrister.</small><button class="primary">Spara inställningar</button>
+</form>
+<section class="panel pad"><h2>Senaste ändringar</h2>
+<% if(!history.length){ %><p class="row">Inga ändringar ännu.</p><% } for(const h of history){ %><article class="row"><small><%= date(h.at) %> · <%= h.person %></small><div class="comment-body"><%= h.body %></div></article><% } %></section>
+</div>

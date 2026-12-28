@@ -1,0 +1,630 @@
+[
+  {
+    "customer_id": "C01",
+    "synthetic": true,
+    "name": "Syntetisk Kund 01",
+    "sector": "Energi",
+    "geography": [
+      "SE"
+    ],
+    "technology": {
+      "siem": "QRadar",
+      "edr": "Tanium",
+      "os": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    "critical_assets": [
+      "C01-identity",
+      "C01-application"
+    ],
+    "exposed_services": [
+      "app.customer01.example"
+    ],
+    "relevant_threats": [
+      "synthetic-phishing",
+      "synthetic-credential-abuse"
+    ],
+    "security_controls": [
+      "MFA",
+      "EDR",
+      "Central loggning"
+    ],
+    "contacts": [
+      {
+        "role": "security",
+        "email": "security@customer01.example"
+      }
+    ],
+    "sla": {
+      "response_hours": 4,
+      "resolution_hours": 48
+    },
+    "information_policy": {
+      "version": "1",
+      "active": true,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "allow_cross_customer": true,
+      "allowed_peers": [
+        "C02",
+        "C03"
+      ],
+      "sharing_group": "alpha",
+      "tlp": "AMBER",
+      "allowed_fields": [
+        "indicator_type",
+        "indicator_value",
+        "confidence",
+        "tlp"
+      ],
+      "external_distribution": false,
+      "evidence_customer_only": true
+    }
+  },
+  {
+    "customer_id": "C02",
+    "synthetic": true,
+    "name": "Syntetisk Kund 02",
+    "sector": "Finans",
+    "geography": [
+      "SE"
+    ],
+    "technology": {
+      "siem": "Splunk",
+      "edr": "Defender",
+      "os": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    "critical_assets": [
+      "C02-identity",
+      "C02-application"
+    ],
+    "exposed_services": [
+      "app.customer02.example"
+    ],
+    "relevant_threats": [
+      "synthetic-phishing",
+      "synthetic-credential-abuse"
+    ],
+    "security_controls": [
+      "MFA",
+      "EDR",
+      "Central loggning"
+    ],
+    "contacts": [
+      {
+        "role": "security",
+        "email": "security@customer02.example"
+      }
+    ],
+    "sla": {
+      "response_hours": 8,
+      "resolution_hours": 72
+    },
+    "information_policy": {
+      "version": "1",
+      "active": true,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "allow_cross_customer": true,
+      "allowed_peers": [
+        "C01",
+        "C03"
+      ],
+      "sharing_group": "alpha",
+      "tlp": "AMBER",
+      "allowed_fields": [
+        "indicator_type",
+        "indicator_value",
+        "confidence",
+        "tlp"
+      ],
+      "external_distribution": false,
+      "evidence_customer_only": true
+    }
+  },
+  {
+    "customer_id": "C03",
+    "synthetic": true,
+    "name": "Syntetisk Kund 03",
+    "sector": "Tillverkning",
+    "geography": [
+      "SE"
+    ],
+    "technology": {
+      "siem": "Splunk",
+      "edr": "Tanium",
+      "os": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    "critical_assets": [
+      "C03-identity",
+      "C03-application"
+    ],
+    "exposed_services": [
+      "app.customer03.example"
+    ],
+    "relevant_threats": [
+      "synthetic-phishing",
+      "synthetic-credential-abuse"
+    ],
+    "security_controls": [
+      "MFA",
+      "EDR",
+      "Central loggning"
+    ],
+    "contacts": [
+      {
+        "role": "security",
+        "email": "security@customer03.example"
+      }
+    ],
+    "sla": {
+      "response_hours": 4,
+      "resolution_hours": 48
+    },
+    "information_policy": {
+      "version": "1",
+      "active": true,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "allow_cross_customer": true,
+      "allowed_peers": [
+        "C01",
+        "C02"
+      ],
+      "sharing_group": "alpha",
+      "tlp": "AMBER",
+      "allowed_fields": [
+        "indicator_type",
+        "indicator_value",
+        "confidence",
+        "tlp"
+      ],
+      "external_distribution": false,
+      "evidence_customer_only": true
+    }
+  },
+  {
+    "customer_id": "C04",
+    "synthetic": true,
+    "name": "Syntetisk Kund 04",
+    "sector": "Offentlig verksamhet",
+    "geography": [
+      "SE"
+    ],
+    "technology": {
+      "siem": "QRadar",
+      "edr": "Defender",
+      "os": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    "critical_assets": [
+      "C04-identity",
+      "C04-application"
+    ],
+    "exposed_services": [
+      "app.customer04.example"
+    ],
+    "relevant_threats": [
+      "synthetic-phishing",
+      "synthetic-credential-abuse"
+    ],
+    "security_controls": [
+      "MFA",
+      "EDR",
+      "Central loggning"
+    ],
+    "contacts": [
+      {
+        "role": "security",
+        "email": "security@customer04.example"
+      }
+    ],
+    "sla": {
+      "response_hours": 8,
+      "resolution_hours": 72
+    },
+    "information_policy": {
+      "version": "1",
+      "active": true,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "allow_cross_customer": false,
+      "allowed_peers": [],
+      "sharing_group": null,
+      "tlp": "RED",
+      "allowed_fields": [
+        "indicator_type",
+        "indicator_value",
+        "confidence",
+        "tlp"
+      ],
+      "external_distribution": false,
+      "evidence_customer_only": true
+    }
+  },
+  {
+    "customer_id": "C05",
+    "synthetic": true,
+    "name": "Syntetisk Kund 05",
+    "sector": "Telekom",
+    "geography": [
+      "SE"
+    ],
+    "technology": {
+      "siem": "Splunk",
+      "edr": "Defender",
+      "os": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    "critical_assets": [
+      "C05-identity",
+      "C05-application"
+    ],
+    "exposed_services": [
+      "app.customer05.example"
+    ],
+    "relevant_threats": [
+      "synthetic-phishing",
+      "synthetic-credential-abuse"
+    ],
+    "security_controls": [
+      "MFA",
+      "EDR",
+      "Central loggning"
+    ],
+    "contacts": [
+      {
+        "role": "security",
+        "email": "security@customer05.example"
+      }
+    ],
+    "sla": {
+      "response_hours": 4,
+      "resolution_hours": 48
+    },
+    "information_policy": {
+      "version": "1",
+      "active": true,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "allow_cross_customer": true,
+      "allowed_peers": [
+        "C06",
+        "C07"
+      ],
+      "sharing_group": "beta",
+      "tlp": "AMBER",
+      "allowed_fields": [
+        "indicator_type",
+        "indicator_value",
+        "confidence",
+        "tlp"
+      ],
+      "external_distribution": false,
+      "evidence_customer_only": true
+    }
+  },
+  {
+    "customer_id": "C06",
+    "synthetic": true,
+    "name": "Syntetisk Kund 06",
+    "sector": "Logistik",
+    "geography": [
+      "SE"
+    ],
+    "technology": {
+      "siem": "Elastic",
+      "edr": "Defender",
+      "os": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    "critical_assets": [
+      "C06-identity",
+      "C06-application"
+    ],
+    "exposed_services": [
+      "app.customer06.example"
+    ],
+    "relevant_threats": [
+      "synthetic-phishing",
+      "synthetic-credential-abuse"
+    ],
+    "security_controls": [
+      "MFA",
+      "EDR",
+      "Central loggning"
+    ],
+    "contacts": [
+      {
+        "role": "security",
+        "email": "security@customer06.example"
+      }
+    ],
+    "sla": {
+      "response_hours": 8,
+      "resolution_hours": 72
+    },
+    "information_policy": {
+      "version": "1",
+      "active": true,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "allow_cross_customer": true,
+      "allowed_peers": [
+        "C05",
+        "C07"
+      ],
+      "sharing_group": "beta",
+      "tlp": "AMBER",
+      "allowed_fields": [
+        "indicator_type",
+        "indicator_value",
+        "confidence",
+        "tlp"
+      ],
+      "external_distribution": false,
+      "evidence_customer_only": true
+    }
+  },
+  {
+    "customer_id": "C07",
+    "synthetic": true,
+    "name": "Syntetisk Kund 07",
+    "sector": "Sjukvård",
+    "geography": [
+      "SE"
+    ],
+    "technology": {
+      "siem": "QRadar",
+      "edr": "Tanium",
+      "os": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    "critical_assets": [
+      "C07-identity",
+      "C07-application"
+    ],
+    "exposed_services": [
+      "app.customer07.example"
+    ],
+    "relevant_threats": [
+      "synthetic-phishing",
+      "synthetic-credential-abuse"
+    ],
+    "security_controls": [
+      "MFA",
+      "EDR",
+      "Central loggning"
+    ],
+    "contacts": [
+      {
+        "role": "security",
+        "email": "security@customer07.example"
+      }
+    ],
+    "sla": {
+      "response_hours": 4,
+      "resolution_hours": 48
+    },
+    "information_policy": {
+      "version": "1",
+      "active": true,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "allow_cross_customer": true,
+      "allowed_peers": [
+        "C05",
+        "C06"
+      ],
+      "sharing_group": "beta",
+      "tlp": "AMBER",
+      "allowed_fields": [
+        "indicator_type",
+        "indicator_value",
+        "confidence",
+        "tlp"
+      ],
+      "external_distribution": false,
+      "evidence_customer_only": true
+    }
+  },
+  {
+    "customer_id": "C08",
+    "synthetic": true,
+    "name": "Syntetisk Kund 08",
+    "sector": "Handel",
+    "geography": [
+      "SE"
+    ],
+    "technology": {
+      "siem": "Splunk",
+      "edr": "Defender",
+      "os": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    "critical_assets": [
+      "C08-identity",
+      "C08-application"
+    ],
+    "exposed_services": [
+      "app.customer08.example"
+    ],
+    "relevant_threats": [
+      "synthetic-phishing",
+      "synthetic-credential-abuse"
+    ],
+    "security_controls": [
+      "MFA",
+      "EDR",
+      "Central loggning"
+    ],
+    "contacts": [
+      {
+        "role": "security",
+        "email": "security@customer08.example"
+      }
+    ],
+    "sla": {
+      "response_hours": 8,
+      "resolution_hours": 72
+    },
+    "information_policy": {
+      "version": "1",
+      "active": true,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "allow_cross_customer": false,
+      "allowed_peers": [],
+      "sharing_group": null,
+      "tlp": "RED",
+      "allowed_fields": [
+        "indicator_type",
+        "indicator_value",
+        "confidence",
+        "tlp"
+      ],
+      "external_distribution": false,
+      "evidence_customer_only": true
+    }
+  },
+  {
+    "customer_id": "C09",
+    "synthetic": true,
+    "name": "Syntetisk Kund 09",
+    "sector": "Teknikkonsult",
+    "geography": [
+      "SE"
+    ],
+    "technology": {
+      "siem": "Elastic",
+      "edr": "Defender",
+      "os": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    "critical_assets": [
+      "C09-identity",
+      "C09-application"
+    ],
+    "exposed_services": [
+      "app.customer09.example"
+    ],
+    "relevant_threats": [
+      "synthetic-phishing",
+      "synthetic-credential-abuse"
+    ],
+    "security_controls": [
+      "MFA",
+      "EDR",
+      "Central loggning"
+    ],
+    "contacts": [
+      {
+        "role": "security",
+        "email": "security@customer09.example"
+      }
+    ],
+    "sla": {
+      "response_hours": 4,
+      "resolution_hours": 48
+    },
+    "information_policy": {
+      "version": "1",
+      "active": true,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "allow_cross_customer": false,
+      "allowed_peers": [],
+      "sharing_group": null,
+      "tlp": "RED",
+      "allowed_fields": [
+        "indicator_type",
+        "indicator_value",
+        "confidence",
+        "tlp"
+      ],
+      "external_distribution": false,
+      "evidence_customer_only": true
+    }
+  },
+  {
+    "customer_id": "C10",
+    "synthetic": true,
+    "name": "Syntetisk Kund 10",
+    "sector": "Fastigheter",
+    "geography": [
+      "SE"
+    ],
+    "technology": {
+      "siem": "Splunk",
+      "edr": "Tanium",
+      "os": [
+        "Windows",
+        "Linux"
+      ]
+    },
+    "critical_assets": [
+      "C10-identity",
+      "C10-application"
+    ],
+    "exposed_services": [
+      "app.customer10.example"
+    ],
+    "relevant_threats": [
+      "synthetic-phishing",
+      "synthetic-credential-abuse"
+    ],
+    "security_controls": [
+      "MFA",
+      "EDR",
+      "Central loggning"
+    ],
+    "contacts": [
+      {
+        "role": "security",
+        "email": "security@customer10.example"
+      }
+    ],
+    "sla": {
+      "response_hours": 8,
+      "resolution_hours": 72
+    },
+    "information_policy": {
+      "version": "1",
+      "active": true,
+      "valid_from": "2026-11-01T00:00:00Z",
+      "valid_until": "2027-12-31T23:59:59Z",
+      "allow_cross_customer": false,
+      "allowed_peers": [],
+      "sharing_group": null,
+      "tlp": "RED",
+      "allowed_fields": [
+        "indicator_type",
+        "indicator_value",
+        "confidence",
+        "tlp"
+      ],
+      "external_distribution": false,
+      "evidence_customer_only": true
+    }
+  }
+]

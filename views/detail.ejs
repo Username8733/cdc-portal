@@ -1,0 +1,56 @@
+<% const path="/poc/cases/"+t.id %>
+<a class="text-button" href="/poc/cases">Till ärenden</a>
+<div class="case-header"><span class="eyebrow"><%= customer.name %> · <%= t.cid %></span>
+<h1><%= num(t.id) %> · <%= t.title %></h1>
+<div class="line"><span class="chip purple"><%= statuses[t.status] %></span><span class="chip <%= ["Critical","High"].includes(t.priority)?"red":"" %>"><%= priorities[t.priority] %></span><span class="chip"><%= t.team %></span><span class="chip"><%= t.kind %></span></div></div>
+<div class="case-actions"><a class="secondary" href="/poc/customers/<%= t.cid %>">Kundprofil</a><a href="#coord" class="secondary">Incident och samarbete</a><% if(can("work")){ %><a href="#assign" class="secondary">Delegera</a><a href="#tasks" class="secondary">Uppgifter</a><% } %>
+<a href="#ioc" class="secondary"><%= can("ioc")?"Lägg till IOC":"IOC:er" %></a><a href="#dialog" class="secondary">Dialog</a><a href="#files" class="secondary">Bilagor</a><a href="#links" class="secondary">Relaterade ärenden</a></div>
+<div class="detail-grid case-three-columns">
+<div class="case-column"><div class="column-heading"><span class="eyebrow">UTREDNING</span><h2><%= staff?"Analys":"Ärende" %></h2></div>
+<section class="panel description"><h2>Ärendebeskrivning</h2><div><%= t.description %></div></section>
+<section class="panel narrative-panel"><h2>Händelsedetaljer</h2><div class="event-facts">
+<% for(const [k,v] of [["Ärende",num(t.id)],["Kund",t.cid],["Registrerad",date(t.created)],["Tjänst / funktion",t.team]]){ %><div><div class="fact-label"><%= k %></div><div class="fact-value"><%= v %></div></div><% } %></div></section>
+<%- include("coord") %>
+<section class="panel narrative-panel" id="ioc"><h2>IOC:er · <%= iocs.length %></h2>
+<% for(const i of iocs){ %><article class="row"><small><%= i.type %> · <%= i.verdict %><%= staff?(i.visible?" · Kundsynlig":" · Intern"):"" %></small>
+<div><a class="text-button" href="/poc/ioc?search=<%= encodeURIComponent(i.value) %>"><%= i.value %> ↗</a></div>
+<% if(can("ioc")){ %><details><summary>Bedöm och dela · <%= i.source %></summary>
+<form class="stack" method="post" action="<%= path %>/review"><input type="hidden" name="indicator" value="<%= i.id %>">
+<select name="verdict" aria-label="Bedömning"><% for(const v of verdicts){ %><option <%= i.verdict===v?"selected":"" %>><%= v %></option><% } %></select>
+<label><input type="checkbox" name="visible" value="yes" <%= i.visible?"checked":"" %>> Visa för kunden</label><button class="secondary">Spara bedömning</button></form></details><% } %></article><% } %>
+<% if(can("ioc")){ %><form method="post" action="<%= path %>/ioc" class="line"><input name="value" aria-label="Indikator" placeholder="IP, domän, URL eller SHA-256" required maxlength="512"><button class="secondary">Lägg till IOC</button></form><% } %>
+</section>
+<% if(can("work")){ %><section class="panel narrative-panel" id="tasks"><h2>Uppgifter</h2>
+<% for(const a of tasks){ %><form class="row line" method="post" action="<%= path %>/toggle"><span class="chip"><%= a.team %></span><span><%= a.done?"✓ ":"" %><%= a.title %></span><button class="text-button" name="task" value="<%= a.id %>"><%= a.done?"Återöppna":"Markera klar" %></button></form><% } %>
+<form method="post" action="<%= path %>/task" class="stack"><input required name="title" placeholder="Nästa åtgärd" aria-label="Uppgift"><div class="line"><select name="team" aria-label="Tilldela team"><% for(const g of teams){ %><option><%= g %></option><% } %></select><button class="secondary">Tilldela uppgift</button></div></form></section><% } %>
+<section class="panel narrative-panel" id="links"><h2>Relaterade ärenden</h2>
+<% for(const l of links){ %><a class="row" href="/poc/cases/<%= l.id %>"><%= num(l.id) %> · <%= l.kind %> · <%= l.title %></a><% } if(!links.length){ %><p>Inga länkar ännu.</p><% } if(can("work")){ %>
+<form method="post" action="<%= path %>/link" class="line"><input required name="other" placeholder="Ärende-ID inom samma kund" aria-label="Ärendenummer"><button class="secondary">Länka</button></form><% } %></section>
+</div>
+<div class="case-column case-updates-column"><div class="column-heading"><span class="eyebrow">SAMARBETE</span><h2>Uppdateringar</h2></div>
+<section class="panel" id="dialog"><div class="panel-title"><h2>Uppdateringshistorik</h2></div>
+<div class="timeline-list"><% for(const e of events){ %>
+<details class="timeline-entry <%= e.internal?'internal':'' %>" <%= e===events[0]?'open':'' %>><summary><strong><%= e.author %></strong><time><%= date(e.at) %></time><span class="chip <%= e.internal?'purple':'green' %>"><%= e.internal?"Intern":"Kundsynlig" %></span><span><%= e.channel %><%= e.mail?(e.channel.startsWith("SMTP")?" · Inlämnat till SMTP":" · Signatur verifierad"):"" %></span></summary>
+<div class="comment-body"><%= e.body %></div><% if(e.mail){ %><a href="<%= path %>/mail/<%= e.id %>" class="text-button">Hämta krypterat brev (.eml)</a><% } %></details><% } %></div>
+<% if(can("reply")||can("work")){ %>
+<form method="post" action="<%= path %>/post" class="comment-form stack">
+<% if(staff&&can("reply")){ %><select id="template" aria-label="Svarsmall"><option value="">Infoga svarsmall…</option><% for(const [name,text] of Object.entries(templates)){ %><option value="<%= text.replace('{id}',num(t.id)) %>"><%= name %></option><% } %></select><script src="/poc/static/template.js" defer></script><% } %>
+<textarea name="body" aria-label="Kommentar" required maxlength="10000" rows="4" placeholder="Skriv en kommentar…"></textarea>
+<div class="line"><select name="mode" aria-label="Kanal"><% if(can("work")){ %><option value="Intern">Intern anteckning</option><% } if(can("reply")){ %><option value="Portal">Kundsynlig kommentar</option><% if(can("mail")){ %><option value="S/MIME">E-post · S/MIME</option><option value="OpenPGP">E-post · OpenPGP</option><% if(external){ %><option value="SMTP S/MIME">SMTP · S/MIME till <%= external %></option><option value="SMTP OpenPGP">SMTP · OpenPGP till <%= external %></option><% } %><% }} %></select><button class="primary">Skicka</button></div>
+<% if(can("mail")&&can("reply")){ %><small>Lokal e-post går mellan <%= t.team.toLowerCase() %>@cdc.example och <%= t.cid.toLowerCase() %>@cdc.example i demon. Kunden ser brevet i dialogen.</small><% } %>
+</form><% } %></section>
+<section id="files" class="panel attachments"><h2>Bilagor</h2>
+<% for(const f of files){ %><article class="row"><a class="text-button" href="<%= path %>/files/<%= f.id %>"><%= f.name %></a> · <%= f.internal?"Intern":"Kundsynlig" %><br><small>SHA-256 · <%= f.sha %></small></article><% } %>
+<% if(can("reply")||can("work")){ %><form class="stack" method="post" enctype="multipart/form-data" action="<%= path %>/files"><label>Syntetisk fil · högst 2 MiB<input name="file" type="file" required></label>
+<% if(can("work")){ %><label><input type="checkbox" checked name="internal" value="yes"> Endast internt</label><% } %><button class="secondary">Ladda upp</button></form><% } %></section>
+</div>
+<aside class="detail-aside">
+<% for(const [name,fields] of [["Ärendedetaljer",[["Ärendenummer",num(t.id)],["Prioritet",priorities[t.priority]],["Status",statuses[t.status]],["Tjänst / funktion",t.team],["Kund",customer.name],["Ansvarig",t.owner||"Ej tilldelat"],["Skapad",date(t.created)],["Svarsdeadline",date(t.replyDue)],["Lösningsdeadline",date(t.due)],["SLA-läge",closed(t)?"Avslutat":late(t)?"Deadline passerad":"Inom tidsfristen"]]],["Kontakter och referens",[["Kundreferens",t.ref||"Ej angiven"],["Kontakt",t.contact||customer.email]]]]){ %>
+<section class="panel case-metadata"><h2><%= name %></h2><% for(const [k,v] of fields){ %><div class="fact"><div class="fact-label"><%= k %></div><div class="fact-value"><%= v %></div></div><% } %>
+<% if(fields.length===2&&can("work")){ %><details id="contact" class="pad"><summary>Redigera kontakt och referens</summary><form method="post" class="stack" action="<%= path %>/contact"><label>Kontakt<input name="contact" value="<%= t.contact %>"></label><label>Referens<input name="ref" value="<%= t.ref %>"></label><button class="secondary">Spara</button></form></details><% } %></section><% } %>
+<% if(can("work")){ %>
+<form class="panel assignment-panel stack" id="assign" method="post" action="<%= path %>/assign"><h2>Ansvar och delegering</h2><input type="hidden" name="revision" value="<%= t.revision %>">
+<% for(const [label,key,opts] of [["Funktion","team",teams],["Ansvarig","owner",["",...people.map(p=>p.name)]],["Ärendetyp","kind",kinds],["Prioritet","priority",priorities],["Status","status",statuses]]){ %>
+<label><%= label %><select name="<%= key %>"><% for(const [k,v] of Array.isArray(opts)?opts.map(o=>[o,o||"Ej tilldelat"]):Object.entries(opts)){ %><option value="<%= k %>" <%= t[key]===k?"selected":"" %>><%= v %></option><% } %></select></label><% } %>
+<button class="primary">Spara ändringar</button></form><% } %>
+</aside></div>

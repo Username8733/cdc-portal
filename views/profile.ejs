@@ -1,0 +1,42 @@
+<% const path="/poc/customers/"+c.cid; %>
+<% if(staff){ %><a class="text-button" href="/poc/customers">← Alla kunder</a><% } %>
+<div class="section-heading profile-head"><div class="client-name"><span class="seal"><%= c.prefix %></span><div><span class="eyebrow"><%= c.cid %> · <%= c.sector %></span><h1><%= c.name %></h1></div></div>
+<div class="line"><a class="secondary" href="/poc/cases?cid=<%= c.cid %>">Ärenden</a><a class="secondary" href="/poc/ioc?cid=<%= c.cid %>">IOC:er</a><% if(can("kpi")){ %><a href="/poc/reports?cid=<%= c.cid %>" class="primary">Månadsrapport</a><% } %></div></div>
+<div class="profile-layout"><div class="case-column">
+<section id="manager" class="panel pad stack"><div class="line"><div class="grow"><span class="eyebrow">KUNDANSVARIG · SDM</span><h2><%= c.manager||"Ej tilldelad" %></h2></div><a class="secondary" href="/poc/services?cid=<%= c.cid %>">Tjänster</a><a class="primary" href="/poc/meetings/<%= c.cid %>">Mötesjournal</a></div>
+<% if(can("admin")){ %><details><summary>Ändra kundansvarig</summary>
+<form class="line" action="/poc/manager/<%= c.cid %>" method="post"><input type="hidden" name="revision" value="<%= c.revision %>">
+<select aria-label="Kundansvarig" name="manager"><option value="">Ej tilldelad</option><% for(const u of managers){ %><option value="<%= u.name %>" <%= u.name===c.manager?"selected":"" %>><%= u.name %> · <%= memberships(u).join(" · ") %></option><% } %></select>
+<button class="secondary">Spara kundansvar</button></form><small>Öppna förfrågningar och åtkomst till interna mötesanteckningar följer med vid bytet.</small></details><% } %></section>
+<section class="panel pad stack"><h2>Avtalade tjänster</h2>
+<div class="line"><% for(const g of serviceKeys){ if(c.services.split(",").includes(g)){ %><span class="service <%= g %>"><%= services[g].name %> · <%= services[g].title %></span><% }} if(!c.services){ %><p>Inga tjänster angivna</p><% } %></div>
+<div class="profile-facts"><div><small>Kontaktadress</small><br><b><%= c.email %></b></div><div><small>Svarsfrist</small><br><b><%= c.response %> timmar</b></div><div><small>Lösningsfrist</small><br><b><%= c.resolution %> timmar</b></div></div>
+<% if(c.description){ %><p class="comment-body"><%= c.description %></p><% } if(staff){ %>
+<details id="edit"><summary>Redigera kund och tjänster</summary>
+<form method="post" class="stack" action="<%= path %>/profile">
+<input type="hidden" name="revision" value="<%= c.revision %>">
+<div class="fields"><% for(const [key,label,type] of [["name","Kundnamn"],["prefix","Ärendeprefix"],["sector","Bransch"],["email","Kontaktadress","email"],["response","Svarstid (h)","number"],["resolution","Lösningstid (h)","number"]]){ %>
+<label><%= label %><input name="<%= key %>" type="<%= type||'text' %>" value="<%= c[key] %>" required></label><% } %></div>
+<small>Prefixet visas även på äldre ärenden. Gamla ID:n går att söka på. Nya tidsfrister gäller kommande ärenden.</small>
+<div class="line"><% for(const g of serviceKeys){ %><label><input type="checkbox" name="<%= g %>" value="yes" <%= c.services.split(",").includes(g)?"checked":"" %>> <%= services[g].name %></label><% } %></div>
+<label>Beskrivning som kunden kan se<textarea name="description" rows="3"><%= c.description %></textarea></label>
+<button class="primary">Spara kundprofil</button></form></details><% } %></section>
+<section class="panel pad"><h2>Kontaktpersoner</h2>
+<% for(const p of [...contacts,...(staff?[{}]:[])]){ %><article class="row">
+<% if(p.id){ %><strong><%= p.name %></strong> · <%= p.job %> <%= p.active?"":"· Inaktiv" %><p><%= [p.email,p.phone].filter(Boolean).join(" · ") %></p><% } %>
+<% if(staff){ %><details><summary><%= p.id?"Redigera kontakt":"+ Lägg till kontaktperson" %></summary>
+<form method="post" class="stack" action="<%= path %>/contact"><input type="hidden" name="revision" value="<%= c.revision %>"><input type="hidden" name="id" value="<%= p.id||'' %>">
+<div class="fields"><% for(const [k,l] of [["name","Namn"],["job","Roll"],["email","E-post"],["phone","Telefon"]]){ %><label><%= l %><input name="<%= k %>" value="<%= p[k]||'' %>" <%= k==='phone'?'':'required' %>></label><% } %></div>
+<label><input name="active" type="checkbox" value="yes" <%= p.active!==0?"checked":"" %>> Aktiv och synlig för kunden</label>
+<button class="secondary">Spara kontakt</button></form></details><% } %></article><% } %></section>
+<% if(staff){ %><section class="panel pad" id="users"><div class="line"><h2 class="grow">Användare · <%= accounts.length %></h2>
+<% if(can("admin")){ %><a class="secondary" href="/poc/admin/user?cid=<%= c.cid %>">+ Nytt kundkonto</a><% } %></div>
+<% for(const a of accounts){ %><article class="row"><strong><%= a.display||a.name %></strong> · <%= memberships(a).join(" · ") %> <span class="chip <%= a.active?'green':'orange' %>"><%= a.active?"Aktiv":"Inaktiv" %></span>
+<p><%= [a.name,a.email,a.phone].filter(Boolean).join(" · ") %></p>
+<details><summary>Redigera användaruppgifter</summary><form method="post" action="<%= path %>/person" class="stack">
+<input type="hidden" name="revision" value="<%= c.revision %>"><input type="hidden" name="name" value="<%= a.name %>">
+<label>Visningsnamn<input name="display" value="<%= a.display||a.name %>" required></label><label>E-post<input name="email" type="email" value="<%= a.email||'' %>" required></label><label>Telefon<input name="phone" value="<%= a.phone||'' %>"></label><button class="secondary">Spara uppgifter</button></form></details></article><% } %>
+<% if(can("admin")){ %><a class="text-button" href="/poc/admin">Hantera konton och behörigheter →</a><% } %></section><% } %>
+</div><aside class="case-column"><% if(staff){ %><section id="history" class="panel"><div class="panel-title"><h2>Uppdateringar</h2><span class="chip purple">Internt</span></div>
+<div class="timeline-list"><% for(const h of history){ %><details class="timeline-entry" <%= h===history[0]?"open":"" %>><summary><strong><%= h.author %></strong><time title="<%= new Date(h.at).toISOString() %>"><%= date(h.at) %></time><span><%= h.body.split("\n")[0].slice(0,68) %></span></summary><div class="comment-body"><%= h.body %></div></details><% } %></div></section><% } %>
+<section class="panel pad"><h2>Senaste ärenden</h2><% for(const t of recent){ %><a class="row" href="/poc/cases/<%= t.id %>"><span class="text-button"><%= num(t.id) %></span> · <%= statuses[t.status] %><br><%= t.title %></a><% } %></section></aside></div>

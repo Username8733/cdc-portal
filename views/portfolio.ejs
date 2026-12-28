@@ -1,0 +1,9 @@
+<div class="section-heading"><div><span class="eyebrow">SERVICE DELIVERY MANAGEMENT</span><h1>Mina kunder</h1><p><%= portfolio.length %> tilldelade kunder · <%= pending.filter(x=>x.state==="new").length %> nya mötesförfrågningar</p></div><a class="secondary" href="/poc/customers">Alla kunder →</a></div>
+<%- include("meetQueue") %>
+<section class="panel directory portfolio"><% for(const c of portfolio){ %>
+<article class="client"><a href="/poc/customers/<%= c.cid %>" class="client-name"><span class="seal"><%= c.prefix %></span><div><h2><%= c.name %></h2><small><%= c.sector %> · <%= c.cases %> öppna ärenden</small></div></a>
+<div class="services"><% for(const g of c.services.split(",").filter(Boolean)){ %><span class="service <%= g %>"><%= services[g].name %></span><% } %></div>
+<div><small>Senaste möte</small><br><b><%= c.last||"Inget registrerat" %></b></div>
+<div class="line"><a class="text-button" href="/poc/meetings/<%= c.cid %>">Journal (<%= c.meetings %>)</a><a class="secondary" href="/poc/meetings/<%= c.cid %>#write">+ Ny anteckning</a></div>
+</article><% } if(!portfolio.length){ %><p class="pad">Inga kunder är tilldelade dig. En administratör kan välja kundansvarig på kundkortet.</p><% } %></section>
+<% if(can("admin")){ %><p class="legend">Som administratör ser du alla öppna mötesförfrågningar, även när en kund saknar ansvarig.</p><% } %>

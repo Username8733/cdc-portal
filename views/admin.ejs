@@ -1,0 +1,60 @@
+<% const manage=mode==="manage", org=mode==="customer", client=mode==="user"; %>
+<div class="section-heading"><div><span class="eyebrow">ADMINISTRATION</span>
+<h1><%= manage?"Konton och behörigheter":org?"Ny kund":client?"Nytt kundkonto":"Nytt internt konto" %></h1>
+<p><%= manage?"Rollernas rättigheter kombineras. Personliga undantag har företräde.":org?"Skapa organisationen först. Lägg sedan till användare på kundkortet.":client?"Kontot får endast åtkomst till den valda kunden.":"Intern personal kan arbeta med alla kunder." %></p></div>
+<div class="line">
+<% if(manage){ %>
+<a class="primary" href="/poc/admin/user">+ Nytt konto</a>
+<a class="secondary" href="/poc/admin/customer">+ Ny kund</a>
+<a class="text-button" href="/poc/mailboxes">Funktionsbrevlådor →</a>
+<% }else{ %><a class="secondary" href="/poc/admin">Till administration</a><% } %>
+</div></div>
+<% if(org){ %>
+<form class="panel pad stack entry-form" method="post" action="/poc/admin/customer">
+<h2>Organisation</h2>
+<div class="fields">
+<label>Namn<input name="name" required maxlength="200"></label>
+<label>Bransch<input name="sector" required maxlength="200"></label>
+<label>Kund-ID<input name="cid" value="<%= nextId %>" pattern="C[0-9]{2,6}" required></label>
+<label>Ärendeprefix<input name="prefix" placeholder="SK<%= nextId.slice(1) %>" pattern="[a-zA-Z][a-zA-Z0-9]{1,11}" maxlength="12"></label>
+</div>
+<small>Utan angivet prefix används SK följt av siffrorna i kund-ID:t.</small>
+<label>Kontaktadress<input name="email" type="email" maxlength="200" required></label>
+<label>Kundansvarig<select name="manager"><option value="">Ej tilldelad</option><% for(const p of managers){ %><option value="<%= p.name %>"><%= p.name %> · <%= memberships(p).join(" · ") %></option><% } %></select></label>
+<fieldset class="role-picker"><legend>Avtalade tjänster</legend><div class="line"><% for(const g of serviceKeys){ %><label><input type="checkbox" name="<%= g %>" value="yes" <%= teams.includes(g)?"checked":"" %>> <%= services[g].name %></label><% } %></div></fieldset>
+<button class="primary">Skapa kund</button></form>
+<% }else if(!manage){ %>
+<form class="panel pad stack entry-form" method="post" action="/poc/admin/user">
+<nav class="switcher" aria-label="Kontotyp"><a href="/poc/admin/user" <%- client?'aria-current="page"':'' %>>Kundkonto</a><a href="/poc/admin/user?kind=staff" <%- !client?'aria-current="page"':'' %>>Intern personal</a></nav>
+<input type="hidden" name="kind" value="<%= mode %>">
+<% if(client){ %>
+<label>Kund<select name="cid" required><option value="">Välj kund</option><% for(const c of customers){ %><option value="<%= c.cid %>" <%= c.cid===cid?"selected":"" %>><%= c.name %> · <%= c.cid %></option><% } %></select></label>
+<a class="text-button" href="/poc/admin/customer">+ Skapa ny kund</a>
+<% } %>
+<label>Användarnamn<input name="name" required maxlength="50" pattern="[a-zA-Z0-9._\-]+" autocomplete="off"></label>
+<label>Lösenord<input type="password" name="password" minlength="8" maxlength="200" <%= shared?"":"required" %> placeholder="<%= shared?'Tomt ger demolösenordet':'' %>" autocomplete="new-password"></label>
+<%- include("rolePicker",{customerRole:client,selected:client?["Kundläsare"]:[]}) %>
+<% if(!client&&role==="Admin"){ %><label><input type="checkbox" name="admin" value="yes"> Administratörsrättigheter</label><% } %>
+<button class="primary">Skapa konto</button></form>
+<% }else{ %>
+<section class="panel pad"><h2>Grupper</h2>
+<% for(const g of groups.filter(g=>g.name!=="Admin")){ %>
+<details class="row"><summary><%= g.name %> · <%= users.filter(u=>u.selected.includes(g.name)).length %> konton</summary><form method="post" action="/poc/admin/group" class="line"><input type="hidden" name="role" value="<%= g.name %>">
+<% for(const k of g.name.startsWith("Kund")?roles.Kund:roles.SOC){ %><label><input type="checkbox" name="<%= k %>" value="yes" <%= JSON.parse(g.grants).includes(k)?"checked":"" %>> <%= rights[k] %></label><% } %><button class="secondary">Spara grupp</button></form></details><% } %></section>
+<section class="panel pad"><h2>Personer · <%= users.length %></h2><p>Välj ett konto för att ändra roller och undantag. När du sparar loggas personen ut.</p>
+<% for(const u of users){ const editable=u.role!=="Admin"&&u.name!==me&&(role==="Admin"||!JSON.parse(u.rules).admin); %>
+<details class="row" id="person-<%= u.name %>" <%= u.name===saved?"open":"" %>>
+<summary><%= u.name %> · <%= u.selected.join(" · ") %> · <%= u.cid?customers.find(c=>c.cid===u.cid).name+" ("+u.cid+")":"Intern personal" %> <%= JSON.parse(u.rules).admin?"· Administratör":"" %> <%= u.active?"":"· Inaktiv" %></summary>
+<% if(u.name===saved){ %><p class="feedback" role="status">Kontot har sparats.</p><% } %>
+<% if(editable){ %>
+<form method="post" action="/poc/admin/person" class="stack person-form">
+<input type="hidden" name="name" value="<%= u.name %>">
+<%- include("rolePicker",{customerRole:!!u.cid, selected:u.selected}) %>
+<div class="override-grid"><% for(const k of u.cid?roles.Kund:roles.SOC){const override=JSON.parse(u.rules)[k] %>
+<label><%= rights[k] %><select name="<%= k %>"><option value="">Ärv</option><option value="yes" <%= override===true?"selected":"" %>>Tillåt</option><option value="no" <%= override===false?"selected":"" %>>Neka</option></select></label><% } %></div>
+<% if(!u.cid&&role==="Admin"){ %><label><input type="checkbox" name="admin" value="yes" <%= JSON.parse(u.rules).admin?"checked":"" %>> Administratörsrättigheter</label><% } %>
+<label>Nytt lösenord (valfritt)<input type="password" name="password" minlength="12" autocomplete="new-password"></label>
+<div class="line"><label><input name="active" type="checkbox" value="yes" <%= u.active?"checked":"" %>> Aktiv</label><button class="primary">Spara person</button></div></form>
+<% }else{ %><p>Kontots behörigheter kan inte ändras med din inloggning.</p><% } %></details><% } %></section>
+<% } %>
+<script src="/poc/static/roles.js" defer></script>

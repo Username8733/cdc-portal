@@ -1,0 +1,6034 @@
+[
+  {
+    "case_id": "CDC-0001",
+    "customer_id": "C01",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0001",
+    "title": "Misstänkt PowerShell – C01/1",
+    "description": "Helt syntetisk SOC-övning för C01. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "New",
+    "severity": "High",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-01T12:00:00Z",
+    "updated_at": "2026-11-01T14:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-01T16:00:00Z",
+      "resolution_due_at": "2026-11-03T12:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0001-created",
+        "timestamp": "2026-11-01T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0001-triage",
+        "timestamp": "2026-11-01T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0001-PUB",
+        "visibility": "customer",
+        "author": "customer-01",
+        "created_at": "2026-11-01T12:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0001-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-01T12:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0001-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [
+      "EVID-C01"
+    ],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0002",
+    "customer_id": "C01",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0002",
+    "title": "Analys av simulerad domän – C01/2",
+    "description": "Helt syntetisk SOC+TI-övning för C01. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "InProgress",
+    "severity": "Critical",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-01T16:00:00Z",
+    "updated_at": "2026-11-01T18:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-01T20:00:00Z",
+      "resolution_due_at": "2026-11-03T16:00:00Z",
+      "first_response_at": "2026-11-01T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0002-created",
+        "timestamp": "2026-11-01T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0002-triage",
+        "timestamp": "2026-11-01T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0002-PUB",
+        "visibility": "customer",
+        "author": "customer-01",
+        "created_at": "2026-11-01T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0002-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-01T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0002-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-01T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0002-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0003",
+    "customer_id": "C01",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Komprometterat testkonto – C01/3",
+    "description": "Helt syntetisk SOC+IRT-övning för C01. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "IRT"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Low",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-01T20:00:00Z",
+    "updated_at": "2026-11-01T22:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-02T00:00:00Z",
+      "resolution_due_at": "2026-11-03T20:00:00Z",
+      "first_response_at": "2026-11-01T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0003-created",
+        "timestamp": "2026-11-01T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0003-triage",
+        "timestamp": "2026-11-01T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0003-PUB",
+        "visibility": "customer",
+        "author": "customer-01",
+        "created_at": "2026-11-01T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0003-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-01T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0003-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-01T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0003-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0004",
+    "customer_id": "C01",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Ransomwarescenario utan malware – C01/4",
+    "description": "Helt syntetisk SOC+TI+IRT-övning för C01. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI",
+      "IRT"
+    ],
+    "status": "Resolved",
+    "severity": "Medium",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-02T00:00:00Z",
+    "updated_at": "2026-11-02T02:00:00Z",
+    "closed_at": "2026-11-03T00:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-02T04:00:00Z",
+      "resolution_due_at": "2026-11-04T00:00:00Z",
+      "first_response_at": "2026-11-02T01:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0004-created",
+        "timestamp": "2026-11-02T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0004-triage",
+        "timestamp": "2026-11-02T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0004-PUB",
+        "visibility": "customer",
+        "author": "customer-01",
+        "created_at": "2026-11-02T00:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0004-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-02T00:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0004-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-02T01:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0004-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0005",
+    "customer_id": "C01",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Kundspecifik TI-rekommendation – C01/5",
+    "description": "Helt syntetisk TI-övning för C01. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "Closed",
+    "severity": "High",
+    "owner": "ti-alpha",
+    "created_at": "2026-11-02T04:00:00Z",
+    "updated_at": "2026-11-02T06:00:00Z",
+    "closed_at": "2026-11-03T04:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-02T08:00:00Z",
+      "resolution_due_at": "2026-11-04T04:00:00Z",
+      "first_response_at": "2026-11-02T05:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0005-created",
+        "timestamp": "2026-11-02T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0005-triage",
+        "timestamp": "2026-11-02T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0005-PUB",
+        "visibility": "customer",
+        "author": "customer-01",
+        "created_at": "2026-11-02T04:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0005-INT",
+        "visibility": "internal",
+        "author": "ti-alpha",
+        "created_at": "2026-11-02T04:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0005-ANS",
+        "visibility": "customer",
+        "author": "ti-alpha",
+        "created_at": "2026-11-02T05:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0005-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-alpha",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0006",
+    "customer_id": "C01",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Forensisk analys av inert logg – C01/6",
+    "description": "Helt syntetisk IRT-övning för C01. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "IRT"
+    ],
+    "status": "New",
+    "severity": "Critical",
+    "owner": "irt-alpha",
+    "created_at": "2026-11-02T08:00:00Z",
+    "updated_at": "2026-11-02T10:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-02T12:00:00Z",
+      "resolution_due_at": "2026-11-04T08:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0006-created",
+        "timestamp": "2026-11-02T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0006-triage",
+        "timestamp": "2026-11-02T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0006-PUB",
+        "visibility": "customer",
+        "author": "customer-01",
+        "created_at": "2026-11-02T08:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0006-INT",
+        "visibility": "internal",
+        "author": "irt-alpha",
+        "created_at": "2026-11-02T08:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0006-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "irt-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0007",
+    "customer_id": "C01",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Misstänkt PowerShell – C01/7",
+    "description": "Helt syntetisk SOC-övning för C01. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "InProgress",
+    "severity": "Low",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-02T12:00:00Z",
+    "updated_at": "2026-11-02T14:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-02T16:00:00Z",
+      "resolution_due_at": "2026-11-04T12:00:00Z",
+      "first_response_at": "2026-11-02T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0007-created",
+        "timestamp": "2026-11-02T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0007-triage",
+        "timestamp": "2026-11-02T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0007-PUB",
+        "visibility": "customer",
+        "author": "customer-01",
+        "created_at": "2026-11-02T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0007-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-02T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0007-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-02T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0007-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0008",
+    "customer_id": "C01",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Oväntad administratörsaktivitet – C01/8",
+    "description": "Helt syntetisk SOC-övning för C01. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Medium",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-02T16:00:00Z",
+    "updated_at": "2026-11-02T18:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-02T20:00:00Z",
+      "resolution_due_at": "2026-11-04T16:00:00Z",
+      "first_response_at": "2026-11-02T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0008-created",
+        "timestamp": "2026-11-02T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0008-triage",
+        "timestamp": "2026-11-02T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0008-PUB",
+        "visibility": "customer",
+        "author": "customer-01",
+        "created_at": "2026-11-02T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0008-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-02T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0008-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-02T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0008-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0009",
+    "customer_id": "C02",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0009",
+    "title": "Oväntad administratörsaktivitet – C02/1",
+    "description": "Helt syntetisk SOC-övning för C02. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "Resolved",
+    "severity": "Critical",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-02T20:00:00Z",
+    "updated_at": "2026-11-02T22:00:00Z",
+    "closed_at": "2026-11-03T20:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-03T04:00:00Z",
+      "resolution_due_at": "2026-11-05T20:00:00Z",
+      "first_response_at": "2026-11-02T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0009-created",
+        "timestamp": "2026-11-02T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0009-triage",
+        "timestamp": "2026-11-02T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0009-PUB",
+        "visibility": "customer",
+        "author": "customer-02",
+        "created_at": "2026-11-02T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0009-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-02T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0009-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-02T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0009-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [
+      "EVID-C02"
+    ],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0010",
+    "customer_id": "C02",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0010",
+    "title": "Phishingkampanj med TI-koppling – C02/2",
+    "description": "Helt syntetisk SOC+TI-övning för C02. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "Closed",
+    "severity": "Low",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-03T00:00:00Z",
+    "updated_at": "2026-11-03T02:00:00Z",
+    "closed_at": "2026-11-04T00:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-03T08:00:00Z",
+      "resolution_due_at": "2026-11-06T00:00:00Z",
+      "first_response_at": "2026-11-03T01:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0010-created",
+        "timestamp": "2026-11-03T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0010-triage",
+        "timestamp": "2026-11-03T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0010-PUB",
+        "visibility": "customer",
+        "author": "customer-02",
+        "created_at": "2026-11-03T00:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0010-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-03T00:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0010-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-03T01:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0010-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0011",
+    "customer_id": "C02",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Misstänkt simulerad exfiltration – C02/3",
+    "description": "Helt syntetisk SOC+IRT-övning för C02. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "IRT"
+    ],
+    "status": "New",
+    "severity": "Medium",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-03T04:00:00Z",
+    "updated_at": "2026-11-03T06:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-03T12:00:00Z",
+      "resolution_due_at": "2026-11-06T04:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0011-created",
+        "timestamp": "2026-11-03T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0011-triage",
+        "timestamp": "2026-11-03T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0011-PUB",
+        "visibility": "customer",
+        "author": "customer-02",
+        "created_at": "2026-11-03T04:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0011-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-03T04:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0011-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0012",
+    "customer_id": "C02",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Tvärfunktionell incidentövning – C02/4",
+    "description": "Helt syntetisk SOC+TI+IRT-övning för C02. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI",
+      "IRT"
+    ],
+    "status": "InProgress",
+    "severity": "High",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-03T08:00:00Z",
+    "updated_at": "2026-11-03T10:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-03T16:00:00Z",
+      "resolution_due_at": "2026-11-06T08:00:00Z",
+      "first_response_at": "2026-11-03T09:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0012-created",
+        "timestamp": "2026-11-03T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0012-triage",
+        "timestamp": "2026-11-03T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0012-PUB",
+        "visibility": "customer",
+        "author": "customer-02",
+        "created_at": "2026-11-03T08:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0012-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-03T08:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0012-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-03T09:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0012-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0013",
+    "customer_id": "C02",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Syntetisk kampanj mot kundprofil – C02/5",
+    "description": "Helt syntetisk TI-övning för C02. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Critical",
+    "owner": "ti-alpha",
+    "created_at": "2026-11-03T12:00:00Z",
+    "updated_at": "2026-11-03T14:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-03T20:00:00Z",
+      "resolution_due_at": "2026-11-06T12:00:00Z",
+      "first_response_at": "2026-11-03T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0013-created",
+        "timestamp": "2026-11-03T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0013-triage",
+        "timestamp": "2026-11-03T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0013-PUB",
+        "visibility": "customer",
+        "author": "customer-02",
+        "created_at": "2026-11-03T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0013-INT",
+        "visibility": "internal",
+        "author": "ti-alpha",
+        "created_at": "2026-11-03T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0013-ANS",
+        "visibility": "customer",
+        "author": "ti-alpha",
+        "created_at": "2026-11-03T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0013-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0014",
+    "customer_id": "C02",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Utredning av syntetisk arbetsstation – C02/6",
+    "description": "Helt syntetisk IRT-övning för C02. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "IRT"
+    ],
+    "status": "Resolved",
+    "severity": "Low",
+    "owner": "irt-alpha",
+    "created_at": "2026-11-03T16:00:00Z",
+    "updated_at": "2026-11-03T18:00:00Z",
+    "closed_at": "2026-11-04T16:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-04T00:00:00Z",
+      "resolution_due_at": "2026-11-06T16:00:00Z",
+      "first_response_at": "2026-11-03T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0014-created",
+        "timestamp": "2026-11-03T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0014-triage",
+        "timestamp": "2026-11-03T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0014-PUB",
+        "visibility": "customer",
+        "author": "customer-02",
+        "created_at": "2026-11-03T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0014-INT",
+        "visibility": "internal",
+        "author": "irt-alpha",
+        "created_at": "2026-11-03T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0014-ANS",
+        "visibility": "customer",
+        "author": "irt-alpha",
+        "created_at": "2026-11-03T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0014-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "irt-alpha",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0015",
+    "customer_id": "C02",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Oväntad administratörsaktivitet – C02/7",
+    "description": "Helt syntetisk SOC-övning för C02. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "Closed",
+    "severity": "Medium",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-03T20:00:00Z",
+    "updated_at": "2026-11-03T22:00:00Z",
+    "closed_at": "2026-11-04T20:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-04T04:00:00Z",
+      "resolution_due_at": "2026-11-06T20:00:00Z",
+      "first_response_at": "2026-11-03T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0015-created",
+        "timestamp": "2026-11-03T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0015-triage",
+        "timestamp": "2026-11-03T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0015-PUB",
+        "visibility": "customer",
+        "author": "customer-02",
+        "created_at": "2026-11-03T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0015-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-03T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0015-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-03T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0015-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0016",
+    "customer_id": "C02",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Avvikande VPN-inloggning – C02/8",
+    "description": "Helt syntetisk SOC-övning för C02. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "New",
+    "severity": "High",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-04T00:00:00Z",
+    "updated_at": "2026-11-04T02:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-04T08:00:00Z",
+      "resolution_due_at": "2026-11-07T00:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0016-created",
+        "timestamp": "2026-11-04T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0016-triage",
+        "timestamp": "2026-11-04T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0016-PUB",
+        "visibility": "customer",
+        "author": "customer-02",
+        "created_at": "2026-11-04T00:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0016-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-04T00:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0016-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0017",
+    "customer_id": "C03",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0017",
+    "title": "Avvikande VPN-inloggning – C03/1",
+    "description": "Helt syntetisk SOC-övning för C03. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "InProgress",
+    "severity": "Low",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-04T04:00:00Z",
+    "updated_at": "2026-11-04T06:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-04T08:00:00Z",
+      "resolution_due_at": "2026-11-06T04:00:00Z",
+      "first_response_at": "2026-11-04T05:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0017-created",
+        "timestamp": "2026-11-04T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0017-triage",
+        "timestamp": "2026-11-04T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0017-PUB",
+        "visibility": "customer",
+        "author": "customer-03",
+        "created_at": "2026-11-04T04:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0017-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-04T04:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0017-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-04T05:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0017-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [
+      "EVID-C03"
+    ],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0018",
+    "customer_id": "C03",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0018",
+    "title": "Korrelerad indikator i logg – C03/2",
+    "description": "Helt syntetisk SOC+TI-övning för C03. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Medium",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-04T08:00:00Z",
+    "updated_at": "2026-11-04T10:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-04T12:00:00Z",
+      "resolution_due_at": "2026-11-06T08:00:00Z",
+      "first_response_at": "2026-11-04T09:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0018-created",
+        "timestamp": "2026-11-04T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0018-triage",
+        "timestamp": "2026-11-04T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0018-PUB",
+        "visibility": "customer",
+        "author": "customer-03",
+        "created_at": "2026-11-04T08:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0018-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-04T08:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0018-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-04T09:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0018-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0019",
+    "customer_id": "C03",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Incident med logganalys – C03/3",
+    "description": "Helt syntetisk SOC+IRT-övning för C03. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "IRT"
+    ],
+    "status": "Resolved",
+    "severity": "High",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-04T12:00:00Z",
+    "updated_at": "2026-11-04T14:00:00Z",
+    "closed_at": "2026-11-05T12:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-04T16:00:00Z",
+      "resolution_due_at": "2026-11-06T12:00:00Z",
+      "first_response_at": "2026-11-04T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0019-created",
+        "timestamp": "2026-11-04T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0019-triage",
+        "timestamp": "2026-11-04T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0019-PUB",
+        "visibility": "customer",
+        "author": "customer-03",
+        "created_at": "2026-11-04T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0019-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-04T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0019-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-04T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0019-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0020",
+    "customer_id": "C03",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Simulerad C2-utredning – C03/4",
+    "description": "Helt syntetisk SOC+TI+IRT-övning för C03. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI",
+      "IRT"
+    ],
+    "status": "Closed",
+    "severity": "Critical",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-04T16:00:00Z",
+    "updated_at": "2026-11-04T18:00:00Z",
+    "closed_at": "2026-11-05T16:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-04T20:00:00Z",
+      "resolution_due_at": "2026-11-06T16:00:00Z",
+      "first_response_at": "2026-11-04T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0020-created",
+        "timestamp": "2026-11-04T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0020-triage",
+        "timestamp": "2026-11-04T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0020-PUB",
+        "visibility": "customer",
+        "author": "customer-03",
+        "created_at": "2026-11-04T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0020-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-04T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0020-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-04T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0020-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0021",
+    "customer_id": "C03",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Hotaktörsprofil för test – C03/5",
+    "description": "Helt syntetisk TI-övning för C03. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "New",
+    "severity": "Low",
+    "owner": "ti-alpha",
+    "created_at": "2026-11-04T20:00:00Z",
+    "updated_at": "2026-11-04T22:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-05T00:00:00Z",
+      "resolution_due_at": "2026-11-06T20:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0021-created",
+        "timestamp": "2026-11-04T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0021-triage",
+        "timestamp": "2026-11-04T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0021-PUB",
+        "visibility": "customer",
+        "author": "customer-03",
+        "created_at": "2026-11-04T20:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0021-INT",
+        "visibility": "internal",
+        "author": "ti-alpha",
+        "created_at": "2026-11-04T20:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0021-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0022",
+    "customer_id": "C03",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Verifiering av incidenttidslinje – C03/6",
+    "description": "Helt syntetisk IRT-övning för C03. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "IRT"
+    ],
+    "status": "InProgress",
+    "severity": "Medium",
+    "owner": "irt-alpha",
+    "created_at": "2026-11-05T00:00:00Z",
+    "updated_at": "2026-11-05T02:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-05T04:00:00Z",
+      "resolution_due_at": "2026-11-07T00:00:00Z",
+      "first_response_at": "2026-11-05T01:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0022-created",
+        "timestamp": "2026-11-05T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0022-triage",
+        "timestamp": "2026-11-05T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0022-PUB",
+        "visibility": "customer",
+        "author": "customer-03",
+        "created_at": "2026-11-05T00:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0022-INT",
+        "visibility": "internal",
+        "author": "irt-alpha",
+        "created_at": "2026-11-05T00:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0022-ANS",
+        "visibility": "customer",
+        "author": "irt-alpha",
+        "created_at": "2026-11-05T01:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0022-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "irt-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0023",
+    "customer_id": "C03",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Avvikande VPN-inloggning – C03/7",
+    "description": "Helt syntetisk SOC-övning för C03. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "High",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-05T04:00:00Z",
+    "updated_at": "2026-11-05T06:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-05T08:00:00Z",
+      "resolution_due_at": "2026-11-07T04:00:00Z",
+      "first_response_at": "2026-11-05T05:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0023-created",
+        "timestamp": "2026-11-05T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0023-triage",
+        "timestamp": "2026-11-05T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0023-PUB",
+        "visibility": "customer",
+        "author": "customer-03",
+        "created_at": "2026-11-05T04:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0023-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-05T04:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0023-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-05T05:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0023-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0024",
+    "customer_id": "C03",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Misstänkt PowerShell – C03/8",
+    "description": "Helt syntetisk SOC-övning för C03. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "Resolved",
+    "severity": "Critical",
+    "owner": "soc-alpha",
+    "created_at": "2026-11-05T08:00:00Z",
+    "updated_at": "2026-11-05T10:00:00Z",
+    "closed_at": "2026-11-06T08:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-05T12:00:00Z",
+      "resolution_due_at": "2026-11-07T08:00:00Z",
+      "first_response_at": "2026-11-05T09:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0024-created",
+        "timestamp": "2026-11-05T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0024-triage",
+        "timestamp": "2026-11-05T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0024-PUB",
+        "visibility": "customer",
+        "author": "customer-03",
+        "created_at": "2026-11-05T08:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0024-INT",
+        "visibility": "internal",
+        "author": "soc-alpha",
+        "created_at": "2026-11-05T08:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0024-ANS",
+        "visibility": "customer",
+        "author": "soc-alpha",
+        "created_at": "2026-11-05T09:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0024-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-alpha",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0025",
+    "customer_id": "C04",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0025",
+    "title": "Misstänkt PowerShell – C04/1",
+    "description": "Helt syntetisk SOC-övning för C04. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "Closed",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-05T12:00:00Z",
+    "updated_at": "2026-11-05T14:00:00Z",
+    "closed_at": "2026-11-06T12:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-05T20:00:00Z",
+      "resolution_due_at": "2026-11-08T12:00:00Z",
+      "first_response_at": "2026-11-05T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0025-created",
+        "timestamp": "2026-11-05T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0025-triage",
+        "timestamp": "2026-11-05T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0025-PUB",
+        "visibility": "customer",
+        "author": "customer-04",
+        "created_at": "2026-11-05T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0025-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-05T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0025-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-05T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0025-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [
+      "EVID-C04"
+    ],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0026",
+    "customer_id": "C04",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0026",
+    "title": "Analys av simulerad domän – C04/2",
+    "description": "Helt syntetisk SOC+TI-övning för C04. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "New",
+    "severity": "High",
+    "owner": "soc-other",
+    "created_at": "2026-11-05T16:00:00Z",
+    "updated_at": "2026-11-05T18:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-06T00:00:00Z",
+      "resolution_due_at": "2026-11-08T16:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0026-created",
+        "timestamp": "2026-11-05T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0026-triage",
+        "timestamp": "2026-11-05T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0026-PUB",
+        "visibility": "customer",
+        "author": "customer-04",
+        "created_at": "2026-11-05T16:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0026-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-05T16:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0026-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0027",
+    "customer_id": "C04",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Komprometterat testkonto – C04/3",
+    "description": "Helt syntetisk SOC+IRT-övning för C04. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "IRT"
+    ],
+    "status": "InProgress",
+    "severity": "Critical",
+    "owner": "soc-other",
+    "created_at": "2026-11-05T20:00:00Z",
+    "updated_at": "2026-11-05T22:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-06T04:00:00Z",
+      "resolution_due_at": "2026-11-08T20:00:00Z",
+      "first_response_at": "2026-11-05T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0027-created",
+        "timestamp": "2026-11-05T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0027-triage",
+        "timestamp": "2026-11-05T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0027-PUB",
+        "visibility": "customer",
+        "author": "customer-04",
+        "created_at": "2026-11-05T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0027-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-05T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0027-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-05T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0027-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0028",
+    "customer_id": "C04",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Ransomwarescenario utan malware – C04/4",
+    "description": "Helt syntetisk SOC+TI+IRT-övning för C04. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI",
+      "IRT"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-06T00:00:00Z",
+    "updated_at": "2026-11-06T02:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-06T08:00:00Z",
+      "resolution_due_at": "2026-11-09T00:00:00Z",
+      "first_response_at": "2026-11-06T01:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0028-created",
+        "timestamp": "2026-11-06T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0028-triage",
+        "timestamp": "2026-11-06T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0028-PUB",
+        "visibility": "customer",
+        "author": "customer-04",
+        "created_at": "2026-11-06T00:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0028-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-06T00:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0028-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-06T01:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0028-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0029",
+    "customer_id": "C04",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Kundspecifik TI-rekommendation – C04/5",
+    "description": "Helt syntetisk TI-övning för C04. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "Resolved",
+    "severity": "Medium",
+    "owner": "ti-other",
+    "created_at": "2026-11-06T04:00:00Z",
+    "updated_at": "2026-11-06T06:00:00Z",
+    "closed_at": "2026-11-07T04:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-06T12:00:00Z",
+      "resolution_due_at": "2026-11-09T04:00:00Z",
+      "first_response_at": "2026-11-06T05:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0029-created",
+        "timestamp": "2026-11-06T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0029-triage",
+        "timestamp": "2026-11-06T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0029-PUB",
+        "visibility": "customer",
+        "author": "customer-04",
+        "created_at": "2026-11-06T04:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0029-INT",
+        "visibility": "internal",
+        "author": "ti-other",
+        "created_at": "2026-11-06T04:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0029-ANS",
+        "visibility": "customer",
+        "author": "ti-other",
+        "created_at": "2026-11-06T05:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0029-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0030",
+    "customer_id": "C04",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Forensisk analys av inert logg – C04/6",
+    "description": "Helt syntetisk IRT-övning för C04. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "IRT"
+    ],
+    "status": "Closed",
+    "severity": "High",
+    "owner": "irt-other",
+    "created_at": "2026-11-06T08:00:00Z",
+    "updated_at": "2026-11-06T10:00:00Z",
+    "closed_at": "2026-11-07T08:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-06T16:00:00Z",
+      "resolution_due_at": "2026-11-09T08:00:00Z",
+      "first_response_at": "2026-11-06T09:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0030-created",
+        "timestamp": "2026-11-06T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0030-triage",
+        "timestamp": "2026-11-06T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0030-PUB",
+        "visibility": "customer",
+        "author": "customer-04",
+        "created_at": "2026-11-06T08:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0030-INT",
+        "visibility": "internal",
+        "author": "irt-other",
+        "created_at": "2026-11-06T08:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0030-ANS",
+        "visibility": "customer",
+        "author": "irt-other",
+        "created_at": "2026-11-06T09:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0030-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "irt-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0031",
+    "customer_id": "C04",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Misstänkt PowerShell – C04/7",
+    "description": "Helt syntetisk SOC-övning för C04. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "New",
+    "severity": "Critical",
+    "owner": "soc-other",
+    "created_at": "2026-11-06T12:00:00Z",
+    "updated_at": "2026-11-06T14:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-06T20:00:00Z",
+      "resolution_due_at": "2026-11-09T12:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0031-created",
+        "timestamp": "2026-11-06T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0031-triage",
+        "timestamp": "2026-11-06T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0031-PUB",
+        "visibility": "customer",
+        "author": "customer-04",
+        "created_at": "2026-11-06T12:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0031-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-06T12:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0031-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0032",
+    "customer_id": "C04",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Oväntad administratörsaktivitet – C04/8",
+    "description": "Helt syntetisk SOC-övning för C04. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "InProgress",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-06T16:00:00Z",
+    "updated_at": "2026-11-06T18:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-07T00:00:00Z",
+      "resolution_due_at": "2026-11-09T16:00:00Z",
+      "first_response_at": "2026-11-06T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0032-created",
+        "timestamp": "2026-11-06T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0032-triage",
+        "timestamp": "2026-11-06T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0032-PUB",
+        "visibility": "customer",
+        "author": "customer-04",
+        "created_at": "2026-11-06T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0032-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-06T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0032-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-06T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0032-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0033",
+    "customer_id": "C05",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0033",
+    "title": "Oväntad administratörsaktivitet – C05/1",
+    "description": "Helt syntetisk SOC-övning för C05. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "High",
+    "owner": "soc-other",
+    "created_at": "2026-11-06T20:00:00Z",
+    "updated_at": "2026-11-06T22:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-07T00:00:00Z",
+      "resolution_due_at": "2026-11-08T20:00:00Z",
+      "first_response_at": "2026-11-06T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0033-created",
+        "timestamp": "2026-11-06T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0033-triage",
+        "timestamp": "2026-11-06T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0033-PUB",
+        "visibility": "customer",
+        "author": "customer-05",
+        "created_at": "2026-11-06T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0033-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-06T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0033-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-06T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0033-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [
+      "EVID-C05"
+    ],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0034",
+    "customer_id": "C05",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0034",
+    "title": "Phishingkampanj med TI-koppling – C05/2",
+    "description": "Helt syntetisk SOC+TI-övning för C05. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "Resolved",
+    "severity": "Critical",
+    "owner": "soc-other",
+    "created_at": "2026-11-07T00:00:00Z",
+    "updated_at": "2026-11-07T02:00:00Z",
+    "closed_at": "2026-11-08T00:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-07T04:00:00Z",
+      "resolution_due_at": "2026-11-09T00:00:00Z",
+      "first_response_at": "2026-11-07T01:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0034-created",
+        "timestamp": "2026-11-07T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0034-triage",
+        "timestamp": "2026-11-07T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0034-PUB",
+        "visibility": "customer",
+        "author": "customer-05",
+        "created_at": "2026-11-07T00:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0034-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-07T00:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0034-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-07T01:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0034-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0035",
+    "customer_id": "C05",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Misstänkt simulerad exfiltration – C05/3",
+    "description": "Helt syntetisk SOC+IRT-övning för C05. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "IRT"
+    ],
+    "status": "Closed",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-07T04:00:00Z",
+    "updated_at": "2026-11-07T06:00:00Z",
+    "closed_at": "2026-11-08T04:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-07T08:00:00Z",
+      "resolution_due_at": "2026-11-09T04:00:00Z",
+      "first_response_at": "2026-11-07T05:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0035-created",
+        "timestamp": "2026-11-07T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0035-triage",
+        "timestamp": "2026-11-07T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0035-PUB",
+        "visibility": "customer",
+        "author": "customer-05",
+        "created_at": "2026-11-07T04:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0035-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-07T04:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0035-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-07T05:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0035-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0036",
+    "customer_id": "C05",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Tvärfunktionell incidentövning – C05/4",
+    "description": "Helt syntetisk SOC+TI+IRT-övning för C05. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI",
+      "IRT"
+    ],
+    "status": "New",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-07T08:00:00Z",
+    "updated_at": "2026-11-07T10:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-07T12:00:00Z",
+      "resolution_due_at": "2026-11-09T08:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0036-created",
+        "timestamp": "2026-11-07T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0036-triage",
+        "timestamp": "2026-11-07T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0036-PUB",
+        "visibility": "customer",
+        "author": "customer-05",
+        "created_at": "2026-11-07T08:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0036-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-07T08:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0036-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0037",
+    "customer_id": "C05",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Syntetisk kampanj mot kundprofil – C05/5",
+    "description": "Helt syntetisk TI-övning för C05. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "InProgress",
+    "severity": "High",
+    "owner": "ti-other",
+    "created_at": "2026-11-07T12:00:00Z",
+    "updated_at": "2026-11-07T14:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-07T16:00:00Z",
+      "resolution_due_at": "2026-11-09T12:00:00Z",
+      "first_response_at": "2026-11-07T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0037-created",
+        "timestamp": "2026-11-07T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0037-triage",
+        "timestamp": "2026-11-07T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0037-PUB",
+        "visibility": "customer",
+        "author": "customer-05",
+        "created_at": "2026-11-07T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0037-INT",
+        "visibility": "internal",
+        "author": "ti-other",
+        "created_at": "2026-11-07T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0037-ANS",
+        "visibility": "customer",
+        "author": "ti-other",
+        "created_at": "2026-11-07T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0037-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0038",
+    "customer_id": "C05",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Utredning av syntetisk arbetsstation – C05/6",
+    "description": "Helt syntetisk IRT-övning för C05. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "IRT"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Critical",
+    "owner": "irt-other",
+    "created_at": "2026-11-07T16:00:00Z",
+    "updated_at": "2026-11-07T18:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-07T20:00:00Z",
+      "resolution_due_at": "2026-11-09T16:00:00Z",
+      "first_response_at": "2026-11-07T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0038-created",
+        "timestamp": "2026-11-07T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0038-triage",
+        "timestamp": "2026-11-07T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0038-PUB",
+        "visibility": "customer",
+        "author": "customer-05",
+        "created_at": "2026-11-07T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0038-INT",
+        "visibility": "internal",
+        "author": "irt-other",
+        "created_at": "2026-11-07T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0038-ANS",
+        "visibility": "customer",
+        "author": "irt-other",
+        "created_at": "2026-11-07T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0038-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "irt-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0039",
+    "customer_id": "C05",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Oväntad administratörsaktivitet – C05/7",
+    "description": "Helt syntetisk SOC-övning för C05. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "Resolved",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-07T20:00:00Z",
+    "updated_at": "2026-11-07T22:00:00Z",
+    "closed_at": "2026-11-08T20:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-08T00:00:00Z",
+      "resolution_due_at": "2026-11-09T20:00:00Z",
+      "first_response_at": "2026-11-07T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0039-created",
+        "timestamp": "2026-11-07T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0039-triage",
+        "timestamp": "2026-11-07T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0039-PUB",
+        "visibility": "customer",
+        "author": "customer-05",
+        "created_at": "2026-11-07T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0039-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-07T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0039-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-07T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0039-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0040",
+    "customer_id": "C05",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Avvikande VPN-inloggning – C05/8",
+    "description": "Helt syntetisk SOC-övning för C05. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "Closed",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-08T00:00:00Z",
+    "updated_at": "2026-11-08T02:00:00Z",
+    "closed_at": "2026-11-09T00:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-08T04:00:00Z",
+      "resolution_due_at": "2026-11-10T00:00:00Z",
+      "first_response_at": "2026-11-08T01:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0040-created",
+        "timestamp": "2026-11-08T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0040-triage",
+        "timestamp": "2026-11-08T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0040-PUB",
+        "visibility": "customer",
+        "author": "customer-05",
+        "created_at": "2026-11-08T00:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0040-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-08T00:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0040-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-08T01:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0040-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0041",
+    "customer_id": "C06",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0041",
+    "title": "Avvikande VPN-inloggning – C06/1",
+    "description": "Helt syntetisk SOC-övning för C06. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "New",
+    "severity": "Critical",
+    "owner": "soc-other",
+    "created_at": "2026-11-08T04:00:00Z",
+    "updated_at": "2026-11-08T06:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-08T12:00:00Z",
+      "resolution_due_at": "2026-11-11T04:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0041-created",
+        "timestamp": "2026-11-08T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0041-triage",
+        "timestamp": "2026-11-08T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0041-PUB",
+        "visibility": "customer",
+        "author": "customer-06",
+        "created_at": "2026-11-08T04:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0041-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-08T04:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0041-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [
+      "EVID-C06"
+    ],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0042",
+    "customer_id": "C06",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0042",
+    "title": "Korrelerad indikator i logg – C06/2",
+    "description": "Helt syntetisk SOC+TI-övning för C06. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "InProgress",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-08T08:00:00Z",
+    "updated_at": "2026-11-08T10:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-08T16:00:00Z",
+      "resolution_due_at": "2026-11-11T08:00:00Z",
+      "first_response_at": "2026-11-08T09:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0042-created",
+        "timestamp": "2026-11-08T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0042-triage",
+        "timestamp": "2026-11-08T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0042-PUB",
+        "visibility": "customer",
+        "author": "customer-06",
+        "created_at": "2026-11-08T08:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0042-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-08T08:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0042-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-08T09:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0042-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0043",
+    "customer_id": "C06",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Incident med logganalys – C06/3",
+    "description": "Helt syntetisk SOC+IRT-övning för C06. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "IRT"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-08T12:00:00Z",
+    "updated_at": "2026-11-08T14:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-08T20:00:00Z",
+      "resolution_due_at": "2026-11-11T12:00:00Z",
+      "first_response_at": "2026-11-08T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0043-created",
+        "timestamp": "2026-11-08T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0043-triage",
+        "timestamp": "2026-11-08T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0043-PUB",
+        "visibility": "customer",
+        "author": "customer-06",
+        "created_at": "2026-11-08T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0043-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-08T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0043-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-08T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0043-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0044",
+    "customer_id": "C06",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Simulerad C2-utredning – C06/4",
+    "description": "Helt syntetisk SOC+TI+IRT-övning för C06. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI",
+      "IRT"
+    ],
+    "status": "Resolved",
+    "severity": "High",
+    "owner": "soc-other",
+    "created_at": "2026-11-08T16:00:00Z",
+    "updated_at": "2026-11-08T18:00:00Z",
+    "closed_at": "2026-11-09T16:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-09T00:00:00Z",
+      "resolution_due_at": "2026-11-11T16:00:00Z",
+      "first_response_at": "2026-11-08T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0044-created",
+        "timestamp": "2026-11-08T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0044-triage",
+        "timestamp": "2026-11-08T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0044-PUB",
+        "visibility": "customer",
+        "author": "customer-06",
+        "created_at": "2026-11-08T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0044-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-08T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0044-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-08T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0044-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0045",
+    "customer_id": "C06",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Hotaktörsprofil för test – C06/5",
+    "description": "Helt syntetisk TI-övning för C06. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "Closed",
+    "severity": "Critical",
+    "owner": "ti-other",
+    "created_at": "2026-11-08T20:00:00Z",
+    "updated_at": "2026-11-08T22:00:00Z",
+    "closed_at": "2026-11-09T20:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-09T04:00:00Z",
+      "resolution_due_at": "2026-11-11T20:00:00Z",
+      "first_response_at": "2026-11-08T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0045-created",
+        "timestamp": "2026-11-08T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0045-triage",
+        "timestamp": "2026-11-08T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0045-PUB",
+        "visibility": "customer",
+        "author": "customer-06",
+        "created_at": "2026-11-08T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0045-INT",
+        "visibility": "internal",
+        "author": "ti-other",
+        "created_at": "2026-11-08T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0045-ANS",
+        "visibility": "customer",
+        "author": "ti-other",
+        "created_at": "2026-11-08T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0045-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0046",
+    "customer_id": "C06",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Verifiering av incidenttidslinje – C06/6",
+    "description": "Helt syntetisk IRT-övning för C06. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "IRT"
+    ],
+    "status": "New",
+    "severity": "Low",
+    "owner": "irt-other",
+    "created_at": "2026-11-09T00:00:00Z",
+    "updated_at": "2026-11-09T02:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-09T08:00:00Z",
+      "resolution_due_at": "2026-11-12T00:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0046-created",
+        "timestamp": "2026-11-09T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0046-triage",
+        "timestamp": "2026-11-09T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0046-PUB",
+        "visibility": "customer",
+        "author": "customer-06",
+        "created_at": "2026-11-09T00:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0046-INT",
+        "visibility": "internal",
+        "author": "irt-other",
+        "created_at": "2026-11-09T00:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0046-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "irt-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0047",
+    "customer_id": "C06",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Avvikande VPN-inloggning – C06/7",
+    "description": "Helt syntetisk SOC-övning för C06. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "InProgress",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-09T04:00:00Z",
+    "updated_at": "2026-11-09T06:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-09T12:00:00Z",
+      "resolution_due_at": "2026-11-12T04:00:00Z",
+      "first_response_at": "2026-11-09T05:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0047-created",
+        "timestamp": "2026-11-09T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0047-triage",
+        "timestamp": "2026-11-09T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0047-PUB",
+        "visibility": "customer",
+        "author": "customer-06",
+        "created_at": "2026-11-09T04:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0047-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-09T04:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0047-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-09T05:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0047-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0048",
+    "customer_id": "C06",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Misstänkt PowerShell – C06/8",
+    "description": "Helt syntetisk SOC-övning för C06. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "High",
+    "owner": "soc-other",
+    "created_at": "2026-11-09T08:00:00Z",
+    "updated_at": "2026-11-09T10:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-09T16:00:00Z",
+      "resolution_due_at": "2026-11-12T08:00:00Z",
+      "first_response_at": "2026-11-09T09:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0048-created",
+        "timestamp": "2026-11-09T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0048-triage",
+        "timestamp": "2026-11-09T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0048-PUB",
+        "visibility": "customer",
+        "author": "customer-06",
+        "created_at": "2026-11-09T08:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0048-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-09T08:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0048-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-09T09:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0048-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0049",
+    "customer_id": "C07",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0049",
+    "title": "Misstänkt PowerShell – C07/1",
+    "description": "Helt syntetisk SOC-övning för C07. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "Resolved",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-09T12:00:00Z",
+    "updated_at": "2026-11-09T14:00:00Z",
+    "closed_at": "2026-11-10T12:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-09T16:00:00Z",
+      "resolution_due_at": "2026-11-11T12:00:00Z",
+      "first_response_at": "2026-11-09T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0049-created",
+        "timestamp": "2026-11-09T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0049-triage",
+        "timestamp": "2026-11-09T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0049-PUB",
+        "visibility": "customer",
+        "author": "customer-07",
+        "created_at": "2026-11-09T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0049-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-09T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0049-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-09T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0049-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [
+      "EVID-C07"
+    ],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0050",
+    "customer_id": "C07",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0050",
+    "title": "Analys av simulerad domän – C07/2",
+    "description": "Helt syntetisk SOC+TI-övning för C07. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "Closed",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-09T16:00:00Z",
+    "updated_at": "2026-11-09T18:00:00Z",
+    "closed_at": "2026-11-10T16:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-09T20:00:00Z",
+      "resolution_due_at": "2026-11-11T16:00:00Z",
+      "first_response_at": "2026-11-09T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0050-created",
+        "timestamp": "2026-11-09T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0050-triage",
+        "timestamp": "2026-11-09T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0050-PUB",
+        "visibility": "customer",
+        "author": "customer-07",
+        "created_at": "2026-11-09T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0050-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-09T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0050-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-09T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0050-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0051",
+    "customer_id": "C07",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Komprometterat testkonto – C07/3",
+    "description": "Helt syntetisk SOC+IRT-övning för C07. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "IRT"
+    ],
+    "status": "New",
+    "severity": "High",
+    "owner": "soc-other",
+    "created_at": "2026-11-09T20:00:00Z",
+    "updated_at": "2026-11-09T22:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-10T00:00:00Z",
+      "resolution_due_at": "2026-11-11T20:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0051-created",
+        "timestamp": "2026-11-09T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0051-triage",
+        "timestamp": "2026-11-09T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0051-PUB",
+        "visibility": "customer",
+        "author": "customer-07",
+        "created_at": "2026-11-09T20:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0051-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-09T20:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0051-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0052",
+    "customer_id": "C07",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Ransomwarescenario utan malware – C07/4",
+    "description": "Helt syntetisk SOC+TI+IRT-övning för C07. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI",
+      "IRT"
+    ],
+    "status": "InProgress",
+    "severity": "Critical",
+    "owner": "soc-other",
+    "created_at": "2026-11-10T00:00:00Z",
+    "updated_at": "2026-11-10T02:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-10T04:00:00Z",
+      "resolution_due_at": "2026-11-12T00:00:00Z",
+      "first_response_at": "2026-11-10T01:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0052-created",
+        "timestamp": "2026-11-10T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0052-triage",
+        "timestamp": "2026-11-10T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0052-PUB",
+        "visibility": "customer",
+        "author": "customer-07",
+        "created_at": "2026-11-10T00:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0052-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-10T00:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0052-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-10T01:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0052-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0053",
+    "customer_id": "C07",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Kundspecifik TI-rekommendation – C07/5",
+    "description": "Helt syntetisk TI-övning för C07. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Low",
+    "owner": "ti-other",
+    "created_at": "2026-11-10T04:00:00Z",
+    "updated_at": "2026-11-10T06:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-10T08:00:00Z",
+      "resolution_due_at": "2026-11-12T04:00:00Z",
+      "first_response_at": "2026-11-10T05:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0053-created",
+        "timestamp": "2026-11-10T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0053-triage",
+        "timestamp": "2026-11-10T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0053-PUB",
+        "visibility": "customer",
+        "author": "customer-07",
+        "created_at": "2026-11-10T04:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0053-INT",
+        "visibility": "internal",
+        "author": "ti-other",
+        "created_at": "2026-11-10T04:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0053-ANS",
+        "visibility": "customer",
+        "author": "ti-other",
+        "created_at": "2026-11-10T05:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0053-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0054",
+    "customer_id": "C07",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Forensisk analys av inert logg – C07/6",
+    "description": "Helt syntetisk IRT-övning för C07. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "IRT"
+    ],
+    "status": "Resolved",
+    "severity": "Medium",
+    "owner": "irt-other",
+    "created_at": "2026-11-10T08:00:00Z",
+    "updated_at": "2026-11-10T10:00:00Z",
+    "closed_at": "2026-11-11T08:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-10T12:00:00Z",
+      "resolution_due_at": "2026-11-12T08:00:00Z",
+      "first_response_at": "2026-11-10T09:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0054-created",
+        "timestamp": "2026-11-10T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0054-triage",
+        "timestamp": "2026-11-10T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0054-PUB",
+        "visibility": "customer",
+        "author": "customer-07",
+        "created_at": "2026-11-10T08:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0054-INT",
+        "visibility": "internal",
+        "author": "irt-other",
+        "created_at": "2026-11-10T08:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0054-ANS",
+        "visibility": "customer",
+        "author": "irt-other",
+        "created_at": "2026-11-10T09:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0054-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "irt-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0055",
+    "customer_id": "C07",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Misstänkt PowerShell – C07/7",
+    "description": "Helt syntetisk SOC-övning för C07. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "Closed",
+    "severity": "High",
+    "owner": "soc-other",
+    "created_at": "2026-11-10T12:00:00Z",
+    "updated_at": "2026-11-10T14:00:00Z",
+    "closed_at": "2026-11-11T12:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-10T16:00:00Z",
+      "resolution_due_at": "2026-11-12T12:00:00Z",
+      "first_response_at": "2026-11-10T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0055-created",
+        "timestamp": "2026-11-10T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0055-triage",
+        "timestamp": "2026-11-10T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0055-PUB",
+        "visibility": "customer",
+        "author": "customer-07",
+        "created_at": "2026-11-10T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0055-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-10T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0055-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-10T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0055-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0056",
+    "customer_id": "C07",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Analys av simulerad domän – C07/8",
+    "description": "Helt syntetisk SOC+TI-övning för C07. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "New",
+    "severity": "Critical",
+    "owner": "soc-other",
+    "created_at": "2026-11-10T16:00:00Z",
+    "updated_at": "2026-11-10T18:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-10T20:00:00Z",
+      "resolution_due_at": "2026-11-12T16:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0056-created",
+        "timestamp": "2026-11-10T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0056-triage",
+        "timestamp": "2026-11-10T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0056-PUB",
+        "visibility": "customer",
+        "author": "customer-07",
+        "created_at": "2026-11-10T16:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0056-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-10T16:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0056-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0057",
+    "customer_id": "C08",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0057",
+    "title": "Oväntad administratörsaktivitet – C08/1",
+    "description": "Helt syntetisk SOC-övning för C08. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "InProgress",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-10T20:00:00Z",
+    "updated_at": "2026-11-10T22:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-11T04:00:00Z",
+      "resolution_due_at": "2026-11-13T20:00:00Z",
+      "first_response_at": "2026-11-10T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0057-created",
+        "timestamp": "2026-11-10T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0057-triage",
+        "timestamp": "2026-11-10T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0057-PUB",
+        "visibility": "customer",
+        "author": "customer-08",
+        "created_at": "2026-11-10T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0057-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-10T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0057-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-10T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0057-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [
+      "EVID-C08"
+    ],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0058",
+    "customer_id": "C08",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0058",
+    "title": "Phishingkampanj med TI-koppling – C08/2",
+    "description": "Helt syntetisk SOC+TI-övning för C08. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "High",
+    "owner": "soc-other",
+    "created_at": "2026-11-11T00:00:00Z",
+    "updated_at": "2026-11-11T02:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-11T08:00:00Z",
+      "resolution_due_at": "2026-11-14T00:00:00Z",
+      "first_response_at": "2026-11-11T01:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0058-created",
+        "timestamp": "2026-11-11T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0058-triage",
+        "timestamp": "2026-11-11T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0058-PUB",
+        "visibility": "customer",
+        "author": "customer-08",
+        "created_at": "2026-11-11T00:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0058-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-11T00:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0058-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-11T01:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0058-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0059",
+    "customer_id": "C08",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Misstänkt simulerad exfiltration – C08/3",
+    "description": "Helt syntetisk SOC+IRT-övning för C08. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "IRT"
+    ],
+    "status": "Resolved",
+    "severity": "Critical",
+    "owner": "soc-other",
+    "created_at": "2026-11-11T04:00:00Z",
+    "updated_at": "2026-11-11T06:00:00Z",
+    "closed_at": "2026-11-12T04:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-11T12:00:00Z",
+      "resolution_due_at": "2026-11-14T04:00:00Z",
+      "first_response_at": "2026-11-11T05:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0059-created",
+        "timestamp": "2026-11-11T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0059-triage",
+        "timestamp": "2026-11-11T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0059-PUB",
+        "visibility": "customer",
+        "author": "customer-08",
+        "created_at": "2026-11-11T04:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0059-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-11T04:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0059-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-11T05:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0059-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0060",
+    "customer_id": "C08",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Tvärfunktionell incidentövning – C08/4",
+    "description": "Helt syntetisk SOC+TI+IRT-övning för C08. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI",
+      "IRT"
+    ],
+    "status": "Closed",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-11T08:00:00Z",
+    "updated_at": "2026-11-11T10:00:00Z",
+    "closed_at": "2026-11-12T08:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-11T16:00:00Z",
+      "resolution_due_at": "2026-11-14T08:00:00Z",
+      "first_response_at": "2026-11-11T09:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0060-created",
+        "timestamp": "2026-11-11T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0060-triage",
+        "timestamp": "2026-11-11T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0060-PUB",
+        "visibility": "customer",
+        "author": "customer-08",
+        "created_at": "2026-11-11T08:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0060-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-11T08:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0060-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-11T09:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0060-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0061",
+    "customer_id": "C08",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Syntetisk kampanj mot kundprofil – C08/5",
+    "description": "Helt syntetisk TI-övning för C08. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "New",
+    "severity": "Medium",
+    "owner": "ti-other",
+    "created_at": "2026-11-11T12:00:00Z",
+    "updated_at": "2026-11-11T14:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-11T20:00:00Z",
+      "resolution_due_at": "2026-11-14T12:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0061-created",
+        "timestamp": "2026-11-11T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0061-triage",
+        "timestamp": "2026-11-11T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0061-PUB",
+        "visibility": "customer",
+        "author": "customer-08",
+        "created_at": "2026-11-11T12:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0061-INT",
+        "visibility": "internal",
+        "author": "ti-other",
+        "created_at": "2026-11-11T12:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0061-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0062",
+    "customer_id": "C08",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Utredning av syntetisk arbetsstation – C08/6",
+    "description": "Helt syntetisk IRT-övning för C08. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "IRT"
+    ],
+    "status": "InProgress",
+    "severity": "High",
+    "owner": "irt-other",
+    "created_at": "2026-11-11T16:00:00Z",
+    "updated_at": "2026-11-11T18:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-12T00:00:00Z",
+      "resolution_due_at": "2026-11-14T16:00:00Z",
+      "first_response_at": "2026-11-11T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0062-created",
+        "timestamp": "2026-11-11T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0062-triage",
+        "timestamp": "2026-11-11T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0062-PUB",
+        "visibility": "customer",
+        "author": "customer-08",
+        "created_at": "2026-11-11T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0062-INT",
+        "visibility": "internal",
+        "author": "irt-other",
+        "created_at": "2026-11-11T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0062-ANS",
+        "visibility": "customer",
+        "author": "irt-other",
+        "created_at": "2026-11-11T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0062-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "irt-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0063",
+    "customer_id": "C08",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Oväntad administratörsaktivitet – C08/7",
+    "description": "Helt syntetisk SOC-övning för C08. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Critical",
+    "owner": "soc-other",
+    "created_at": "2026-11-11T20:00:00Z",
+    "updated_at": "2026-11-11T22:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-12T04:00:00Z",
+      "resolution_due_at": "2026-11-14T20:00:00Z",
+      "first_response_at": "2026-11-11T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0063-created",
+        "timestamp": "2026-11-11T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0063-triage",
+        "timestamp": "2026-11-11T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0063-PUB",
+        "visibility": "customer",
+        "author": "customer-08",
+        "created_at": "2026-11-11T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0063-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-11T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0063-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-11T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0063-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0064",
+    "customer_id": "C08",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Phishingkampanj med TI-koppling – C08/8",
+    "description": "Helt syntetisk SOC+TI-övning för C08. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "Resolved",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-12T00:00:00Z",
+    "updated_at": "2026-11-12T02:00:00Z",
+    "closed_at": "2026-11-13T00:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-12T08:00:00Z",
+      "resolution_due_at": "2026-11-15T00:00:00Z",
+      "first_response_at": "2026-11-12T01:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0064-created",
+        "timestamp": "2026-11-12T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0064-triage",
+        "timestamp": "2026-11-12T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0064-PUB",
+        "visibility": "customer",
+        "author": "customer-08",
+        "created_at": "2026-11-12T00:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0064-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-12T00:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0064-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-12T01:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0064-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0065",
+    "customer_id": "C09",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0065",
+    "title": "Avvikande VPN-inloggning – C09/1",
+    "description": "Helt syntetisk SOC-övning för C09. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "Closed",
+    "severity": "High",
+    "owner": "soc-other",
+    "created_at": "2026-11-12T04:00:00Z",
+    "updated_at": "2026-11-12T06:00:00Z",
+    "closed_at": "2026-11-13T04:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-12T08:00:00Z",
+      "resolution_due_at": "2026-11-14T04:00:00Z",
+      "first_response_at": "2026-11-12T05:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0065-created",
+        "timestamp": "2026-11-12T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0065-triage",
+        "timestamp": "2026-11-12T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0065-PUB",
+        "visibility": "customer",
+        "author": "customer-09",
+        "created_at": "2026-11-12T04:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0065-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-12T04:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0065-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-12T05:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0065-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [
+      "EVID-C09"
+    ],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0066",
+    "customer_id": "C09",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0066",
+    "title": "Korrelerad indikator i logg – C09/2",
+    "description": "Helt syntetisk SOC+TI-övning för C09. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "New",
+    "severity": "Critical",
+    "owner": "soc-other",
+    "created_at": "2026-11-12T08:00:00Z",
+    "updated_at": "2026-11-12T10:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-12T12:00:00Z",
+      "resolution_due_at": "2026-11-14T08:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0066-created",
+        "timestamp": "2026-11-12T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0066-triage",
+        "timestamp": "2026-11-12T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0066-PUB",
+        "visibility": "customer",
+        "author": "customer-09",
+        "created_at": "2026-11-12T08:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0066-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-12T08:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0066-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0067",
+    "customer_id": "C09",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Incident med logganalys – C09/3",
+    "description": "Helt syntetisk SOC+IRT-övning för C09. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "IRT"
+    ],
+    "status": "InProgress",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-12T12:00:00Z",
+    "updated_at": "2026-11-12T14:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-12T16:00:00Z",
+      "resolution_due_at": "2026-11-14T12:00:00Z",
+      "first_response_at": "2026-11-12T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0067-created",
+        "timestamp": "2026-11-12T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0067-triage",
+        "timestamp": "2026-11-12T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0067-PUB",
+        "visibility": "customer",
+        "author": "customer-09",
+        "created_at": "2026-11-12T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0067-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-12T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0067-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-12T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0067-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0068",
+    "customer_id": "C09",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Simulerad C2-utredning – C09/4",
+    "description": "Helt syntetisk SOC+TI+IRT-övning för C09. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI",
+      "IRT"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-12T16:00:00Z",
+    "updated_at": "2026-11-12T18:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-12T20:00:00Z",
+      "resolution_due_at": "2026-11-14T16:00:00Z",
+      "first_response_at": "2026-11-12T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0068-created",
+        "timestamp": "2026-11-12T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0068-triage",
+        "timestamp": "2026-11-12T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0068-PUB",
+        "visibility": "customer",
+        "author": "customer-09",
+        "created_at": "2026-11-12T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0068-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-12T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0068-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-12T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0068-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0069",
+    "customer_id": "C09",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Hotaktörsprofil för test – C09/5",
+    "description": "Helt syntetisk TI-övning för C09. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "Resolved",
+    "severity": "High",
+    "owner": "ti-other",
+    "created_at": "2026-11-12T20:00:00Z",
+    "updated_at": "2026-11-12T22:00:00Z",
+    "closed_at": "2026-11-13T20:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-13T00:00:00Z",
+      "resolution_due_at": "2026-11-14T20:00:00Z",
+      "first_response_at": "2026-11-12T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0069-created",
+        "timestamp": "2026-11-12T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0069-triage",
+        "timestamp": "2026-11-12T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0069-PUB",
+        "visibility": "customer",
+        "author": "customer-09",
+        "created_at": "2026-11-12T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0069-INT",
+        "visibility": "internal",
+        "author": "ti-other",
+        "created_at": "2026-11-12T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0069-ANS",
+        "visibility": "customer",
+        "author": "ti-other",
+        "created_at": "2026-11-12T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0069-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0070",
+    "customer_id": "C09",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Kundspecifik TI-rekommendation – C09/6",
+    "description": "Helt syntetisk TI-övning för C09. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "Closed",
+    "severity": "Critical",
+    "owner": "ti-other",
+    "created_at": "2026-11-13T00:00:00Z",
+    "updated_at": "2026-11-13T02:00:00Z",
+    "closed_at": "2026-11-14T00:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-13T04:00:00Z",
+      "resolution_due_at": "2026-11-15T00:00:00Z",
+      "first_response_at": "2026-11-13T01:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0070-created",
+        "timestamp": "2026-11-13T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0070-triage",
+        "timestamp": "2026-11-13T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0070-PUB",
+        "visibility": "customer",
+        "author": "customer-09",
+        "created_at": "2026-11-13T00:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0070-INT",
+        "visibility": "internal",
+        "author": "ti-other",
+        "created_at": "2026-11-13T00:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0070-ANS",
+        "visibility": "customer",
+        "author": "ti-other",
+        "created_at": "2026-11-13T01:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0070-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0071",
+    "customer_id": "C09",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Avvikande VPN-inloggning – C09/7",
+    "description": "Helt syntetisk SOC-övning för C09. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "New",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-13T04:00:00Z",
+    "updated_at": "2026-11-13T06:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-13T08:00:00Z",
+      "resolution_due_at": "2026-11-15T04:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0071-created",
+        "timestamp": "2026-11-13T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0071-triage",
+        "timestamp": "2026-11-13T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0071-PUB",
+        "visibility": "customer",
+        "author": "customer-09",
+        "created_at": "2026-11-13T04:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0071-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-13T04:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0071-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0072",
+    "customer_id": "C09",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Korrelerad indikator i logg – C09/8",
+    "description": "Helt syntetisk SOC+TI-övning för C09. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "InProgress",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-13T08:00:00Z",
+    "updated_at": "2026-11-13T10:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-13T12:00:00Z",
+      "resolution_due_at": "2026-11-15T08:00:00Z",
+      "first_response_at": "2026-11-13T09:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0072-created",
+        "timestamp": "2026-11-13T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0072-triage",
+        "timestamp": "2026-11-13T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0072-PUB",
+        "visibility": "customer",
+        "author": "customer-09",
+        "created_at": "2026-11-13T08:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0072-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-13T08:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0072-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-13T09:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0072-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0073",
+    "customer_id": "C10",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0073",
+    "title": "Misstänkt PowerShell – C10/1",
+    "description": "Helt syntetisk SOC-övning för C10. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Critical",
+    "owner": "soc-other",
+    "created_at": "2026-11-13T12:00:00Z",
+    "updated_at": "2026-11-13T14:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-13T20:00:00Z",
+      "resolution_due_at": "2026-11-16T12:00:00Z",
+      "first_response_at": "2026-11-13T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0073-created",
+        "timestamp": "2026-11-13T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0073-triage",
+        "timestamp": "2026-11-13T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0073-PUB",
+        "visibility": "customer",
+        "author": "customer-10",
+        "created_at": "2026-11-13T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0073-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-13T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0073-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-13T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0073-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [
+      "EVID-C10"
+    ],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0074",
+    "customer_id": "C10",
+    "synthetic": true,
+    "import_route": "supportpal",
+    "source_id": "SP-SYN-0074",
+    "title": "Analys av simulerad domän – C10/2",
+    "description": "Helt syntetisk SOC+TI-övning för C10. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "Resolved",
+    "severity": "Low",
+    "owner": "soc-other",
+    "created_at": "2026-11-13T16:00:00Z",
+    "updated_at": "2026-11-13T18:00:00Z",
+    "closed_at": "2026-11-14T16:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-14T00:00:00Z",
+      "resolution_due_at": "2026-11-16T16:00:00Z",
+      "first_response_at": "2026-11-13T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0074-created",
+        "timestamp": "2026-11-13T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0074-triage",
+        "timestamp": "2026-11-13T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0074-PUB",
+        "visibility": "customer",
+        "author": "customer-10",
+        "created_at": "2026-11-13T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0074-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-13T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0074-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-13T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0074-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0075",
+    "customer_id": "C10",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Komprometterat testkonto – C10/3",
+    "description": "Helt syntetisk SOC+IRT-övning för C10. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "IRT"
+    ],
+    "status": "Closed",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-13T20:00:00Z",
+    "updated_at": "2026-11-13T22:00:00Z",
+    "closed_at": "2026-11-14T20:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-14T04:00:00Z",
+      "resolution_due_at": "2026-11-16T20:00:00Z",
+      "first_response_at": "2026-11-13T21:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0075-created",
+        "timestamp": "2026-11-13T20:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0075-triage",
+        "timestamp": "2026-11-13T20:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0075-PUB",
+        "visibility": "customer",
+        "author": "customer-10",
+        "created_at": "2026-11-13T20:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0075-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-13T20:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0075-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-13T21:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0075-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0076",
+    "customer_id": "C10",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Ransomwarescenario utan malware – C10/4",
+    "description": "Helt syntetisk SOC+TI+IRT-övning för C10. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI",
+      "IRT"
+    ],
+    "status": "New",
+    "severity": "High",
+    "owner": "soc-other",
+    "created_at": "2026-11-14T00:00:00Z",
+    "updated_at": "2026-11-14T02:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-14T08:00:00Z",
+      "resolution_due_at": "2026-11-17T00:00:00Z",
+      "first_response_at": null
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0076-created",
+        "timestamp": "2026-11-14T00:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0076-triage",
+        "timestamp": "2026-11-14T00:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0076-PUB",
+        "visibility": "customer",
+        "author": "customer-10",
+        "created_at": "2026-11-14T00:10:00Z",
+        "body": "Syntetisk kundfråga."
+      },
+      {
+        "comment_id": "CDC-0076-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-14T00:30:00Z",
+        "body": "INTERN TESTANTECKNING. Endast personal."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0076-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0077",
+    "customer_id": "C10",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Kundspecifik TI-rekommendation – C10/5",
+    "description": "Helt syntetisk TI-övning för C10. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "InProgress",
+    "severity": "Critical",
+    "owner": "ti-other",
+    "created_at": "2026-11-14T04:00:00Z",
+    "updated_at": "2026-11-14T06:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-14T12:00:00Z",
+      "resolution_due_at": "2026-11-17T04:00:00Z",
+      "first_response_at": "2026-11-14T05:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0077-created",
+        "timestamp": "2026-11-14T04:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0077-triage",
+        "timestamp": "2026-11-14T04:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0077-PUB",
+        "visibility": "customer",
+        "author": "customer-10",
+        "created_at": "2026-11-14T04:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0077-INT",
+        "visibility": "internal",
+        "author": "ti-other",
+        "created_at": "2026-11-14T04:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0077-ANS",
+        "visibility": "customer",
+        "author": "ti-other",
+        "created_at": "2026-11-14T05:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0077-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0078",
+    "customer_id": "C10",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Syntetisk kampanj mot kundprofil – C10/6",
+    "description": "Helt syntetisk TI-övning för C10. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "TI"
+    ],
+    "status": "WaitingCustomer",
+    "severity": "Low",
+    "owner": "ti-other",
+    "created_at": "2026-11-14T08:00:00Z",
+    "updated_at": "2026-11-14T10:00:00Z",
+    "closed_at": null,
+    "sla": {
+      "response_due_at": "2026-11-14T16:00:00Z",
+      "resolution_due_at": "2026-11-17T08:00:00Z",
+      "first_response_at": "2026-11-14T09:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0078-created",
+        "timestamp": "2026-11-14T08:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0078-triage",
+        "timestamp": "2026-11-14T08:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0078-PUB",
+        "visibility": "customer",
+        "author": "customer-10",
+        "created_at": "2026-11-14T08:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0078-INT",
+        "visibility": "internal",
+        "author": "ti-other",
+        "created_at": "2026-11-14T08:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0078-ANS",
+        "visibility": "customer",
+        "author": "ti-other",
+        "created_at": "2026-11-14T09:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0078-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "ti-other",
+        "status": "Todo"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-002"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0079",
+    "customer_id": "C10",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Misstänkt PowerShell – C10/7",
+    "description": "Helt syntetisk SOC-övning för C10. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC"
+    ],
+    "status": "Resolved",
+    "severity": "Medium",
+    "owner": "soc-other",
+    "created_at": "2026-11-14T12:00:00Z",
+    "updated_at": "2026-11-14T14:00:00Z",
+    "closed_at": "2026-11-15T12:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-14T20:00:00Z",
+      "resolution_due_at": "2026-11-17T12:00:00Z",
+      "first_response_at": "2026-11-14T13:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0079-created",
+        "timestamp": "2026-11-14T12:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0079-triage",
+        "timestamp": "2026-11-14T12:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0079-PUB",
+        "visibility": "customer",
+        "author": "customer-10",
+        "created_at": "2026-11-14T12:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0079-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-14T12:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0079-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-14T13:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0079-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-003"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  },
+  {
+    "case_id": "CDC-0080",
+    "customer_id": "C10",
+    "synthetic": true,
+    "import_route": "direct",
+    "source_id": null,
+    "title": "Analys av simulerad domän – C10/8",
+    "description": "Helt syntetisk SOC+TI-övning för C10. Ingen verklig aktivitet eller kundanslutning.",
+    "functions": [
+      "SOC",
+      "TI"
+    ],
+    "status": "Closed",
+    "severity": "High",
+    "owner": "soc-other",
+    "created_at": "2026-11-14T16:00:00Z",
+    "updated_at": "2026-11-14T18:00:00Z",
+    "closed_at": "2026-11-15T16:00:00Z",
+    "sla": {
+      "response_due_at": "2026-11-15T00:00:00Z",
+      "resolution_due_at": "2026-11-17T16:00:00Z",
+      "first_response_at": "2026-11-14T17:00:00Z"
+    },
+    "timeline": [
+      {
+        "event_id": "CDC-0080-created",
+        "timestamp": "2026-11-14T16:00:00Z",
+        "action": "case_created"
+      },
+      {
+        "event_id": "CDC-0080-triage",
+        "timestamp": "2026-11-14T16:30:00Z",
+        "action": "synthetic_triage"
+      }
+    ],
+    "comments": [
+      {
+        "comment_id": "CDC-0080-PUB",
+        "visibility": "customer",
+        "author": "customer-10",
+        "created_at": "2026-11-14T16:10:00Z",
+        "body": "Syntetisk kundfråga: kan ni granska testhändelsen?"
+      },
+      {
+        "comment_id": "CDC-0080-INT",
+        "visibility": "internal",
+        "author": "soc-other",
+        "created_at": "2026-11-14T16:30:00Z",
+        "body": "INTERN TESTANTECKNING: analys och hypoteser, ska inte visas i kundportalen."
+      },
+      {
+        "comment_id": "CDC-0080-ANS",
+        "visibility": "customer",
+        "author": "soc-other",
+        "created_at": "2026-11-14T17:00:00Z",
+        "body": "Vi granskar det syntetiska underlaget och återkommer med rekommendation."
+      }
+    ],
+    "tasks": [
+      {
+        "task_id": "CDC-0080-TASK",
+        "title": "Verifiera syntetisk indikator och kundpolicy",
+        "assignee": "soc-other",
+        "status": "Done"
+      }
+    ],
+    "indicator_ids": [
+      "IOC-001",
+      "IOC-004"
+    ],
+    "evidence_ids": [],
+    "recommendations": [
+      "Verifiera MFA för testkontot",
+      "Dokumentera kundspecifik åtgärd",
+      "Kontrollera delningspolicy före korrelation"
+    ]
+  }
+]

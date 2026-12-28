@@ -1,0 +1,21 @@
+name: cdc-poc
+services:
+  portal:
+    build: .
+    image: cdc-poc:0.4.0
+    environment:
+      DNS_NAME: ${DNS_NAME:-localhost}
+      TLS_PROXY: ${TLS_PROXY:-0}
+    volumes:
+      - state:/app/state
+    ports:
+      - "${BIND_ADDRESS:-127.0.0.1}:${WEB_PORT:-8443}:8443"
+    mem_limit: 512m
+    cpus: 1
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=64m
+volumes:
+  state:

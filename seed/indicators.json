@@ -1,0 +1,30 @@
+[
+  {
+    "indicator_id": "IOC-001",
+    "type": "domain",
+    "value": "beacon.cdc-test.example",
+    "confidence": 70,
+    "synthetic": true
+  },
+  {
+    "indicator_id": "IOC-002",
+    "type": "ip-dst",
+    "value": "192.0.2.44",
+    "confidence": 60,
+    "synthetic": true
+  },
+  {
+    "indicator_id": "IOC-003",
+    "type": "url",
+    "value": "https://phishing.cdc-test.example/login",
+    "confidence": 80,
+    "synthetic": true
+  },
+  {
+    "indicator_id": "IOC-004",
+    "type": "sha256",
+    "value": "343d335bd1461ef23f8a7d9628ce40ad6906d894219e4e91313a8f15008ee924",
+    "confidence": 50,
+    "synthetic": true
+  }
+]
