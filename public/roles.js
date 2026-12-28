@@ -3,7 +3,9 @@ for (const form of document.querySelectorAll("form:has(.role-picker)")) {
   if (!boxes.length) continue;
   const validate = () =>
     boxes[0].setCustomValidity(
-      boxes.some((box) => box.checked) ? "" : "Välj minst en roll.",
+      boxes.some((box) => box.checked)
+        ? ""
+        : boxes[0].closest("fieldset").dataset.requiredMessage,
     );
   form.addEventListener("change", validate);
   validate();

@@ -581,7 +581,9 @@ export function features(
     const selected = rows.filter((t) => monthOf(t.created) === month);
     if (r.query.export === "csv") {
       const csv = [
-        "Månad;Antal;Öppna;Försenade;MTTA min;MTTR min;Kvitterade;Lösta",
+        s.locals.tr(
+          "Månad;Antal;Öppna;Försenade;MTTA min;MTTR min;Kvitterade;Lösta",
+        ),
         ...series.map((v) => Object.values(v).join(";")),
       ];
       return s

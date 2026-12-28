@@ -1,12 +1,18 @@
 # CDC Portal
 
-**En svensk portal för incidenthantering och kundsamarbete** · Version 0.4.0 · Teknisk prototyp
+**Incidenthantering och kundsamarbete på svenska och engelska** · Version 0.5.0 · Teknisk prototyp
 
 En kund rapporterar ovanlig DNS-trafik. SOC tar emot ärendet, IRT utreder händelsen och TI bedömer indikatorerna. Alla tre teamen arbetar i samma incident. Kunden kan följa vad som händer, svara och se vilka åtgärder som återstår. Interna anteckningar och hotbedömningar stannar hos personalen.
 
-[Se alla 45 skärmdumpar](docs/GALLERY.md) · [Installera och prova](docs/GUIDE.md) · [Konfigurera funktionspost](MAIL.md) · [Teknik och tester](docs/DEVELOPMENT.md)
+[Se alla 48 skärmdumpar](docs/GALLERY.md) · [Installera och prova](docs/GUIDE.md) · [Konfigurera funktionspost](MAIL.md) · [Teknik och tester](docs/DEVELOPMENT.md)
 
 ![Incident SK01-0081 med analys, uppdateringar och ansvar](docs/screenshots/incident.png)
+
+## Välj språk
+
+Under **Inställningar** anger administratören portalens standardspråk. Via **SV** eller **EN** i menyraden kan varje användare välja sitt eget språk eller följa standarden. Valet följer kontot mellan enheter.
+
+[Se språkvalen i bildguiden](docs/GALLERY.md#språk) · [Läs instruktionerna](docs/GUIDE.md#svenska-och-engelska)
 
 ## Prova ett ärende från två håll
 

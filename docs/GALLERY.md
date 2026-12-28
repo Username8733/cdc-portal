@@ -4,7 +4,7 @@
 
 Bilderna kommer från en ny lokal installation med syntetiska data. Övningen följer ärende SK01-0081. Den interna vyn innehåller också en exempelbilaga och en begärd skiftöverlämning.
 
-[Från rapport till incident](#från-rapport-till-incident) · [Indikatorer och rapportering](#indikatorer-och-rapportering) · [Kundens portal](#kundens-portal) · [Kundansvar och tjänster](#kundansvar-och-tjänster) · [Administration](#administration) · [Mobilvy](#mobilvy)
+[Från rapport till incident](#från-rapport-till-incident) · [Indikatorer och rapportering](#indikatorer-och-rapportering) · [Kundens portal](#kundens-portal) · [Kundansvar och tjänster](#kundansvar-och-tjänster) · [Administration](#administration) · [Mobilvy](#mobilvy) · [Språk](#språk)
 
 ## Från rapport till incident
 
@@ -287,3 +287,23 @@ Kundansvarig får en överblick över förfrågningar och möten.
 Den fasta navigeringen ligger kvar medan du läser ärendet.
 
 <img src="screenshots/mobile-case.png" width="345" alt="Ärende på mobil">
+
+## Språk
+
+### Inloggning på engelska
+
+Länken i inloggningsrutan växlar språk tillfälligt. Efter inloggning gäller användarens språkval.
+
+![Inloggning på engelska](screenshots/language-login.png)
+
+### Personligt språkval
+
+Kunden har valt engelska. Use portal default återställer kopplingen till portalens standard.
+
+![Personligt språkval](screenshots/language-profile.png)
+
+### Portalens standardspråk
+
+Här använder administratören engelska i sin egen profil medan svenska är förvalt för hela portalen.
+
+![Portalens standardspråk](screenshots/language-default.png)

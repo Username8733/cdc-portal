@@ -1,3 +1,4 @@
+import { locale, validLanguage } from "./i18n.js";
 import { settings, attachPreferences, caseOrder } from "./preferences.js";
 import { customerContext, attachSDM, serviceKeys, assign } from "./sdm.js";
 import { attachMail, destination, outbound } from "./connector.js";
@@ -48,16 +49,6 @@ const app = express(),
   router = express.Router(),
   base = "/poc",
   sessions = new Map();
-const date = (n) =>
-  n
-    ? new Date(n).toLocaleString("sv-SE", {
-        timeZone: "Europe/Stockholm",
-        day: "numeric",
-        month: "short",
-        hour: "2-digit",
-        minute: "2-digit",
-      })
-    : "–";
 const fail = (status = 400) => {
   throw Object.assign(Error(), { status });
 };
@@ -112,8 +103,7 @@ app.use((r, s, next) => {
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "same-origin",
   });
-  if (r.method === "POST")
-    check(r.headers.origin === "https://" + r.headers.host, 403);
+
   next();
 });
 app.get("/", (r, s) => go(s, "/"));
@@ -125,6 +115,25 @@ router.get("/static/roboto.woff2", (r, s) =>
   ),
 );
 router.use("/static", express.static("public"));
+router.use((r, s, next) => {
+  r.u = current(r);
+  const portal = settings();
+  const preferredLanguage = r.u
+    ? one("select language from user_language where name=?", r.u.name)
+        ?.language || "default"
+    : "default";
+  const guestLanguage =
+    !r.u && ["/", "/login"].includes(r.path) && validLanguage(r.query.lang)
+      ? r.query.lang
+      : portal.language;
+  const language =
+    preferredLanguage === "default" ? guestLanguage : preferredLanguage;
+  Object.assign(s.locals, { portal, preferredLanguage, ...locale(language) });
+  s.set("Content-Language", language);
+  if (r.method === "POST")
+    check(r.headers.origin === "https://" + r.headers.host, 403);
+  next();
+});
 router.use(express.urlencoded({ extended: false, limit: "64kb" }));
 router.post("/login", (r, s) => {
   const u = user(field(r.body.name, 64));
@@ -146,9 +155,7 @@ router.post("/login", (r, s) => {
   );
 });
 router.use((r, s, next) => {
-  s.locals.portal = settings();
   s.locals.changed = r.query.changed === "1";
-  r.u = current(r);
   if (!r.u)
     return r.method === "GET"
       ? s.status(r.path === "/" ? 200 : 401).render("login", { error: false })
@@ -172,21 +179,20 @@ router.use((r, s, next) => {
           .n + delivery.pending.filter((x) => x.state === "new").length
       : 0,
     staff,
-    role: memberships(u).join(" · "),
+    role: memberships(u).map(s.locals.tr).join(" · "),
     roleOptions,
     memberships,
     can: (k) => allowed(u, k),
     customers,
     teams,
-    statuses,
-    priorities,
+    statuses: s.locals.labels(statuses),
+    priorities: s.locals.labels(priorities),
     kinds,
     verdicts,
     closed,
     late,
     num,
-    date,
-    rights,
+    rights: s.locals.labels(rights),
     roles,
   });
   next();
@@ -281,7 +287,7 @@ router.get("/cases", (r, s) => {
           .toLowerCase()
           .includes(str)),
   );
-  view(s, "cases", { rows, q, order: caseOrder(rows, q) });
+  view(s, "cases", { rows, q, order: caseOrder(rows, q, s.locals.language) });
 });
 router.get("/customers", (r, s) => {
   can(r, "read");
@@ -487,14 +493,12 @@ router.post("/cases/:id/:op", async (r, s) => {
       if (mode.startsWith("SMTP ")) {
         check(staff && destination(t), 403);
         m = await outbound(t, mode.slice(5), text, () => {
-          r.u = current(r);
           check(r.u?.name === author, 403);
           can(r, "mail");
           can(r, "reply");
           check(ticket(r, id).revision === t.revision, 409);
         });
       } else m = await deliver(t, staff, mode, text);
-      r.u = current(r);
       check(r.u?.name === author, 403);
       can(r, "mail");
       can(r, "reply");
@@ -900,14 +904,16 @@ app.use((e, r, s, next) => {
   s.status(code)
     .type("text")
     .send(
-      {
-        400: "Kontrollera inmatningen, vald grupp och kund.",
-        403: "Åtkomst nekad.",
-        404: "Hittades inte.",
-        409: "Ändringen är inte längre möjlig. Kontrollera öppna underärenden och uppdatera sidan.",
-        413: "För stor fil.",
-        422: "Ange ett ledigt prefix med 2–12 bokstäver eller siffror. Börja med A–Z. CDC är reserverat.",
-      }[code] || "Åtgärden kunde inte genomföras.",
+      (s.locals.tr || String)(
+        {
+          400: "Kontrollera inmatningen, vald grupp och kund.",
+          403: "Åtkomst nekad.",
+          404: "Hittades inte.",
+          409: "Ändringen är inte längre möjlig. Kontrollera öppna underärenden och uppdatera sidan.",
+          413: "För stor fil.",
+          422: "Ange ett ledigt prefix med 2–12 bokstäver eller siffror. Börja med A–Z. CDC är reserverat.",
+        }[code] || "Åtgärden kunde inte genomföras.",
+      ),
     );
 });
 const port = Number(process.env.PORT || 8443),

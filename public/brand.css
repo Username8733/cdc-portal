@@ -1036,3 +1036,57 @@ body .login-shell {
     margin-inline: 16px;
   }
 }
+.language-link {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+.language-link:hover,
+.guest-language:hover {
+  text-decoration: underline;
+}
+.login-card a.guest-language {
+  justify-self: end;
+  align-self: flex-end;
+  font-size: 14px;
+  color: #004182;
+  font-weight: 650;
+}
+.language-form {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 365px) auto;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+.language-form h2 span {
+  font-weight: 500;
+  color: #526a80;
+}
+.language-form .feedback {
+  grid-column: 1/-1;
+  margin: 0;
+}
+@media (max-width: 900px) {
+  .language-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 540px) {
+  .language-link svg {
+    display: none;
+  }
+  .mast-inner {
+    column-gap: 10px;
+  }
+  .mast-inner .identity {
+    min-width: 0;
+  }
+  .account-link strong,
+  .account-link small {
+    max-width: 76px;
+  }
+}

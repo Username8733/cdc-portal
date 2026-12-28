@@ -57,3 +57,9 @@ Kontrollera att Git endast innehåller källkod, syntetiska grunddata, tester oc
 ## Dela enbart bilderna
 
 Kör `node scripts/showcase.mjs` i projektroten för att skapa en fristående HTML-fil från bildguiden. Öppna den lokalt i en webbläsare. Bilder och beskrivningar finns i filen och inga nätanrop behövs. Mottagaren får en kopia av bilderna utan att behöva åtkomst till Git eller portalen.
+
+## Språkstöd
+
+Servern väljer språk för varje HTTP-anrop. En rad i `user_language` går före `settings.portal.language`. Saknas båda används svenska. Ett konto som följer standarden saknar egen rad. Befintliga databaser får tabellen vid start. Inloggningssidan tillåter ett tillfälligt språk via `?lang=en` eller `?lang=sv`.
+
+Skriv gränssnittstexter på svenska i `tr(...)` och lägg till engelska motsvarigheter i `en.json`. Översätt endast visningsetiketter. Behåll formulärvärden, lagrade meddelanden och identifierare. `i18n.js` sköter även datumformat. Testerna täcker bland annat behörighetskontroll, felaktiga val, personliga undantag, samtidiga sessioner, återgång till standard och oförändrade ärendetexter.

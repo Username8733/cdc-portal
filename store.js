@@ -197,6 +197,10 @@ CREATE TABLE IF NOT EXISTS settings(key text primary key,value text);
 CREATE TABLE IF NOT EXISTS customers(cid text primary key,name text,sector text,email text,response integer,resolution integer);
 CREATE TABLE IF NOT EXISTS groups(name text primary key,grants text);
 CREATE TABLE IF NOT EXISTS users(name text primary key,hash text,role text references groups,cid text references customers,rules text default '{}',active integer default 1);
+CREATE TABLE IF NOT EXISTS user_language(
+ name text primary key references users(name) on delete cascade,
+ language text not null check(language in ('sv','en'))
+);
 CREATE TABLE IF NOT EXISTS additional_roles(
   name text not null references users, role text not null references groups,
   primary key(name,role), check(role<>'Admin')

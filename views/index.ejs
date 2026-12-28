@@ -1,23 +1,23 @@
-<!doctype html><html lang="sv"><head>
+<!doctype html><html lang="<%= language %>"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <%
 const tabs=[
- ["home","Översikt","/","kpi"],
- ["cases","Ärenden","/cases","read"],
- ...(showPortfolio?[["portfolio","Mina kunder","/portfolio","read"]]:[]),
- ...(staff?[["customers","Kunder","/customers","read"]]:[]),
- ["services","Tjänster","/services","read"],
- ...(!staff?[["meetings","Mötesjournal","/meetings/"+customers[0].cid,"read"]]:[]),
- ["inbox","Meddelanden","/inbox","read"],
- ["ioc","IOC-arbetsyta","/ioc","read"],
- ["tasks","Uppgifter","/tasks","work"],
- ["reports","Rapporter","/reports","kpi"],
- ["intel","Hotbild","/intel","ioc"],
+ ["home",tr("Översikt"),"/","kpi"],
+ ["cases",tr("Ärenden"),"/cases","read"],
+ ...(showPortfolio?[["portfolio",tr("Mina kunder"),"/portfolio","read"]]:[]),
+ ...(staff?[["customers",tr("Kunder"),"/customers","read"]]:[]),
+ ["services",tr("Tjänster"),"/services","read"],
+ ...(!staff?[["meetings",tr("Mötesjournal"),"/meetings/"+customers[0].cid,"read"]]:[]),
+ ["inbox",tr("Meddelanden"),"/inbox","read"],
+ ["ioc",tr("IOC-arbetsyta"),"/ioc","read"],
+ ["tasks",tr("Uppgifter"),"/tasks","work"],
+ ["reports",tr("Rapporter"),"/reports","kpi"],
+ ["intel",tr("Hotbild"),"/intel","ioc"],
  ["admin","Administration","/admin","admin"],
- ["settings","Inställningar","/settings","admin"]
+ ["settings",tr("Inställningar"),"/settings","admin"]
 ].filter(([key,title,path,right])=>can(right)&&(!["tasks","intel"].includes(key)||can("read")))
 const active=page==="profile"?"customers":page==="meetings"&&staff?(showPortfolio?"portfolio":"customers"):["new","detail"].includes(page)?"cases":page==="mailboxes"?"admin":page
-const title=tabs.find(([k])=>k===active)?.[1]||(page==="account"?"Min profil":"CDC")
+const title=tabs.find(([k])=>k===active)?.[1]||(page==="account"?tr("Min profil"):"CDC")
 %>
 <title><%= portal.label %> · <%= title %></title>
 <link rel="stylesheet" href="/poc/static/portal.css"><link rel="stylesheet" href="/poc/static/app.css"><link rel="stylesheet" href="/poc/static/brand.css">
@@ -25,18 +25,19 @@ const title=tabs.find(([k])=>k===active)?.[1]||(page==="account"?"Min profil":"C
 <div id="workspace">
 <header class="mast">
 <div class="mast-inner">
-<a href="/poc/" class="site-mark" aria-label="Startsida"><span class="mark" aria-hidden="true"></span><%= portal.label %></a>
+<a href="/poc/" class="site-mark" aria-label="<%= tr("Startsida") %>"><span class="mark" aria-hidden="true"></span><%= portal.label %></a>
 <% if(can("read")){ %><form class="mast-search" action="/poc/cases">
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input type="search" aria-label="Sök ärenden och indikatorer" name="search" placeholder="<%= staff?'Sök ärenden, kunder och IOC:er':'Sök ärenden och IOC:er' %>"></form>
-<% if(staff){ %><a class="mast-notice" href="/poc/alerts" aria-label="Notiser, <%= unread %> öppna"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 21h4"/></svg><% if(unread){ %><b><%= unread %></b><% } %></a><% } %>
-<% if(can("create")){ %><a class="new-action" href="/poc/new"><span aria-hidden="true">＋</span> Skapa ärende</a><% }} %>
-<a class="identity account-link" href="/poc/account" title="Min profil och lösenord"><div class="avatar"><%= (profile.display||me)[0].toUpperCase() %></div><div><strong><%= profile.display||me %></strong><small><%= role %> · <%= staff?me:customers[0].cid %></small></div></a>
-<form class="sidebar-bottom" method="post" action="/poc/logout"><button class="logout">Logga ut</button></form>
+<input type="search" aria-label="<%= tr("Sök ärenden och indikatorer") %>" name="search" placeholder="<%= staff?tr('Sök ärenden, kunder och IOC:er'):tr('Sök ärenden och IOC:er') %>"></form>
+<% if(staff){ %><a class="mast-notice" href="/poc/alerts" aria-label="<%= tr('Notiser') %>, <%= unread %> <%= tr('öppna') %>"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 21h4"/></svg><% if(unread){ %><b><%= unread %></b><% } %></a><% } %>
+<% if(can("create")){ %><a class="new-action" href="/poc/new"><span aria-hidden="true">＋</span> <%= tr("Skapa ärende") %></a><% }} %>
+<a class="language-link" href="/poc/account#language" title="<%= tr('Byt språk') %> · Svenska / English" aria-label="<%= tr('Byt språk') %> · Svenska / English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><%= language.toUpperCase() %></a>
+<a class="identity account-link" href="/poc/account" title="<%= tr("Min profil och lösenord") %>"><div class="avatar"><%= (profile.display||me)[0].toUpperCase() %></div><div><strong><%= profile.display||me %></strong><small><%= role %> · <%= staff?me:customers[0].cid %></small></div></a>
+<form class="sidebar-bottom" method="post" action="/poc/logout"><button class="logout"><%= tr("Logga ut") %></button></form>
 </div>
-<nav class="menu-strip" aria-label="Huvudmeny"><% for(const [key,label,path] of tabs){ %><a href="/poc<%= path %>" <%- key===active?'aria-current="page"':'' %>><%= label %></a><% } %></nav>
+<nav class="menu-strip" aria-label="<%= tr("Huvudmeny") %>"><% for(const [key,label,path] of tabs){ %><a href="/poc<%= path %>" <%- key===active?'aria-current="page"':'' %>><%= label %></a><% } %></nav>
 </header>
 <div class="main-shell"><main>
-<% if(page==="locked"){ %>Ingen vy tilldelad. Kontakta administratören.<% }else{ %><%- include(page) %><% } %>
-<footer class="workspace-footer"><span>Intern utvärdering · Enbart syntetiska data</span><span><%= portal.contact %></span></footer>
+<% if(page==="locked"){ %><%= tr("Ingen vy tilldelad. Kontakta administratören.") %><% }else{ %><%- include(page) %><% } %>
+<footer class="workspace-footer"><span><%= tr("Intern utvärdering · Enbart syntetiska data") %></span><span><%= portal.contact %></span></footer>
 </main></div></div></body></html>

@@ -1,21 +1,21 @@
 <% const switchUrl=mode=>"/poc/customers?"+new URLSearchParams({layout:mode,service,q:query}); %>
 <div class="section-heading">
-<div><span class="eyebrow">KUNDREGISTER</span><h1>Kunder</h1>
-<p><%= customers.length===total?total:customers.length+" av "+total %> organisationer</p></div>
-<% if(can("admin")){ %><a href="/poc/admin/customer" class="primary">+ Ny kund</a><% } %>
+<div><span class="eyebrow"><%= tr("KUNDREGISTER") %></span><h1><%= tr("Kunder") %></h1>
+<p><%= customers.length===total?total:customers.length+tr(" av ")+total %> <%= tr("organisationer") %></p></div>
+<% if(can("admin")){ %><a href="/poc/admin/customer" class="primary"><%= tr("+ Ny kund") %></a><% } %>
 </div>
 <form class="panel filters registry-tools">
 <input type="hidden" name="layout" value="<%= layout %>">
-<input type="search" name="q" aria-label="Sök kund" placeholder="Sök namn, prefix, bransch eller SDM" value="<%= query %>" maxlength="100">
-<select name="service" aria-label="Filtrera kunder på tjänst"><option value="">Alla tjänster</option><% for(const g of serviceKeys){ %><option value="<%= g %>" <%= g===service?"selected":"" %>><%= services[g].name %> · <%= services[g].title %></option><% } %></select>
-<button class="primary">Visa kunder</button>
-<% if(service||query){ %><a class="text-button" href="/poc/customers?layout=<%= layout %>">Rensa</a><% } %>
-<nav class="switcher" aria-label="Visa kunder som">
-<% for(const [mode,label,icon] of [["cards","Kort","M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"],["list","Lista","M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"]]){ %>
+<input type="search" name="q" aria-label="<%= tr("Sök kund") %>" placeholder="<%= tr("Sök namn, prefix, bransch eller SDM") %>" value="<%= query %>" maxlength="100">
+<select name="service" aria-label="<%= tr("Filtrera kunder på tjänst") %>"><option value=""><%= tr("Alla tjänster") %></option><% for(const g of serviceKeys){ %><option value="<%= g %>" <%= g===service?"selected":"" %>><%= services[g].name %> · <%= tr(services[g].title) %></option><% } %></select>
+<button class="primary"><%= tr("Visa kunder") %></button>
+<% if(service||query){ %><a class="text-button" href="/poc/customers?layout=<%= layout %>"><%= tr("Rensa") %></a><% } %>
+<nav class="switcher" aria-label="<%= tr("Visa kunder som") %>">
+<% for(const [mode,label,icon] of [["cards",tr("Kort"),"M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"],["list",tr("Lista"),"M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"]]){ %>
 <a href="<%= switchUrl(mode) %>" <%- layout===mode?'aria-current="page"':'' %>><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="<%= icon %>"/></svg><%= label %></a>
 <% } %></nav>
 </form>
-<% if(!customers.length){ %><p class="panel pad">Inga kunder matchar urvalet. <a class="text-button" href="/poc/customers">Visa alla kunder</a></p><% } %>
+<% if(!customers.length){ %><p class="panel pad"><%= tr("Inga kunder matchar urvalet.") %> <a class="text-button" href="/poc/customers"><%= tr("Visa alla kunder") %></a></p><% } %>
 <section class="registry <%= layout %>">
 <% for(const c of customers){ const url="/poc/customers/"+c.cid; %>
 <article class="panel org-card">
@@ -23,15 +23,15 @@
 <div><h2><%= c.name %></h2><small><%= c.sector %> · <%= c.cid %></small></div>
 <svg width="19" height="19" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
 <div class="org-contract">
-<div class="services"><% for(const g of serviceKeys){ if(c.services.split(",").includes(g)){ %><a class="service <%= g %>" href="/poc/services?cid=<%= c.cid %>#service-<%= g %>"><%= services[g].name %></a><% }} if(!c.services){ %><small>Inga aktiva tjänster</small><% } %></div>
-<span>SDM <strong><%= c.manager||"Ej tilldelad" %></strong></span></div>
+<div class="services"><% for(const g of serviceKeys){ if(c.services.split(",").includes(g)){ %><a class="service <%= g %>" href="/poc/services?cid=<%= c.cid %>#service-<%= g %>"><%= services[g].name %></a><% }} if(!c.services){ %><small><%= tr("Inga aktiva tjänster") %></small><% } %></div>
+<span>SDM <strong><%= c.manager||tr("Ej tilldelad") %></strong></span></div>
 <div class="org-stats">
-<a href="/poc/cases?cid=<%= c.cid %>&amp;status=open"><strong><%= c.open %></strong>Öppna ärenden</a>
-<a href="<%= url %>#users"><strong><%= c.accounts %></strong>Aktiva konton</a>
-<div title="Svarstid och lösningstid"><strong><%= c.response %> h / <%= c.resolution %> h</strong>Svar / lösning</div>
+<a href="/poc/cases?cid=<%= c.cid %>&amp;status=open"><strong><%= c.open %></strong><%= tr("Öppna ärenden") %></a>
+<a href="<%= url %>#users"><strong><%= c.accounts %></strong><%= tr("Aktiva konton") %></a>
+<div title="<%= tr("Svarstid och lösningstid") %>"><strong><%= c.response %> h / <%= c.resolution %> h</strong><%= tr("Svar / lösning") %></div>
 </div>
 <div class="org-links">
-<a href="/poc/cases?cid=<%= c.cid %>">Ärenden</a><a href="/poc/ioc?cid=<%= c.cid %>">IOC:er</a>
-<% if(can("kpi")){ %><a href="/poc/reports?cid=<%= c.cid %>">Rapport</a><% } %>
-<a href="/poc/services?cid=<%= c.cid %>">Tjänster</a><a href="/poc/meetings/<%= c.cid %>">Journal</a></div>
+<a href="/poc/cases?cid=<%= c.cid %>"><%= tr("Ärenden") %></a><a href="/poc/ioc?cid=<%= c.cid %>"><%= tr("IOC:er") %></a>
+<% if(can("kpi")){ %><a href="/poc/reports?cid=<%= c.cid %>"><%= tr("Rapport") %></a><% } %>
+<a href="/poc/services?cid=<%= c.cid %>"><%= tr("Tjänster") %></a><a href="/poc/meetings/<%= c.cid %>"><%= tr("Journal") %></a></div>
 </article><% } %></section>

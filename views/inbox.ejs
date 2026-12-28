@@ -1,2 +1,2 @@
-<div class="section-heading"><h1>Meddelanden</h1></div>
-<section class="panel"><% for(const e of rows){ %><a class="row pad" href="/poc/cases/<%= e.ticket %>#dialog"><small><%= date(e.at) %> · <%= e.author %> · <%= e.channel %></small><h2><%= num(e.ticket) %> · <%= e.title %></h2><p><%= e.body.slice(0,200) %></p></a><% } %></section>
+<div class="section-heading"><h1><%= tr("Meddelanden") %></h1></div>
+<section class="panel"><% for(const e of rows){ %><a class="row pad" href="/poc/cases/<%= e.ticket %>#dialog"><small><%= date(e.at) %> · <%= e.author %> · <%= tr(e.channel) %></small><h2><%= num(e.ticket) %> · <%= e.title %></h2><p><%= e.body.slice(0,200) %></p></a><% } %></section>

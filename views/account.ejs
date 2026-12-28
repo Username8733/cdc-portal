@@ -1,19 +1,29 @@
-<div class="section-heading"><div><span class="eyebrow"><%= role %> · <%= me %></span><h1>Min profil</h1></div>
-<% if(!staff&&can("read")){ %><a class="secondary" href="/poc/customers/<%= customers[0].cid %>">Min organisation →</a><% } %></div>
-<% if(saved){ %><p class="feedback" role="status">Kontaktuppgifterna har sparats.</p><% } if(error){ %><p class="error-banner" role="alert"><%= error %></p><% } %>
+<div class="section-heading"><div><span class="eyebrow"><%= role %> · <%= me %></span><h1><%= tr("Min profil") %></h1></div>
+<% if(!staff&&can("read")){ %><a class="secondary" href="/poc/customers/<%= customers[0].cid %>"><%= tr("Min organisation →") %></a><% } %></div>
+<% if(saved===true){ %><p class="feedback" role="status"><%= tr("Kontaktuppgifterna har sparats.") %></p><% } if(error){ %><p class="error-banner" role="alert"><%= tr(error) %></p><% } %>
+<form class="panel pad language-form" id="language" action="/poc/account/language" method="post">
+<div><h2><%= tr("Språk") %> <span aria-hidden="true">/</span> <span lang="<%= language==="sv"?"en":"sv" %>"><%= language==="sv"?"Language":"Språk" %></span></h2>
+<small><%= tr("Språkvalet gäller ditt konto på alla enheter.") %></small></div>
+<select name="language" aria-label="<%= tr('Språk') %>" required>
+<option value="default" <%= preferredLanguage==="default"?"selected":"" %>><%= tr("Följ portalens standardspråk") %> · <%= languages[portal.language] %></option>
+<% for(const [code,name] of Object.entries(languages)){ %><option lang="<%= code %>" value="<%= code %>" <%= preferredLanguage===code?"selected":"" %>><%= name %></option><% } %>
+</select>
+<button class="primary"><%= tr("Spara språk") %></button>
+<% if(saved==="language"){ %><p role="status" class="feedback"><%= tr("Ditt språkval har sparats.") %></p><% } %>
+</form>
 <div class="pair">
 <form class="panel pad stack" method="post" action="/poc/account">
-<h2>Kontaktuppgifter</h2>
-<label>Visningsnamn<input name="display" maxlength="100" required value="<%= profile.display||me %>"></label>
-<label>E-post<input type="email" name="email" maxlength="150" value="<%= profile.email||'' %>"></label>
-<label>Telefon<input type="tel" name="phone" maxlength="50" value="<%= profile.phone||'' %>"></label>
-<small>Användarnamnet för inloggning är fortfarande <%= me %>.</small>
-<button class="primary">Spara profil</button></form>
+<h2><%= tr("Kontaktuppgifter") %></h2>
+<label><%= tr("Visningsnamn") %><input name="display" maxlength="100" required value="<%= profile.display||me %>"></label>
+<label><%= tr("E-post") %><input type="email" name="email" maxlength="150" value="<%= profile.email||'' %>"></label>
+<label><%= tr("Telefon") %><input type="tel" name="phone" maxlength="50" value="<%= profile.phone||'' %>"></label>
+<small><%= tr("Användarnamnet för inloggning är fortfarande") %> <%= me %>.</small>
+<button class="primary"><%= tr("Spara profil") %></button></form>
 <form class="panel pad stack" method="post" action="/poc/account/password">
-<h2>Byt lösenord</h2>
-<label>Nuvarande lösenord<input type="password" name="current" autocomplete="current-password" required></label>
-<label>Nytt lösenord<input type="password" name="next" autocomplete="new-password" minlength="12" maxlength="200" required></label>
-<label>Upprepa nytt lösenord<input type="password" name="repeat" autocomplete="new-password" minlength="12" maxlength="200" required></label>
-<small>Minst 12 tecken. Efter bytet loggas ditt konto ut på alla enheter.</small>
-<button class="primary">Byt lösenord</button></form>
+<h2><%= tr("Byt lösenord") %></h2>
+<label><%= tr("Nuvarande lösenord") %><input type="password" name="current" autocomplete="current-password" required></label>
+<label><%= tr("Nytt lösenord") %><input type="password" name="next" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+<label><%= tr("Upprepa nytt lösenord") %><input type="password" name="repeat" autocomplete="new-password" minlength="12" maxlength="200" required></label>
+<small><%= tr("Minst 12 tecken. Efter bytet loggas ditt konto ut på alla enheter.") %></small>
+<button class="primary"><%= tr("Byt lösenord") %></button></form>
 </div>

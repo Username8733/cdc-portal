@@ -1,28 +1,28 @@
 <% const act="/poc/actions/"+t.id %>
-<section id="coord" class="panel narrative-panel stack"><h2>Incident och samarbete</h2>
-<% if(parent){ %><a class="text-button" href="/poc/cases/<%= parent.id %>">Huvudincident · <%= num(parent.id) %> · <%= parent.title %></a><% } %>
-<% for(const a of children){ %><a class="row" href="/poc/cases/<%= a.id %>"><small><%= a.kind %> · <%= a.team %> · <%= statuses[a.status] %></small><br><b><%= num(a.id) %></b> · <%= a.title %></a><% } %>
-<% if(!parent&&!children.length&&!staff){ %><p>Inga underärenden.</p><% } if(staff){ %>
-<div class="line"><form method="post" action="<%= act %>/watch"><button name="stop" value="<%= watching?'yes':'' %>" class="secondary"><%= watching?"Sluta bevaka":"Bevaka ärendet" %></button></form>
-<% if(can("work")&&!ack){ %><form method="post" action="<%= act %>/ack"><button class="secondary">Kvittera mottagande</button></form><% }else if(ack){ %><small>Kvitterat · <%= date(ack) %></small><% } %></div>
+<section id="coord" class="panel narrative-panel stack"><h2><%= tr("Incident och samarbete") %></h2>
+<% if(parent){ %><a class="text-button" href="/poc/cases/<%= parent.id %>"><%= tr("Huvudincident ·") %> <%= num(parent.id) %> · <%= parent.title %></a><% } %>
+<% for(const a of children){ %><a class="row" href="/poc/cases/<%= a.id %>"><small><%= tr(a.kind) %> · <%= a.team %> · <%= statuses[a.status] %></small><br><b><%= num(a.id) %></b> · <%= a.title %></a><% } %>
+<% if(!parent&&!children.length&&!staff){ %><p><%= tr("Inga underärenden.") %></p><% } if(staff){ %>
+<div class="line"><form method="post" action="<%= act %>/watch"><button name="stop" value="<%= watching?'yes':'' %>" class="secondary"><%= watching?tr("Sluta bevaka"):tr("Bevaka ärendet") %></button></form>
+<% if(can("work")&&!ack){ %><form method="post" action="<%= act %>/ack"><button class="secondary"><%= tr("Kvittera mottagande") %></button></form><% }else if(ack){ %><small><%= tr("Kvitterat ·") %> <%= date(ack) %></small><% } %></div>
 <% if(can("work")){ if(t.kind==="Incident"&&!closed(t)){ %>
-<details><summary>Skapa underärende</summary>
-<form method="post" class="stack" action="<%= act %>/child"><select name="kind" aria-label="Typ"><option>Utredning</option><option>Motåtgärd</option></select>
-<select name="team" aria-label="Ansvarigt team"><% for(const g of teams){ %><option><%= g %></option><% } %></select>
-<label>Rubrik<input required name="title"></label><label>Kundsynlig beskrivning<textarea required name="description"></textarea></label><button class="secondary">Skapa underärende</button></form></details>
-<% }else if(t.kind==="Rapport"){ %><small>Ändra typen till Incident under Ansvar och delegering för att skapa underärenden.</small><% } %>
-<details><summary>Starta playbook</summary><% for(const [book,steps] of Object.entries(books)){ %><form method="post" action="<%= act %>/book" class="row"><strong><%= book %></strong><% for(const [team,title] of steps){ %><p><%= team %> · <%= title %></p><% } %><button class="text-button" name="book" value="<%= book %>" <%= applied.includes(book)?"disabled":"" %>><%= applied.includes(book)?"Startad":"Skapa tre uppgifter" %></button></form><% } %></details>
-<details <%= handovers.some(h=>!h.accepted)?"open":"" %>><summary>Skiftöverlämning</summary>
-<% for(const h of handovers){ %><div class="row"><b><%= h.sender %> → <%= h.recipient %></b><p><%= h.body %></p><small><%= h.accepted?"Kvitterad "+date(h.accepted):"Inväntar kvittens" %></small>
-<% if(h.recipient===me&&!h.accepted){ %><form method="post" action="<%= act %>/accept"><button class="primary" name="shift" value="<%= h.id %>">Ta över ärendet</button></form><% } %></div><% } %>
-<form method="post" action="<%= act %>/shift" class="stack"><label>Nästa handläggare<select name="recipient" required><% for(const p of people.filter(x=>x.name!==me)){ %><option value="<%= p.name %>"><%= p.name %> · <%= memberships(p).join(" · ") %></option><% } %></select></label>
-<label>Återstående arbete<textarea name="body" required></textarea></label><button class="secondary">Begär överlämning</button></form></details>
-<small>Skriv @användarnamn i en intern anteckning för att avisera en kollega.</small>
+<details><summary><%= tr("Skapa underärende") %></summary>
+<form method="post" class="stack" action="<%= act %>/child"><select name="kind" aria-label="<%= tr("Typ") %>"><option value="Utredning"><%= tr("Utredning") %></option><option value="Motåtgärd"><%= tr("Motåtgärd") %></option></select>
+<select name="team" aria-label="<%= tr("Ansvarigt team") %>"><% for(const g of teams){ %><option><%= g %></option><% } %></select>
+<label><%= tr("Rubrik") %><input required name="title"></label><label><%= tr("Kundsynlig beskrivning") %><textarea required name="description"></textarea></label><button class="secondary"><%= tr("Skapa underärende") %></button></form></details>
+<% }else if(t.kind==="Rapport"){ %><small><%= tr("Ändra typen till Incident under Ansvar och delegering för att skapa underärenden.") %></small><% } %>
+<details><summary><%= tr("Starta playbook") %></summary><% for(const [book,steps] of Object.entries(books)){ %><form method="post" action="<%= act %>/book" class="row"><strong><%= tr(book) %></strong><% for(const [team,title] of steps){ %><p><%= team %> · <%= tr(title) %></p><% } %><button class="text-button" name="book" value="<%= book %>" <%= applied.includes(book)?"disabled":"" %>><%= applied.includes(book)?tr("Startad"):tr("Skapa tre uppgifter") %></button></form><% } %></details>
+<details <%= handovers.some(h=>!h.accepted)?"open":"" %>><summary><%= tr("Skiftöverlämning") %></summary>
+<% for(const h of handovers){ %><div class="row"><b><%= h.sender %> → <%= h.recipient %></b><p><%= h.body %></p><small><%= h.accepted?tr("Kvitterad ")+date(h.accepted):tr("Inväntar kvittens") %></small>
+<% if(h.recipient===me&&!h.accepted){ %><form method="post" action="<%= act %>/accept"><button class="primary" name="shift" value="<%= h.id %>"><%= tr("Ta över ärendet") %></button></form><% } %></div><% } %>
+<form method="post" action="<%= act %>/shift" class="stack"><label><%= tr("Nästa handläggare") %><select name="recipient" required><% for(const p of people.filter(x=>x.name!==me)){ %><option value="<%= p.name %>"><%= p.name %> · <%= memberships(p).join(" · ") %></option><% } %></select></label>
+<label><%= tr("Återstående arbete") %><textarea name="body" required></textarea></label><button class="secondary"><%= tr("Begär överlämning") %></button></form></details>
+<small><%= tr("Skriv @användarnamn i en intern anteckning för att avisera en kollega.") %></small>
 <% }} %></section>
-<% if(can("ioc")){ %><section class="panel narrative-panel" id="intel"><h2>Hotbild · internt</h2>
+<% if(can("ioc")){ %><section class="panel narrative-panel" id="intel"><h2><%= tr("Hotbild · internt") %></h2>
 <% for(const i of intel){ %><article class="row"><a class="text-button" href="/poc/intel?search=<%= encodeURIComponent(i.campaign) %>"><%= i.campaign %></a> · <%= i.actor %><p><%= i.technique %> · <%= i.tlp %></p><p><%= i.summary %></p></article><% } %>
-<details><summary>Registrera hotbedömning</summary><form method="post" action="<%= act %>/intel" class="stack">
-<label>Kampanj<input required name="campaign"></label><label>Hotaktör<input required name="actor"></label>
+<details><summary><%= tr("Registrera hotbedömning") %></summary><form method="post" action="<%= act %>/intel" class="stack">
+<label><%= tr("Kampanj") %><input required name="campaign"></label><label><%= tr("Hotaktör") %><input required name="actor"></label>
 <label>MITRE ATT&amp;CK<input list="tech" name="technique" placeholder="T1071.004" pattern="T[0-9]{4}(\.[0-9]{3})?" required></label><datalist id="tech"><% for(const [k,v] of Object.entries(techniques)){ %><option value="<%= k %>"><%= v %></option><% } %></datalist>
-<label>Delningsmärkning<select name="tlp"><% for(const v of tlps){ %><option <%= v==="TLP:AMBER+STRICT"?"selected":"" %>><%= v %></option><% } %></select></label><small>Endast internt. TLP:RED visas enbart för den som registrerat bedömningen.</small><textarea name="summary" required placeholder="Underlag och bedömning"></textarea>
-<button class="secondary">Spara bedömning</button></form></details></section><% } %>
+<label><%= tr("Delningsmärkning") %><select name="tlp"><% for(const v of tlps){ %><option <%= v==="TLP:AMBER+STRICT"?"selected":"" %>><%= v %></option><% } %></select></label><small><%= tr("Endast internt. TLP:RED visas enbart för den som registrerat bedömningen.") %></small><textarea name="summary" required placeholder="<%= tr("Underlag och bedömning") %>"></textarea>
+<button class="secondary"><%= tr("Spara bedömning") %></button></form></details></section><% } %>

@@ -1,26 +1,26 @@
 <% const path="/poc/meetings/"+c.cid; %>
-<div class="section-heading"><div><span class="eyebrow"><%= c.name %> · <%= c.prefix %></span><h1>Mötesjournal</h1><p>Kundansvarig · <%= c.manager||"Ej tilldelad" %></p></div>
-<div class="line"><a class="secondary" href="/poc/customers/<%= c.cid %>">Kundprofil</a><a class="secondary" href="/poc/services?cid=<%= c.cid %>">Tjänster</a><% if(c.managed){ %><a class="primary" href="<%= path %>#write">Ny anteckning</a><% } %></div></div>
-<% if(requests.length){ %><section class="panel pad request-list" id="requests"><h2>Mötesförfrågningar</h2>
+<div class="section-heading"><div><span class="eyebrow"><%= c.name %> · <%= c.prefix %></span><h1><%= tr("Mötesjournal") %></h1><p><%= tr("Kundansvarig ·") %> <%= c.manager||tr("Ej tilldelad") %></p></div>
+<div class="line"><a class="secondary" href="/poc/customers/<%= c.cid %>"><%= tr("Kundprofil") %></a><a class="secondary" href="/poc/services?cid=<%= c.cid %>"><%= tr("Tjänster") %></a><% if(c.managed){ %><a class="primary" href="<%= path %>#write"><%= tr("Ny anteckning") %></a><% } %></div></div>
+<% if(requests.length){ %><section class="panel pad request-list" id="requests"><h2><%= tr("Mötesförfrågningar") %></h2>
 <% for(const a of requests){const open=['new','planned'].includes(a.state) %>
-<article class="row" id="request-<%= a.id %>"><div class="line"><b><%= services[a.service].name %></b><span class="chip <%= open?'orange':'green' %>"><%= a.state==="new"?"Ny":states[a.state] %></span><small><%= a.requester %> · <%= date(a.created) %></small></div>
+<article class="row" id="request-<%= a.id %>"><div class="line"><b><%= services[a.service].name %></b><span class="chip <%= open?'orange':'green' %>"><%= a.state==="new"?tr("Ny"):tr(states[a.state]) %></span><small><%= a.requester %> · <%= date(a.created) %></small></div>
 <% if(open){ %><div class="line"><form class="line" method="post" action="<%= path %>/request/<%= a.id %>"><input type="hidden" name="revision" value="<%= a.revision %>">
-<label>Svensk tid · visas för kunden<input type="datetime-local" name="slot" required value="<%= a.slot||'' %>"></label>
-<button name="state" value="planned" class="secondary">Spara mötestid</button>
-<button name="state" value="closed" class="text-button" formnovalidate>Avsluta utan möte</button></form>
-<a class="text-button" href="<%= path %>?request=<%= a.id %>#write">Journalför mötet →</a></div><% } %></article><% } %></section><% } %>
+<label><%= tr("Svensk tid · visas för kunden") %><input type="datetime-local" name="slot" required value="<%= a.slot||'' %>"></label>
+<button name="state" value="planned" class="secondary"><%= tr("Spara mötestid") %></button>
+<button name="state" value="closed" class="text-button" formnovalidate><%= tr("Avsluta utan möte") %></button></form>
+<a class="text-button" href="<%= path %>?request=<%= a.id %>#write"><%= tr("Journalför mötet →") %></a></div><% } %></article><% } %></section><% } %>
 <div class="<%= c.managed?'profile-layout journal-layout':'journal-view' %>">
 <% if(c.managed){ %><form class="panel pad stack" id="write" action="<%= path %>" method="post">
-<h2><%= edit?"Redigera anteckning":"Ny mötesanteckning" %></h2>
-<% if(chosen){ %><input type="hidden" name="request" value="<%= chosen.id %>"><input type="hidden" name="requestRevision" value="<%= chosen.revision %>"><p>Förfrågan om <%= services[chosen.service].name %> markeras som genomförd när du sparar.</p><% } %>
+<h2><%= edit?tr("Redigera anteckning"):tr("Ny mötesanteckning") %></h2>
+<% if(chosen){ %><input type="hidden" name="request" value="<%= chosen.id %>"><input type="hidden" name="requestRevision" value="<%= chosen.revision %>"><p><%= tr("Förfrågan om") %> <%= services[chosen.service].name %> <%= tr("markeras som genomförd när du sparar.") %></p><% } %>
 <% if(edit){ %><input type="hidden" name="id" value="<%= edit.id %>"><input type="hidden" name="revision" value="<%= edit.revision %>"><% } %>
-<div class="fields"><label>Mötesdatum<input type="date" name="day" required max="<%= today %>" value="<%= edit?.day||chosen?.slot?.slice(0,10)||today %>"></label><label>Tjänst<select name="service" <%= chosen||edit?.request?"disabled":"" %>><option value="">Allmänt kundmöte</option><% for(const k of serviceKeys){ %><option value="<%= k %>" <%= (edit?.service||chosen?.service)===k?"selected":"" %>><%= services[k].name %></option><% } %></select></label></div>
-<div class="share-field"><label>Kundsammanfattning<textarea name="shared" rows="5" maxlength="8000" placeholder="Beslut, åtgärder och nästa steg"><%= edit?.shared||"" %></textarea></label>
-<label><input type="checkbox" name="publish" value="yes" <%= edit?.published?"checked":"" %>> Visa sammanfattningen för kunden</label><p>Om rutan är tom syns varken datum, tjänst eller text för kunden.</p></div>
-<div class="private-field"><label>Intern anteckning<textarea name="privateNote" rows="4" maxlength="8000" placeholder="Endast kundansvarig och administratörer"><%= edit?.privateNote||"" %></textarea></label><p>Den här delen delas aldrig med kunden.</p></div>
-<div class="line"><button class="primary">Spara anteckning</button><% if(edit||chosen){ %><a href="<%= path %>" class="text-button">Avbryt</a><% } %></div>
+<div class="fields"><label><%= tr("Mötesdatum") %><input type="date" name="day" required max="<%= today %>" value="<%= edit?.day||chosen?.slot?.slice(0,10)||today %>"></label><label><%= tr("Tjänst") %><select name="service" <%= chosen||edit?.request?"disabled":"" %>><option value=""><%= tr("Allmänt kundmöte") %></option><% for(const k of serviceKeys){ %><option value="<%= k %>" <%= (edit?.service||chosen?.service)===k?"selected":"" %>><%= services[k].name %></option><% } %></select></label></div>
+<div class="share-field"><label><%= tr("Kundsammanfattning") %><textarea name="shared" rows="5" maxlength="8000" placeholder="<%= tr("Beslut, åtgärder och nästa steg") %>"><%= edit?.shared||"" %></textarea></label>
+<label><input type="checkbox" name="publish" value="yes" <%= edit?.published?"checked":"" %>> <%= tr("Visa sammanfattningen för kunden") %></label><p><%= tr("Om rutan är tom syns varken datum, tjänst eller text för kunden.") %></p></div>
+<div class="private-field"><label><%= tr("Intern anteckning") %><textarea name="privateNote" rows="4" maxlength="8000" placeholder="<%= tr("Endast kundansvarig och administratörer") %>"><%= edit?.privateNote||"" %></textarea></label><p><%= tr("Den här delen delas aldrig med kunden.") %></p></div>
+<div class="line"><button class="primary"><%= tr("Spara anteckning") %></button><% if(edit||chosen){ %><a href="<%= path %>" class="text-button"><%= tr("Avbryt") %></a><% } %></div>
 </form><% } %>
-<section class="panel pad" id="journal"><h2><%= c.managed?"Möteshistorik":"Delade mötesanteckningar" %></h2>
-<% for(const m of entries){ %><article class="row meeting-entry"><small><%= m.day %> · <%= m.service?services[m.service].name:"Kundmöte" %></small>
-<% if(c.managed){ %><div class="line"><span class="chip <%= m.published?'green':'orange' %>"><%= m.published?"Delad sammanfattning":"Ej delad" %></span><small><%= m.author %> · <%= date(m.edited) %></small><a class="text-button" href="<%= path %>?edit=<%= m.id %>#write">Redigera</a></div><% } %>
-<% if(m.shared){ %><div class="comment-body"><%= m.shared %></div><% } if(c.managed&&m.privateNote){ %><div class="private-field"><b>Internt</b><div class="comment-body"><%= m.privateNote %></div></div><% } %></article><% } if(!entries.length){ %><p class="row">Inga anteckningar att visa ännu.</p><% } %></section></div>
+<section class="panel pad" id="journal"><h2><%= c.managed?tr("Möteshistorik"):tr("Delade mötesanteckningar") %></h2>
+<% for(const m of entries){ %><article class="row meeting-entry"><small><%= m.day %> · <%= m.service?services[m.service].name:tr("Kundmöte") %></small>
+<% if(c.managed){ %><div class="line"><span class="chip <%= m.published?'green':'orange' %>"><%= m.published?tr("Delad sammanfattning"):tr("Ej delad") %></span><small><%= m.author %> · <%= date(m.edited) %></small><a class="text-button" href="<%= path %>?edit=<%= m.id %>#write"><%= tr("Redigera") %></a></div><% } %>
+<% if(m.shared){ %><div class="comment-body"><%= m.shared %></div><% } if(c.managed&&m.privateNote){ %><div class="private-field"><b><%= tr("Internt") %></b><div class="comment-body"><%= m.privateNote %></div></div><% } %></article><% } if(!entries.length){ %><p class="row"><%= tr("Inga anteckningar att visa ännu.") %></p><% } %></section></div>

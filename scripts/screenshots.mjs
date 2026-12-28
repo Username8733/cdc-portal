@@ -155,10 +155,16 @@ async function capture() {
             : { width: 1440, height: options.height || 990 },
         );
         cookie = await as(user);
+        if (options.english && user)
+          await send("/account/language", { language: "en" }, cookie);
         const response = await page.goto(origin + "/poc" + url);
         assert.equal(response.status(), 200, id);
         await page.waitForSelector(user ? ".mast" : "#login-form");
         await page.evaluate(() => document.fonts.ready);
+        assert.equal(
+          await page.locator("html").getAttribute("lang"),
+          options.english ? "en" : "sv",
+        );
         assert.ok(
           await page.evaluate(() => document.fonts.check("16px Roboto")),
         );
@@ -221,7 +227,7 @@ async function capture() {
         console.log(++count, id);
       }
     }
-    fs.writeFileSync("docs/GALLERY.md", gallery.join("\n") + "\n");
+    fs.writeFileSync("docs/GALLERY.md", gallery.join("\n").trimEnd() + "\n");
   } finally {
     await browser.close();
   }
@@ -607,6 +613,35 @@ const sections = [
         "kund01",
         "/cases/81",
         { mobile: true },
+      ],
+    ],
+  ],
+  [
+    "Språk",
+    [
+      [
+        "language-login",
+        "Inloggning på engelska",
+        "Länken i inloggningsrutan växlar språk tillfälligt. Efter inloggning gäller användarens språkval.",
+        null,
+        "/?lang=en",
+        { english: true },
+      ],
+      [
+        "language-profile",
+        "Personligt språkval",
+        "Kunden har valt engelska. Use portal default återställer kopplingen till portalens standard.",
+        "kund01",
+        "/account",
+        { english: true },
+      ],
+      [
+        "language-default",
+        "Portalens standardspråk",
+        "Här använder administratören engelska i sin egen profil medan svenska är förvalt för hela portalen.",
+        "admin",
+        "/settings",
+        { english: true },
       ],
     ],
   ],

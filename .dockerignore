@@ -19,3 +19,6 @@
 !keys.mjs
 !sdm.js
 !preferences.js
+
+!i18n.js
+!en.json

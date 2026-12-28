@@ -844,4 +844,86 @@ test("CDC isolerad HTTPS", async (ctx) => {
       await west.get("/settings", 403);
     },
   );
+
+  const guest = client(),
+    member = client(),
+    second = client();
+  await member.login("kund03");
+  const defaultLanguage = async (language) => {
+    const revision = (await a.get("/settings")).match(
+      /name="revision" value="(\d+)"/,
+    )[1];
+    return {
+      revision,
+      language,
+      label: "Testportal",
+      response: 2,
+      resolution: 8,
+      contact: "Kontakt",
+      requests: "yes",
+    };
+  };
+  await ctx.test(
+    "Tillfälligt språk på inloggningen och felmeddelanden",
+    async () => {
+      assert.match(await guest.get("/"), /<html lang="sv"/);
+      assert.match(await guest.get("/?lang=en"), />Sign in</);
+      assert.match(
+        (
+          await guest.post(
+            "/login?lang=en",
+            { name: "kund03", password: crypto.randomUUID() },
+            401,
+          )
+        ).text,
+        /Incorrect username/,
+      );
+      assert.match(await guest.get("/?lang=de"), /<html lang="sv"/);
+      await guest.post("/account/language", { language: "en" }, 401);
+    },
+  );
+  await ctx.test(
+    "Endast admin styr standarden, eget språk har företräde",
+    async () => {
+      await a.post("/settings", await defaultLanguage("fr"), 400);
+      const en = await defaultLanguage("en");
+      await member.post("/settings", en, 403);
+      await multi.post("/settings", en, 403);
+      await member.post("/account/language", { name: "admin", language: "sv" });
+      await a.post("/settings", en);
+      assert.match(await guest.get("/"), />Sign in</);
+      assert.match(await a.get("/settings"), />Default language</);
+      assert.match(await multi.get("/account"), /Use portal default/);
+      assert.match(await member.get("/account?lang=en"), />Min profil</);
+      await member.post("/account/language", { language: "default" });
+      assert.match(await member.get("/account"), />My profile</);
+      assert.match(await member.get("/settings", 403), /Access denied/);
+      assert.match(await member.get("/customers/C01", 404), /Not found/);
+      assert.match(await member.get("/services"), /Your services/);
+      assert.match(await multi.get("/reports?export=csv"), /Month;Count;Open/);
+      await multi.post("/cases/81/post", {
+        body: "Spara ändringar",
+        mode: "Intern",
+      });
+      const detail = await multi.get("/cases/81");
+      assert.match(detail, /value="Utredning">Investigation</);
+      assert.match(detail, /Spara ändringar/);
+    },
+  );
+  await ctx.test(
+    "Språkval följer kontot mellan sessioner och kan nollställas",
+    async () => {
+      await member.post("/account/language", { language: "en", name: "admin" });
+      await a.post("/settings", await defaultLanguage("sv"));
+      await second.login("kund03");
+      for (const bad of ["", "fr", "constructor", "__proto__"])
+        await member.post("/account/language", { language: bad }, 400);
+      assert.match(await a.get("/settings"), />Standardspråk</);
+      assert.match(await guest.get("/"), />Logga in</);
+      assert.match(await second.get("/account"), />My profile</);
+      assert.match(await member.get("/cases"), /<html lang="en"/);
+      await second.post("/account/language", { language: "default" });
+      assert.match(await member.get("/account"), />Min profil</);
+    },
+  );
 });

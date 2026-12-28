@@ -1,3 +1,4 @@
+import { validLanguage, languages } from "./i18n.js";
 import {
   all,
   one,
@@ -12,8 +13,9 @@ import {
 export function settings() {
   const row = one("select value from settings where key='portal'");
   return row
-    ? JSON.parse(row.value)
+    ? { language: "sv", ...JSON.parse(row.value) }
     : {
+        language: "sv",
         label: "CDC",
         contact: "",
         response: 4,
@@ -39,6 +41,7 @@ export function attachPreferences(
       old = settings();
     check(old.revision === Number(b.revision), 409);
     const data = {
+      language: b.language ?? old.language,
       label: field(b.label, 26),
       contact: field(b.contact || "", 180, 0),
       response: Number(b.response),
@@ -47,25 +50,34 @@ export function attachPreferences(
       revision: old.revision + 1,
     };
     check(
-      Number.isInteger(data.response) &&
+      validLanguage(data.language) &&
+        Number.isInteger(data.response) &&
         Number.isInteger(data.resolution) &&
         data.response >= 1 &&
         data.resolution >= data.response &&
         data.resolution <= 8760,
     );
     const labels = {
+      language: "Standardspråk",
       label: "Portalnamn",
       contact: "Kontakt",
       response: "Svarstid",
       resolution: "Lösningstid",
       requests: "Mötesförfrågningar",
     };
-    const display = (v) =>
-      typeof v === "boolean" ? (v ? "På" : "Av") : v || "–";
+    const display = (k, v) =>
+      k === "language"
+        ? languages[v]
+        : typeof v === "boolean"
+          ? v
+            ? "På"
+            : "Av"
+          : v || "–";
     const changes = Object.keys(labels)
       .filter((k) => data[k] !== old[k])
       .map(
-        (k) => labels[k] + " · " + display(old[k]) + " → " + display(data[k]),
+        (k) =>
+          labels[k] + " · " + display(k, old[k]) + " → " + display(k, data[k]),
       )
       .join("\n");
     if (changes)
@@ -83,8 +95,34 @@ export function attachPreferences(
       });
     go(s, "/settings?saved=1");
   });
+  router.post("/account/language", (r, s) => {
+    const choice = r.body.language;
+    check(choice === "default" || validLanguage(choice));
+    const previous = s.locals.preferredLanguage;
+    if (choice !== previous)
+      transaction(() => {
+        if (choice === "default")
+          run("delete from user_language where name=?", r.u.name);
+        else
+          run(
+            "insert into user_language(name,language) values(?,?) on conflict(name) do update set language=excluded.language",
+            r.u.name,
+            choice,
+          );
+        const label = (v) => languages[v] || "Portalens standard";
+        audit(
+          r.u.cid,
+          r.u.name,
+          "Språk · " + label(previous) + " → " + label(choice),
+        );
+      });
+    go(s, "/account?saved=language#language");
+  });
   router.get("/account", (r, s) =>
-    view(s, "account", { saved: r.query.saved === "1", error: "" }),
+    view(s, "account", {
+      saved: r.query.saved === "language" ? "language" : r.query.saved === "1",
+      error: "",
+    }),
   );
   router.post("/account", (r, s) => {
     const b = r.body,
@@ -121,13 +159,11 @@ export function attachPreferences(
   router.post("/account/password", (r, s) => {
     const b = r.body;
     if (typeof b.current !== "string" || !verify(b.current.trim(), r.u.hash))
-      return s
-        .status(403)
-        .render("index", {
-          page: "account",
-          saved: false,
-          error: "Nuvarande lösenord stämmer inte.",
-        });
+      return s.status(403).render("index", {
+        page: "account",
+        saved: false,
+        error: "Nuvarande lösenord stämmer inte.",
+      });
     if (
       typeof b.next !== "string" ||
       b.next.trim().length < 12 ||
@@ -136,14 +172,12 @@ export function attachPreferences(
       b.next !== b.repeat ||
       b.next === b.current
     )
-      return s
-        .status(400)
-        .render("index", {
-          page: "account",
-          saved: false,
-          error:
-            "Ange samma nya lösenord två gånger med minst 12 tecken och utan inledande eller avslutande blanksteg.",
-        });
+      return s.status(400).render("index", {
+        page: "account",
+        saved: false,
+        error:
+          "Ange samma nya lösenord två gånger med minst 12 tecken och utan inledande eller avslutande blanksteg.",
+      });
     transaction(() => {
       run("update users set hash=? where name=?", password(b.next), r.u.name);
       audit(r.u.cid, r.u.name, "Eget lösenord ändrat");
@@ -162,7 +196,7 @@ export const columns = {
   owner: "Ansvar",
   due: "Lösningsfrist",
 };
-export function caseOrder(rows, q) {
+export function caseOrder(rows, q, language) {
   const sort =
     Object.hasOwn(columns, String(q.sort)) && typeof q.sort === "string"
       ? q.sort
@@ -190,7 +224,7 @@ export function caseOrder(rows, q) {
     return (
       (dir === "asc" ? 1 : -1) *
         (typeof x === "string"
-          ? x.localeCompare(y, "sv", { numeric: true })
+          ? x.localeCompare(y, language, { numeric: true })
           : x - y) || b.id - a.id
     );
   });

@@ -1,1 +1,1 @@
-<% if(staff){ %><select aria-label="Kund" name="cid"><option value="">Alla kunder</option><% for(const c of customers){ %><option value="<%= c.cid %>" <%= q.cid===c.cid?"selected":"" %>><%= c.name %></option><% } %></select><% } %>
+<% if(staff){ %><select aria-label="<%= tr("Kund") %>" name="cid"><option value=""><%= tr("Alla kunder") %></option><% for(const c of customers){ %><option value="<%= c.cid %>" <%= q.cid===c.cid?"selected":"" %>><%= c.name %></option><% } %></select><% } %>

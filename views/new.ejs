@@ -1,6 +1,6 @@
-<form class="panel pad stack narrow" method="post" action="/poc/new"><span class="eyebrow">NY RAPPORT · SOC</span><h1>Skapa ärende</h1>
-<label>Kund<select name="cid"><% for(const c of customers){ %><option value="<%= c.cid %>"><%= c.name %></option><% } %></select></label>
-<label>Rubrik<input name="title" maxlength="200" required></label>
-<label>Prioritet<select name="priority"><% for(const [k,v] of Object.entries(priorities)){ %><option value="<%= k %>" <%= k==='Medium'?'selected':'' %>><%= v %></option><% } %></select></label>
-<label>Beskrivning<textarea name="description" rows="6" maxlength="10000" required></textarea></label>
-<p>Kunden ser rubriken och beskrivningen. Lägg intern analys i en intern anteckning efter registrering.</p><button class="primary">Registrera rapport</button></form>
+<form class="panel pad stack narrow" method="post" action="/poc/new"><span class="eyebrow"><%= tr("NY RAPPORT · SOC") %></span><h1><%= tr("Skapa ärende") %></h1>
+<label><%= tr("Kund") %><select name="cid"><% for(const c of customers){ %><option value="<%= c.cid %>"><%= c.name %></option><% } %></select></label>
+<label><%= tr("Rubrik") %><input name="title" maxlength="200" required></label>
+<label><%= tr("Prioritet") %><select name="priority"><% for(const [k,v] of Object.entries(priorities)){ %><option value="<%= k %>" <%= k==='Medium'?'selected':'' %>><%= v %></option><% } %></select></label>
+<label><%= tr("Beskrivning") %><textarea name="description" rows="6" maxlength="10000" required></textarea></label>
+<p><%= tr("Kunden ser rubriken och beskrivningen. Lägg intern analys i en intern anteckning efter registrering.") %></p><button class="primary"><%= tr("Registrera rapport") %></button></form>

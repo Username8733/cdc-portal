@@ -1,18 +1,18 @@
-<div class="section-heading"><div><span class="eyebrow"><%= c.name %> · <%= c.prefix %></span><h1>Tjänster</h1>
-<p><%= active.length %> aktiva tjänster · Kundansvarig <%= c.manager||"CDC" %></p></div>
-<% if(staff){ %><form class="line"><select name="cid" aria-label="Välj kund"><% for(const item of customers){ %><option value="<%= item.cid %>" <%= item.cid===c.cid?"selected":"" %>><%= item.name %></option><% } %></select><button class="secondary">Visa kund</button></form><% }else{ %><a class="secondary" href="/poc/meetings/<%= c.cid %>">Mötesjournal →</a><% } %></div>
-<% if(!staff&&can("create")&&portal.requests){ %><p class="service-info">Vill ni veta mer? Be om ett möte så återkommer er kundansvariga med en tid. Förfrågan innebär ingen beställning.</p><% } %>
+<div class="section-heading"><div><span class="eyebrow"><%= c.name %> · <%= c.prefix %></span><h1><%= tr("Tjänster") %></h1>
+<p><%= counted(active.length, "aktiv tjänst · Kundansvarig", "aktiva tjänster · Kundansvarig") %> <%= c.manager||"CDC" %></p></div>
+<% if(staff){ %><form class="line"><select name="cid" aria-label="<%= tr("Välj kund") %>"><% for(const item of customers){ %><option value="<%= item.cid %>" <%= item.cid===c.cid?"selected":"" %>><%= item.name %></option><% } %></select><button class="secondary"><%= tr("Visa kund") %></button></form><% }else{ %><a class="secondary" href="/poc/meetings/<%= c.cid %>"><%= tr("Mötesjournal →") %></a><% } %></div>
+<% if(!staff&&can("create")&&portal.requests){ %><p class="service-info"><%= tr("Vill ni veta mer? Be om ett möte så återkommer er kundansvariga med en tid. Förfrågan innebär ingen beställning.") %></p><% } %>
 <% for(const owned of [true,false]){ const list=serviceKeys.filter(k=>active.includes(k)===owned) %>
-<section class="catalog-block"><h2><%= owned?"Era tjänster":"Fler tjänster att välja på" %></h2>
-<% if(!list.length){ %><p class="pad panel"><%= owned?"Inga aktiva tjänster just nu.":"Ni har redan alla tjänster i katalogen." %></p><% } %>
+<section class="catalog-block"><h2><%= owned?tr("Era tjänster"):tr("Fler tjänster att välja på") %></h2>
+<% if(!list.length){ %><p class="pad panel"><%= owned?tr("Inga aktiva tjänster just nu."):tr("Ni har redan alla tjänster i katalogen.") %></p><% } %>
 <div class="catalog-grid">
 <% for(const k of list){ const item=services[k],request=requests.find(x=>x.service===k&&['new','planned'].includes(x.state)) %>
 <article class="panel service-card <%= owned?'owned':'available' %>" id="service-<%= k %>">
-<div class="service-top"><span class="eyebrow"><%= item.name %></span><span class="badge"><%= owned?"✓ Aktiv":"Tillval" %></span></div>
-<h3><%= item.title %></h3><strong><%= item.lead %></strong><p><%= item.copy %></p>
+<div class="service-top"><span class="eyebrow"><%= item.name %></span><span class="badge"><%= owned?tr("✓ Aktiv"):tr("Tillval") %></span></div>
+<h3><%= tr(item.title) %></h3><strong><%= tr(item.lead) %></strong><p><%= tr(item.copy) %></p>
 <div class="service-bottom">
-<% if(request){ %><div class="feedback"><b><%= states[request.state] %></b><br><%= request.slot?request.slot.replace("T"," ")+" · svensk tid":date(request.created) %></div><% } %>
-<% if(staff){ %><a class="text-button" href="/poc/<%= request&&c.managed?'meetings/'+c.cid+'#requests':'customers/'+c.cid+'#edit' %>"><%= request&&c.managed?"Hantera förfrågan":"Hantera tjänster" %> →</a>
-<% }else if(!request&&portal.requests&&can("create")){ %><form method="post" action="/poc/services/<%= k %>/request"><button class="<%= owned?'secondary':'primary' %>" aria-label="Be om ett möte om <%= item.name %>">Be om ett möte →</button></form>
-<% }else if(!request&&!can("create")){ %><small>Be en kollega med skrivrättighet att skicka en förfrågan.</small><% } %>
+<% if(request){ %><div class="feedback"><b><%= tr(states[request.state]) %></b><br><%= request.slot?request.slot.replace("T"," ")+tr(" · svensk tid"):date(request.created) %></div><% } %>
+<% if(staff){ %><a class="text-button" href="/poc/<%= request&&c.managed?'meetings/'+c.cid+'#requests':'customers/'+c.cid+'#edit' %>"><%= request&&c.managed?tr("Hantera förfrågan"):tr("Hantera tjänster") %> →</a>
+<% }else if(!request&&portal.requests&&can("create")){ %><form method="post" action="/poc/services/<%= k %>/request"><button class="<%= owned?'secondary':'primary' %>" aria-label="<%= tr('Be om ett möte om') %> <%= item.name %>"><%= tr("Be om ett möte →") %></button></form>
+<% }else if(!request&&!can("create")){ %><small><%= tr("Be en kollega med skrivrättighet att skicka en förfrågan.") %></small><% } %>
 </div></article><% } %></div></section><% } %>

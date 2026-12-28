@@ -1,6 +1,6 @@
 # Installation och användning
 
-Den här guiden gäller CDC Portal 0.4.0. Kör kommandona i projektets rotkatalog. [Tillbaka till projektet](../README.md) · [Bildguide](GALLERY.md)
+Den här guiden gäller CDC Portal 0.5.0. Kör kommandona i projektets rotkatalog. [Tillbaka till projektet](../README.md) · [Bildguide](GALLERY.md)
 
 [Starta](#starta-en-ny-demo) · [Konton](#konton-och-kundregister) · [Tjänster](#sdm-möten-och-tjänster) · [Mätetal](#vad-som-mäts) · [Flytta](#flytta-eller-stoppa)
 
@@ -53,6 +53,14 @@ docker compose exec -T -e NODE_EXTRA_CA_CERTS=/app/state/web-localhost.crt porta
 4. Klicka på en indikator för att se kopplade ärenden. IP-adresser, domäner, HTTP(S)-URL:er och SHA-256 hittas med enkel texttolkning. Bedöm och dela per förekomst. Importerade indikatorer är kundsynliga. Nya indikatorposter är interna som standard. Text som skrivs i kunddialogen är alltid synlig för kunden.
 5. Logga in som kund02. Den första kundens ärende och brevfiler ska nekas. Som admin kan du skapa kunder och konton, ändra grupprättigheter och tillåta eller neka enskilda rättigheter per person. Kontot har minst en roll. Kundkonton måste höra till exakt en kund. Internt konto har alla kunder i sin omfattning. Företagsgränsen gäller även om en person får en extra rättighet. Konton som stängs av tappar sessionerna.
 
+## Svenska och engelska
+
+- **För hela portalen** väljer en administratör **Inställningar → Standardspråk** och sparar. Svenska är förvalt. Ändringen gäller från nästa sidvisning för alla som följer standarden.
+- **För ditt konto** öppnar du **SV** eller **EN** i menyraden. Under **Min profil → Språk** väljer du **Svenska**, **English** eller **Följ portalens standardspråk**. Klicka på **Spara språk**. Valet följer kontot på alla enheter.
+- **Före inloggning** kan du byta språk på inloggningssidan. När du loggar in används kontots val eller portalens standard.
+
+Språkvalet styr gränssnitt, datumvisning och CSV-rubriker. Ärendetexter, e-post, mötesanteckningar och sparad historik behåller sitt originalspråk.
+
 ## Konton och kundregister
 
 1. Logga in som admin. Välj Kunder och Ny kund. Ett ledigt kund-ID föreslås. Ange namn, bransch, kontaktadress, tjänster och eventuell kundansvarig. Du kan välja eget ärendeprefix. När du sparar öppnas kundkortet.
@@ -96,11 +104,11 @@ För en ny installation räcker källpaketet. För samma befintliga demo flyttas
 ```sh
 set -euo pipefail
 : "${TARGET:?Ange intern målvärd}"
-docker image save cdc-poc:0.4.0 | ssh "$TARGET" docker image load
+docker image save cdc-poc:0.5.0 | ssh "$TARGET" docker image load
 ssh "$TARGET" 'cd cdc-poc && ! docker volume inspect cdc-poc_state >/dev/null 2>&1 && docker compose create --no-build'
 docker compose stop
-docker run --rm --network none -v cdc-poc_state:/data:ro cdc-poc:0.4.0 tar -C /data -cf - . |
-  ssh "$TARGET" 'docker run --rm -i --network none -v cdc-poc_state:/data cdc-poc:0.4.0 tar -C /data -xf -'
+docker run --rm --network none -v cdc-poc_state:/data:ro cdc-poc:0.5.0 tar -C /data -cf - . |
+  ssh "$TARGET" 'docker run --rm -i --network none -v cdc-poc_state:/data cdc-poc:0.5.0 tar -C /data -xf -'
 ssh "$TARGET" 'cd cdc-poc && docker compose up -d --no-build'
 ```
 
