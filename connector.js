@@ -1,3 +1,5 @@
+import { lock, lifecycle } from "./enterprise/sla.js";
+import { restricted } from "./enterprise/security.js";
 import { ImapFlow } from "imapflow";
 import { simpleParser } from "mailparser";
 import nodemailer from "nodemailer";
@@ -146,12 +148,13 @@ export async function ingest(b, raw) {
     if (match) {
       id = resolveNumber(match[1]);
       const t = one("select * from tickets where id=? and cid=?", id, p.cid);
-      validate(t);
+      validate(t && !restricted(id));
       if (closed(t) || t.status === "WaitingCustomer")
         run(
           "update tickets set status='InProgress',finished=null,revision=revision+1 where id=?",
           id,
         );
+      lifecycle(t);
     } else {
       const c = one("select * from customers where cid=?", p.cid);
       id = run(
@@ -164,6 +167,13 @@ export async function ingest(b, raw) {
         now + c.response * 3600000,
         now + c.resolution * 3600000,
       ).lastInsertRowid;
+      run(
+        "insert into case_meta(ticket,mission,severity) values(?,?,?)",
+        id,
+        b.team,
+        "Medium",
+      );
+      lock(one("select * from tickets where id=?", id), "Medium");
     }
     run("insert into receipts values(?,?)", digest, id);
     const n = event(
@@ -232,6 +242,11 @@ export async function sync() {
   } finally {
     polling = false;
   }
+}
+export function mailboxHealth(cid) {
+  return boxes
+    .filter((b) => b.peers.some((p) => p.cid === cid))
+    .map((b) => ({ team: b.team, state: result.get(b.team) }));
 }
 export function attachMail(router, { can, go, check, view }) {
   if (boxes.length) {

@@ -1,0 +1,17 @@
+<% if(typeof events!=="undefined"){ %>
+<h1>Audit · UTC</h1><p><%= L("Ledigt utrymme","Free space") %> <%= space %> MiB</p>
+<form class="line"><input name="q" aria-label="<%= tr('Sök') %>" value="<%= q %>"><select name="cid" aria-label="<%= tr('Kund') %>"><option value=""><%= L("Alla tillåtna kunder","All permitted customers") %></option><% for(const c of customers){ %><option value="<%= c.cid %>" <%= cid===c.cid?"selected":"" %>><%= c.name %></option><% } %></select><button class="primary"><%= L("Sök","Search") %></button></form>
+<% const auditLink=opts=>"?"+new URLSearchParams({q,cid:cid||"",page:pageNo,...opts}) %>
+<div class="line"><% if(has("export")&&events.length){ %><span><%= L("Hämta denna sida","Download this page") %></span><% for(const format of ["csv","pdf"]){ %><a class="secondary" href="<%= auditLink({format}) %>"><%= format.toUpperCase() %> ↓</a><% }} %></div>
+<section class="panel pad"><% for(const x of events){ %><details class="row"><summary><%= new Date(x.at).toISOString() %> · <%= x.actor %> · <%= x.action %> · <%= x.cid %> #<%= x.object %> · <%= x.result %></summary><p><%= x.meta %></p><small><%= x.id %> / <%= x.trace %></small></details><% } %></section>
+<div class="line"><% if(pageNo){ %><a href="<%= auditLink({page:pageNo-1}) %>">← <%= L("Föregående","Previous") %></a><% } %><b><%= pageNo+1 %></b><% if(events.length===200){ %><a href="<%= auditLink({page:pageNo+1}) %>"><%= L("Nästa","Next") %> →</a><% } %></div>
+<% }else{ %><h1><%= L("Auditunderlag","Audit requests") %></h1>
+<% if(!staff){ %><form class="panel pad stack" method="post"><div class="work-grid"><label><%= L("Från","From") %><input required type="date" name="start"></label><label><%= L("Till","Until") %><input required type="date" name="end"></label><label><%= tr("Ärende") %><input name="ticket" value="<%= preselect %>"></label></div><label><%= L("Syfte","Purpose") %><input name="purpose" required></label><button class="primary"><%= L("Begär underlag","Request evidence") %></button></form><% } %>
+<section class="panel pad"><% for(const x of requests){ %><div class="row"><a href="?id=<%= x.id %>">#<%= x.id %> · <%= x.cid %> · <%= x.purpose %></a> · <%= x.status %> · <%= x.reason %>
+<% if(has("export")&&(!staff||has("release"))&&x.package&&x.expires>Date.now()&&x.status!=="denied"){for(const f of ["csv","pdf"]){ %><a class="secondary" href="/poc/requests/<%= x.id %>/<%= f %>"><%= f.toUpperCase() %></a><% }} %></div><% } %></section>
+<% if(staff&&current?.status==="pending"&&has("release")&&has("export")){ %><form class="panel pad stack" method="post" action="/poc/requests/<%= current.id %>">
+<h2><%= L("Granska avidentifierat urval","Review redacted selection") %> #<%= current.id %></h2>
+<% for(const e of preview){ %><label><input type="checkbox" name="include" value="<%= e.id %>"><%= new Date(e.at).toISOString() %> · <%= e.ticket %> · <%= e.action %> · <%= e.result %></label><% } %>
+<label><%= L("Kundsynlig motivering och begränsning","Public reason and limitations") %><input required name="reason"></label>
+<select name="status"><option>partial</option><option>approved</option><option>denied</option></select>
+<button class="primary"><%= L("Besluta","Decide") %></button></form><% }} %>

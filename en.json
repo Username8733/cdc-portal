@@ -207,7 +207,7 @@
   "VÄLKOMMEN TILL": "WELCOME TO",
   "Logga in": "Sign in",
   "Kundkonton ser endast sin egen information.": "Customer accounts can only see their own information.",
-  "CDC Evaluation Platform · Intern PoC": "CDC Evaluation Platform · Internal proof of concept",
+  "CDC Portal 2.0 · Intern testmiljö": "CDC Portal 2.0 · Internal test environment",
   "Funktionsbrevlådor": "Shared mailboxes",
   "SMTP och IMAP": "SMTP and IMAP",
   "Endast lokal e-post i demon. Ingen extern brevlåda är ansluten.": "This demo uses local email only. No external mailbox is connected.",
@@ -561,5 +561,6 @@
   "Du har taggats": "You were tagged",
   "Din grupp har taggats": "Your group was tagged",
   "Kopia av ärende": "Case copied to you",
-  "SOC, IRT, TI och Pentest ger åtkomst till teamens arbete. SDM visar Mina kunder. Tilldela ansvar på kundkortet.": "SOC, IRT, TI and Pentest provide access to team workflows. SDM shows My customers. Assign a manager on the customer profile."
+  "SOC, IRT, TI och Pentest ger åtkomst till teamens arbete. SDM visar Mina kunder. Tilldela ansvar på kundkortet.": "SOC, IRT, TI and Pentest provide access to team workflows. SDM shows My customers. Assign a manager on the customer profile.",
+  "Verksamhet": "Operations"
 }

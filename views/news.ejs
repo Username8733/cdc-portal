@@ -1,0 +1,5 @@
+<% const banners=news.filter(n=>n.kind==="banner"),flashes=news.filter(n=>n.kind==="flash"),renderNote=n=>{ %>
+<a class="noticeItem" href="/poc/messages/<%= n.id %>" lang="<%= n.language %>"><span aria-hidden="true">⚠</span><strong><%= n.title %></strong><span><%= n.category %></span><b><%= L("Läs mer","Read more") %> ›</b></a>
+<% }; if(banners.length){ %><section class="noticeTop"><% renderNote(banners[0]);if(banners.length>1){ %><details><summary>+ <%= banners.length-1 %> <%= L("viktiga meddelanden","important notices") %></summary><% for(const n of banners.slice(1))renderNote(n) %></details><% } %></section><% } %>
+<% if(flashes.length&&["home","inbox","alerts"].includes(page)){ %><section class="panel pad"><h2><%= L("Flash-meddelanden","Flash messages") %></h2>
+<% for(const n of flashes){ %><a class="row pad" href="/poc/messages/<%= n.id %>"><strong><%= n.expired?L("Utgången","Expired"):n.ack?L("Kvitterat","Acknowledged"):n.reminded>n.seen?L("Påminnelse","Reminder"):n.seen?L("Läst","Read"):L("Oläst","Unread") %> · <%= n.title %></strong><p><%= n.summary %></p></a><% } %></section><% } %>

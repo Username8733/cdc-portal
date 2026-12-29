@@ -1,8 +1,8 @@
-# Funktionspost i CDC Portal 0.6.0
+# Funktionspost i CDC Portal 2.0.0
 
-Från version 0.6 väljer bara personal svarskanal. Kundsvar går via portalen. Externa kopieadresser i formuläret används aldrig för utskick.
+Endast personal väljer svarskanal. Kundsvar går via portalen. Externa kopieadresser i formuläret används aldrig för utskick.
 
-Lokal e-post fungerar direkt. SMTP- och IMAP-anslutningar till en separat server är avstängda tills en konfiguration finns på plats. Använd endast en isolerad testserver och syntetiska mottagare i denna PoC. Ingen adress hämtas från fritext, kontaktkort eller internet.
+Portalens lokala meddelanden fungerar direkt. Testlägena för chatt och e-post i övningen använder inga externa brevlådor. SMTP- och IMAP-anslutningar till en separat server är avstängda tills en konfiguration finns på plats. Använd endast en isolerad testserver och syntetiska mottagare i denna PoC. Ingen adress hämtas från fritext, kontaktkort eller internet.
 
 ## Konfigurera en separat testbrevlåda
 

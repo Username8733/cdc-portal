@@ -1,3 +1,4 @@
+import { covers } from "./enterprise/security.js";
 import {
   all,
   one,
@@ -21,7 +22,7 @@ export function directory(user, cid) {
     +personal(user),
     cid,
   )
-    .filter((u) => allowed(u, "read"))
+    .filter((u) => allowed(u, "read") && covers(u, cid))
     .map(({ name, display, cid }) => ({ name, display, cid }));
 }
 

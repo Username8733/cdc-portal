@@ -1,0 +1,3 @@
+<nav class="line work-nav">
+<% for(const [url,name,ok] of [["work","Customer 360",has("profile")],["operations","Major Incident",true],["intelligence","TI / Hunting",has("hunt")||has("connect")],["detection",L("Täckning","Coverage"),!staff||has("detection")],["capacity",L("Resurser","Capacity"),staff],["metrics","SLA / OLA",can("kpi")],["requests",L("Auditunderlag","Audit requests"),has("request")||has("audit")],["audit","Audit",has("audit")],["access",L("Behörigheter","Permissions"),has("scope")]]){ if(ok){ %>
+<a class="secondary" href="/poc/<%= url %><%= typeof cid==="string"&&cid&&!(["access","requests","audit"].includes(url))?"?cid="+cid:"" %>"><%= name %></a><% }} %></nav>

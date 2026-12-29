@@ -1,0 +1,9 @@
+<nav class="sectionLinks" aria-label="Customer 360"><a href="#summary" aria-current="page"><%= L("Översikt","Overview") %></a><% for(const m of allowed.filter(x=>x.section==="work"||x.kind==="sla")){ %><a href="/poc/registry/<%= m.kind %>?cid=<%= cid %>"><%= L(m.sv,m.en) %></a><% } %></nav>
+<section id="summary" class="opsStats">
+<a class="stat" href="/poc/cases?cid=<%= cid %>&amp;status=open"><span><%= tr("Öppna ärenden") %></span><strong><%= current.length %></strong><small><%= L("Alla perioder","All time") %></small></a>
+<% if(measured){ %><a class="stat" href="/poc/metrics?cid=<%= cid %>"><span><%= L("Kvittens inom SLA","Acknowledgement within SLA") %></span><strong><%= measured.n?Math.round(measured.met*100/measured.n)+" %":"—" %></strong><small><%= measured.n %> <%= L("avslutade klockor","completed timers") %></small></a><% } %>
+<a class="stat" href="/poc/registry/asset?cid=<%= cid %>"><span><%= L("Kritiska tillgångar","Critical assets") %></span><strong><%= records("asset").filter(x=>active(x.d)&&x.d.criticality==="Critical").length %></strong><small><%= L("Aktuella poster","Current records") %></small></a>
+<a class="stat" href="/poc/services?cid=<%= cid %>"><span>SDM · <%= customer.manager||"—" %></span><b><%= customer.services.split(",").filter(Boolean).join(" · ")||"—" %></b><small><%= tr("Tjänster") %> ›</small></a></section>
+<div class="pair"><section class="panel pad"><h2><%= L("Nästa leveransmöte","Next service review") %></h2>
+<% if(next){ %><a href="/poc/calendar?id=<%= next.id %>"><%= date(next.start) %> · <%= next.title %></a><% }else{ %><small><%= L("Ingen synlig bokning","No visible booking") %></small><% } %></section>
+<% if(staff){ %><section class="panel pad"><h2><%= L("Öppna åtgärder","Open actions") %> · <%= actions.length %></h2><% for(const x of actions.slice(0,5)){ %><a class="row pad" href="/poc/registry/action?cid=<%= cid %>&amp;id=<%= x.id %>"><%= x.title %> · <%= x.owner %></a><% } %></section><% } %></div>

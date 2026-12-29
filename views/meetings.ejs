@@ -1,6 +1,6 @@
 <% const path="/poc/meetings/"+c.cid; %>
 <div class="section-heading"><div><span class="eyebrow"><%= c.name %> · <%= c.prefix %></span><h1><%= tr("Mötesjournal") %></h1><p><%= tr("Kundansvarig ·") %> <%= c.manager||tr("Ej tilldelad") %></p></div>
-<div class="line"><a class="secondary" href="/poc/customers/<%= c.cid %>"><%= tr("Kundprofil") %></a><a class="secondary" href="/poc/services?cid=<%= c.cid %>"><%= tr("Tjänster") %></a><% if(c.managed){ %><a class="primary" href="<%= path %>#write"><%= tr("Ny anteckning") %></a><% } %></div></div>
+<div class="line"><a class="secondary" href="/poc/calendar?mode=list&amp;cid=<%= c.cid %>"><%= L("Bokningar","Bookings") %></a><a class="secondary" href="/poc/customers/<%= c.cid %>"><%= tr("Kundprofil") %></a><a class="secondary" href="/poc/services?cid=<%= c.cid %>"><%= tr("Tjänster") %></a><% if(c.managed){ %><a class="primary" href="<%= path %>#write"><%= tr("Ny anteckning") %></a><% } %></div></div>
 <% if(requests.length){ %><section class="panel pad request-list" id="requests"><h2><%= tr("Mötesförfrågningar") %></h2>
 <% for(const a of requests){const open=['new','planned'].includes(a.state) %>
 <article class="row" id="request-<%= a.id %>"><div class="line"><b><%= services[a.service].name %></b><span class="chip <%= open?'orange':'green' %>"><%= a.state==="new"?tr("Ny"):tr(states[a.state]) %></span><small><%= a.requester %> · <%= date(a.created) %></small></div>

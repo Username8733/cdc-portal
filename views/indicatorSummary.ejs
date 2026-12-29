@@ -1,0 +1,15 @@
+<% const cases=new Map(items.map(x=>[x.ticket,x])),latest=items[0],history=items.flatMap(x=>x.notes.map(n=>({...n,ticket:x.ticket}))).sort((a,b)=>b.at-a.at) %>
+<nav class="sectionLinks" id="indicatorTabs" aria-label="<%= L('Indikator','Indicator') %>">
+<% for(const [id,title] of [["summary",L("Översikt","Overview")],["observations",L("Observationer","Observations")],["indicatorCases",tr("Ärenden")],...(staff&&can("ioc")?[["history",L("Historik","History")]]:[]),["followIndicator",L("Bevakning","Watch")]]){ %><a href="#<%= id %>"><%= title %></a><% } %>
+<a href="/poc/graph?node=<%= key %>&amp;cid=<%= cid %>"><%= L("Relationsgraf","Knowledge graph") %> ›</a></nav>
+<section id="summary" data-tabpanel="summary" class="opsStats">
+<div class="stat"><span><%= L("Senaste observationens bedömning","Latest observation assessment") %></span><strong><%= tr(latest.verdict) %></strong><small>Confidence · <%= latest.confidence??"—" %></small></div>
+<div class="stat"><span><%= L("Observationer","Observations") %></span><strong><%= items.length %></strong><small><%= cases.size %> <%= L("ärenden","cases") %></small></div>
+<div class="stat"><span><%= L("Först observerad","First seen") %></span><b><%= date(items.reduce((n,x)=>Math.min(n,x.first),Infinity)) %></b><small><%= cid %></small></div>
+<div class="stat"><span><%= L("Senast observerad","Last seen") %></span><b><%= date(latest.last) %></b><small><%= latest.tlp %></small></div>
+</section>
+<section class="panel pad" data-tabpanel="indicatorCases" id="indicatorCases"><h2><%= tr("Relaterade ärenden") %></h2>
+<% for(const x of cases.values()){ %><a href="/poc/cases/<%= x.ticket %>#ioc" class="row pad"><b><%= num(x.ticket) %> · <%= tr(x.kind) %></b> · <%= x.title %></a><% } %></section>
+<% if(staff&&can("ioc")){ %><section class="panel pad" data-tabpanel="history" id="history"><h2><%= L("Bedömningshistorik","Assessment history") %></h2>
+<% if(!history.length){ %><p><%= L("Inga manuella omprövningar.","No manual reassessments.") %></p><% }for(const n of history){ %><div class="row pad"><small><%= date(n.at) %> · <%= num(n.ticket) %> · <%= n.actor %> · <%= n.source %></small><b><%= tr(n.verdict) %> · <%= n.confidence %></b><p><%= n.note %></p></div><% } %></section><% } %>
+<script src="/poc/static/observable.js" defer></script>

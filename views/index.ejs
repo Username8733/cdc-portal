@@ -1,43 +1,34 @@
-<!doctype html><html lang="<%= language %>"><head>
+<!doctype html><html lang="<%= language %>" data-theme="<%= nav.prefs.theme %>" data-density="<%= nav.prefs.density %>"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<%
-const tabs=[
- ["home",tr("Översikt"),"/","kpi"],
- ["cases",tr("Ärenden"),"/cases","read"],
- ...(showPortfolio?[["portfolio",tr("Mina kunder"),"/portfolio","read"]]:[]),
- ...(staff?[["customers",tr("Kunder"),"/customers","read"]]:[]),
- ["services",tr("Tjänster"),"/services","read"],
- ...(!staff?[["meetings",tr("Mötesjournal"),"/meetings/"+customers[0].cid,"read"]]:[]),
- ["inbox",tr("Meddelanden"),"/inbox","read"],
- ["ioc",tr("IOC-arbetsyta"),"/ioc","read"],
- ["tasks",tr("Uppgifter"),"/tasks","work"],
- ["reports",tr("Rapporter"),"/reports","kpi"],
- ["intel",tr("Hotbild"),"/intel","ioc"],
- ["admin","Administration","/admin","admin"],
- ["settings",tr("Inställningar"),"/settings","admin"]
-].filter(([key,title,path,right])=>can(right)&&(!["tasks","intel"].includes(key)||can("read")))
-const active=page==="profile"?"customers":page==="meetings"&&staff?(showPortfolio?"portfolio":"customers"):["new","detail"].includes(page)?"cases":page==="mailboxes"?"admin":page
-const title=tabs.find(([k])=>k===active)?.[1]||(page==="account"?tr("Min profil"):"CDC")
-%>
-<title><%= portal.label %> · <%= title %></title>
-<link rel="stylesheet" href="/poc/static/portal.css"><link rel="stylesheet" href="/poc/static/app.css"><link rel="stylesheet" href="/poc/static/brand.css">
-</head><body>
-<div id="workspace">
-<header class="mast">
-<div class="mast-inner">
-<a href="/poc/" class="site-mark" aria-label="<%= tr("Startsida") %>"><span class="mark" aria-hidden="true"></span><%= portal.label %></a>
-<% if(can("read")){ %><form class="mast-search" action="/poc/cases">
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-<input type="search" aria-label="<%= tr("Sök ärenden och indikatorer") %>" name="search" placeholder="<%= staff?tr('Sök ärenden, kunder och IOC:er'):tr('Sök ärenden och IOC:er') %>"></form>
-<% if(can("read")){ %><a class="mast-notice" href="/poc/alerts" aria-label="<%= tr('Notiser') %>, <%= unread %> <%= tr('öppna') %>"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 10a7 7 0 0 1 14 0v5l2 3H3l2-3zM10 21h4"/></svg><% if(unread){ %><b><%= unread %></b><% } %></a><% } %>
-<% if(can("create")){ %><a class="new-action" href="/poc/new"><span aria-hidden="true">＋</span> <%= tr("Skapa ärende") %></a><% }} %>
-<a class="language-link" href="/poc/account#language" title="<%= tr('Byt språk') %> · Svenska / English" aria-label="<%= tr('Byt språk') %> · Svenska / English"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg><%= language.toUpperCase() %></a>
-<a class="identity account-link" href="/poc/account" title="<%= tr("Min profil och lösenord") %>"><div class="avatar"><%= (profile.display||me)[0].toUpperCase() %></div><div><strong><%= profile.display||me %></strong><small><%= role %> · <%= staff?me:customers[0].cid %></small></div></a>
-<form class="sidebar-bottom" method="post" action="/poc/logout"><button class="logout"><%= tr("Logga ut") %></button></form>
-</div>
-<nav class="menu-strip" aria-label="<%= tr("Huvudmeny") %>"><% for(const [key,label,path] of tabs){ %><a href="/poc<%= path %>" <%- key===active?'aria-current="page"':'' %>><%= label %></a><% } %></nav>
+<% const current=nav.active(page==="rota"?(soc?"soc":"duty"):page,page==="capacity"&&internalHome?"internal":typeof m!=="undefined"?m?.kind:null),group=nav.menu.find(g=>g.id===current?.area),ico=icon=>include("icon",{icon}) %>
+<title><%= portal.label %> · <%= current?.label||tr("Min profil") %></title>
+<% for(const f of ["portal","app","brand","shell"]){ %><link rel="stylesheet" href="/poc/static/<%= f %>.css"><% } %>
+<script src="/poc/static/shell.js" defer></script></head><body class="portal2">
+<a class="skip" href="#content"><%= L("Gå till innehållet","Skip to content") %></a>
+<header class="top">
+<% if(nav.menu.length){ %><button id="navButton" aria-controls="rail" aria-expanded="false" aria-label="<%= tr('Huvudmeny') %>"><%- ico("menu") %></button><% } %>
+<a class="wordmark" href="/poc<%= nav.landing?.path||'/' %>"><%- ico("shield") %> <%= portal.label==='CDC'?'CDC Portal':portal.label %></a>
+<% if(staff){ %><nav aria-label="<%= tr('Huvudmeny') %>"><% for(const g of nav.menu){ %><a href="/poc<%= g.items[0].path %>" <%- group===g?'aria-current="true"':'' %>><%= g.label %></a><% } %></nav><% }else{ %><strong class="tenant"><%= customers[0]?.name %></strong><% } %>
+<% if(can("read")){ %><form class="quickSearch" action="/poc/cases" role="search"><%- ico("search") %><input type="search" aria-label="<%= tr("Sök ärenden och indikatorer") %>" name="search" placeholder="<%= L('Sök i CDC Portal','Search CDC Portal') %>"><kbd>⌘ K</kbd></form>
+<a href="/poc/alerts" class="bell" aria-label="<%= tr('Notiser') %>, <%= unread %>"><%- ico("bell") %><% if(unread){ %><b><%= unread %></b><% } %></a>
+<% if(can("create")){ %><a class="create" href="/poc/new" title="<%= tr('Skapa ärende') %>" aria-label="<%= tr('Skapa ärende') %>">＋</a><% }} %>
+<button type="button" class="themeSwitch" aria-label="<%= L('Växla tema','Switch theme') %>">◐</button>
+<details class="who"><summary aria-label="<%= tr('Min profil') %>"><span><%= (profile.display||me).slice(0,2).toUpperCase() %></span>⌄</summary>
+<div class="accountMenu stack"><strong><%= profile.display||me %></strong><small><%= role %> · <%= me %></small>
+<a href="/poc/account"><%= tr("Min profil och lösenord") %></a><a href="/poc/account#language"><%= tr("Byt språk") %> · <%= language.toUpperCase() %></a>
+<a href="/poc/account#appearance"><%= L("Tema och genvägar","Theme and shortcuts") %></a>
+<% for(const f of nav.favorites){ %><a href="/poc<%= f.path %>">★ <%= f.label %></a><% } %>
+<form method="post" action="/poc/logout"><button class="secondary"><%= tr("Logga ut") %></button></form></div></details>
 </header>
-<div class="main-shell"><main>
+<div id="workspace" class="<%= staff?'internalShell':'clientShell' %>">
+<nav id="rail" aria-label="<%= L('Arbetsytor','Workspaces') %>">
+<% for(const g of nav.menu){ %><div class="<%= g===group?'selectedGroup':'otherGroup' %>">
+<% if(staff){ %><h2><%= g.label %></h2><% } %>
+<% for(const x of g.items){ %><a href="/poc<%= x.path %>" <%- x===current?'aria-current="page"':'' %>><%- ico(x.icon) %><%= x.label %></a><% } %>
+</div><% } %>
+</nav>
+<main><span tabindex="-1" id="content"></span>
+<% if(typeof news!=="undefined"&&news.length){ %><%- include("news") %><% } %>
 <% if(page==="locked"){ %><%= tr("Ingen vy tilldelad. Kontakta administratören.") %><% }else{ %><%- include(page) %><% } %>
 <footer class="workspace-footer"><span><%= tr("Intern utvärdering · Enbart syntetiska data") %></span><span><%= portal.contact %></span></footer>
-</main></div></div></body></html>
+</main></div></body></html>

@@ -22,8 +22,11 @@
 </section>
 <section class="panel pad stack">
 <h2><%= tr("Klassning") %></h2>
-<label>Traffic Light Protocol · TLP 2.0<select name="tlp"><option value=""><%= tr("Ej klassat") %></option><% for(const code of tlps){ %><option value="<%= code %>"><%= code %> · <%= tr({"TLP:RED":"Endast mottagarna","TLP:AMBER+STRICT":"Endast inom organisationen","TLP:AMBER":"Organisation och kunder vid behov","TLP:GREEN":"Inom berörd gemenskap","TLP:CLEAR":"Fri spridning"}[code]) %></option><% } %></select></label>
-<small><%= tr("TLP anger hur information får delas. Märkningen ändrar inte vilka som kan läsa ärendet här.") %></small>
+<label><%= en?"Severity":"Allvarlighetsgrad" %><select name="severity"><% for(const [key,val] of Object.entries(priorities)){ %><option value="<%= key %>" <%= key==="Medium"?"selected":"" %>><%= val %></option><% } %></select></label>
+<% if(staff){ %><label><%= en?"Assignment (default team)":"Uppdrag (förvalt team)" %><input name="mission" maxlength="60"></label><% } %>
+<% if(has("acl")){ %><label>TLP:RED · <%= en?"Named staff, comma separated":"Namngiven personal, kommaseparerade" %><input name="acl" list="staff-names"></label><datalist id="staff-names"><% for(const x of directory.filter(p=>!p.cid)){ %><option value="<%= x.name %>"></option><% } %></datalist><% } %>
+<label>Traffic Light Protocol · TLP 2.0<select name="tlp"><option value=""><%= tr("Ej klassat") %></option><% for(const code of tlps.filter(c=>c!=="TLP:RED"||has("acl"))){ %><option value="<%= code %>"><%= code %> · <%= tr({"TLP:RED":"Endast mottagarna","TLP:AMBER+STRICT":"Endast inom organisationen","TLP:AMBER":"Organisation och kunder vid behov","TLP:GREEN":"Inom berörd gemenskap","TLP:CLEAR":"Fri spridning"}[code]) %></option><% } %></select></label>
+<small><%= L("TLP styr delning. RED kräver namngivna interna mottagare och begränsar läsning av hela ärendet.","TLP governs sharing. RED restricts the entire case to named internal recipients.") %></small>
 <label>MITRE ATT&amp;CK<input name="technique" list="techniques" placeholder="T1071.004, T1078" maxlength="220" pattern="[Tt][0-9]{4}([.][0-9]{3})?([,; ]+[Tt][0-9]{4}([.][0-9]{3})?)*"></label>
 <datalist id="techniques"><% for(const [id,label] of Object.entries(techniques)){ %><option value="<%= id %>"><%= label %></option><% } %></datalist>
 <small><%= tr("Välj ett förslag eller skriv teknik-ID:n separerade med kommatecken.") %></small>

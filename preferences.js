@@ -193,6 +193,8 @@ export const columns = {
   cid: "Kund",
   status: "Status",
   priority: "Prioritet",
+  severity: "Allvarlighetsgrad",
+  sla: "SLA",
   owner: "Ansvar",
   due: "Lösningsfrist",
 };
@@ -213,6 +215,15 @@ export function caseOrder(rows, q, language) {
     ({
       status: Object.keys(statuses).indexOf(t.status),
       priority: Object.keys(priorities).indexOf(t.priority),
+      severity: Object.keys(priorities).indexOf(t.severity),
+      sla: [
+        "Late",
+        "At risk",
+        "On time",
+        "Paused",
+        "Stopped",
+        "Unknown",
+      ].indexOf(t.sla),
       cid: t.cid,
       owner: t.team + " " + t.owner,
       id: t.id,
@@ -236,6 +247,11 @@ export function caseOrder(rows, q, language) {
       "status",
       "team",
       "priority",
+      "severity",
+      "service",
+      "risk",
+      "segment",
+      "onlyOpen",
       "mine",
       "search",
     ])

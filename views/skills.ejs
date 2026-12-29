@@ -1,0 +1,18 @@
+<section class="panel pad skillmatrix">
+<div class="section-heading"><h2><%= L("Kompetensmatris","Skills matrix") %></h2><a href="#entries"><%= L("Hantera poster","Manage entries") %> ↓</a></div>
+<form class="line" method="get">
+<select name="team" aria-label="Team"><option value=""><%= L("Alla team","All teams") %></option>
+<% for(const t of skillView.teams){ %><option <%= skillView.team===t?"selected":"" %>><%= t %></option><% } %></select>
+<input name="q" value="<%= q %>" aria-label="<%= L("Sök kompetens","Search skills") %>" placeholder="<%= L("Område, namn, certifikat","Area, name, certificate") %>">
+<label><input name="gap" type="checkbox" value="1" <%= skillView.gap?"checked":"" %>> <%= L("Visa luckor och beroenden","Show gaps and dependencies") %></label>
+<button class="secondary"><%= L("Visa","Apply") %></button><a href="/poc/registry/skill"><%= L("Rensa","Clear") %></a></form>
+<p><%= L("Antal aktiva personer med giltig kompetenspost per område. Sökningen visar hela det matchande teamets täckning. Kontrollera nivå, verifiering och tillgänglighet före bemanning.","Active people with a valid record per area. Search shows coverage for the entire matching team. Check level, verification and availability before scheduling.") %> · <%= skillView.today %> UTC</p>
+<% if(!skillView.rows.length){ %><p><%= L("Inga träffar i matrisen","No matches in the matrix") %></p><% }else{ %>
+<div class="table-wrap"><table><thead><tr><th>Team</th><th><%= L("Område","Area") %></th><th><%= L("Täckning","Coverage") %></th><th><%= L("Medarbetare och nivå","Staff and level") %></th><th><%= L("Verifierad av","Verified by") %></th><th><%= L("Certifiering · giltig till","Certification · valid until") %></th></tr></thead>
+<tbody><% for(const g of skillView.rows){ const n=g.qualified.size; for(const [i,p] of (g.people.length?g.people:[null]).entries()){ %>
+<tr><% if(!i){ %><th rowspan="<%= g.people.length||1 %>" scope="rowgroup"><%= g.team %></th>
+<td rowspan="<%= g.people.length||1 %>"><b><%= g.area %></b><% if(g.required){ %><small><%= L("Passkrav","Shift requirement") %></small><% } %></td>
+<td rowspan="<%= g.people.length||1 %>"><span class="chip <%= n===0?"red":n>1?"green":"" %>"><%= n===0?L("Saknar täckning","No coverage"):n===1?L("Endast en specialist","Single specialist"):n+L(" personer"," people") %></span></td><% } %>
+<% if(p){const d=p.d %><td><a href="/poc/registry/skill?id=<%= p.id %>"><%= d.person %> · <%= L(({Basic:"Grund",Independent:"Självständig",Advanced:"Avancerad",Expert:"Expert"})[d.level],d.level) %></a><small><%= d.role==="Secondary"?L("Reserv","Backup"):d.role==="Primary"?L("Specialist","Specialist"):"" %> <%= p.valid?"":L("Ej aktiv","Inactive") %></small></td>
+<td><%= d.verifiedBy||"—" %><small><%= d.verified||"" %></small></td><td><%= d.certificate||"—" %><small><%= d.until||"" %></small></td>
+<% }else{ %><td colspan="3"><a href="#entries"><%= L("Registrera kompetens","Register skill") %></a></td><% } %></tr><% }} %></tbody></table></div><% } %></section>

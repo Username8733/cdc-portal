@@ -1,0 +1,4 @@
+<section class="panel pad"><h2><%= L("Grundroller","Base roles") %></h2>
+<% for(const g of groups.filter(g=>g.name!=="Admin")){ %>
+<details class="row"><summary><%= tr(g.name) %> · <%= counted(users.filter(u=>u.selected.includes(g.name)).length, "konto", "konton") %></summary><form method="post" action="/poc/admin/group" class="line"><input type="hidden" name="role" value="<%= g.name %>">
+<% for(const k of g.name.startsWith("Kund")?roles.Kund:roles.SOC){ %><label><input type="checkbox" name="<%= k %>" value="yes" <%= JSON.parse(g.grants).includes(k)?"checked":"" %>> <%= rights[k] %></label><% } %><button class="secondary"><%= tr("Spara grupp") %></button></form></details><% } %></section>

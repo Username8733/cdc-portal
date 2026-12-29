@@ -1,0 +1,32 @@
+<a href="<%= internal?'/poc/internal':'/poc/work?cid='+cid+'&section='+m.section %>">← <%= customer.name %></a>
+<h1><%= L(m.sv,m.en) %></h1>
+<% if(m.kind==="escalation" && write){ %><p><%= L("Ange steg från 1 och väntetid i hela minuter. Samma steg använder kanalerna parallellt. Nästa steg följer vid utebliven kvittens. Obligatoriska mottagare får portalnotisen direkt. Ange båda UTC-timmarna (0–23) eller lämna båda tomma.","Use steps starting at 1 and wait times in whole minutes. Channels in one step run in parallel. The next step follows if acknowledgement is missing. Mandatory recipients get the portal alert immediately. Enter both UTC hours (0–23) or leave both empty.") %></p><% } %>
+<% if(m.kind==="time"){ %><form class="line"><select name="cid"><option value="">CDC</option><% for(const c of customers){ %><option value="<%= c.cid %>" <%= cid===c.cid?"selected":"" %>><%= c.name %></option><% } %></select><button class="secondary"><%= L("Byt","Switch") %></button></form><% } %>
+<% const url="/poc/registry/"+m.kind+"?cid="+(cid||""), d=current?.d||{} %>
+<% if(skillView){ %><%- include("skills") %><% } %>
+<div class="work-grid" id="entries"><div><% if(!skillView){ %><form class="line"><input name="cid" type="hidden" value="<%= cid %>"><input name="q" value="<%= q %>"><button class="secondary"><%= L("Sök","Search") %></button></form><% } %>
+<p><%= total %> · <a href="<%= url %>"><%= write?L("Ny post","New entry"):L("Alla","All") %></a></p>
+<% for(const o of rows){ %><article class="panel pad stack"><a href="<%= url %>&id=<%= o.id %>"><b>#<%= o.id %> · <%= o.title %></b></a>
+<small>v<%= o.version %> · <%= stamp(o.at) %> <%= staff?o.owner:"" %> <%= !active(o.d)?L("Utanför giltighetstid","Outside validity"):"" %></small>
+<% if(staff&&o.ticket){ %><a href="/poc/graph?node=r:<%= o.id %>&cid=<%= cid %>"><%= L("Graf","Graph") %> →</a><% } %><% if(o.ticket){ %><a href="/poc/cases/<%= o.ticket %>"><%= num(o.ticket) %> →</a><% } %>
+<% for(const f of m.fields){const v=o.d[f.key]; if(v){ %><div><small><%= L(f.sv,f.en) %></small>
+<% if(f.key==="ioc"){const i=indicatorLink(v,o.ticket);if(i){ %><a href="/poc/indicator/<%= i.object %>?cid=<%= cid %>"><%= safeIndicator(i.value) %> →</a><% }}else if(f.type==="url"){ %><a class="text-button" target="_blank" rel="noopener noreferrer" href="<%= v %>"><%= L("Öppna","Open") %> ↗</a>
+<% }else if(f.type.startsWith("@")){const name=f.type.slice(1),link=records(name).find(x=>x.id===+v);if(link){ %><a href="/poc/registry/<%= name %>?cid=<%= cid %>&id=<%= v %>"><%= link.title %></a><% } %>
+<% }else if(staff||f.type!=="user"){ %><%= f.type.includes(",")?optionLabel(v):v %><% } %></div><% }} %>
+<% if(o.published&&["report","bulletin","update"].includes(m.kind)){ %><a class="secondary" href="/poc/document/<%= o.id %>">PDF ↓</a><% } %></article><% } %>
+<% if(offset+25<total){ %><a href="<%= url %>&q=<%= encodeURIComponent(q) %><%= skillView?"&team="+encodeURIComponent(skillView.team)+(skillView.gap?"&gap=1":""):"" %>&p=<%= offset/25+1 %>"><%= L("Nästa","Next") %> →</a><% } %></div>
+<% if(write){ %><form class="panel pad stack" method="post">
+<h2><%= current?L("Uppdatera","Update"):L("Ny post","New entry") %></h2>
+<input type="hidden" name="cid" value="<%= cid %>"><input type="hidden" name="id" value="<%= current?.id %>"><input type="hidden" name="version" value="<%= current?.version %>">
+<label><%= tr("Rubrik") %><input name="title" maxlength="160" required value="<%= current?.title %>"></label>
+<label><%= tr("Ansvarig") %><input name="owner" list="accounts" value="<%= current?.owner||me %>"></label>
+<label><%= tr("Ärende") %> · ID<input name="ticket" type="number" value="<%= caseId %>"></label>
+<datalist id="accounts"><% for(const u of staffList){ %><option value="<%= u.name %>"></option><% } %></datalist>
+<% for(const f of m.fields){let v=d[f.key]||(f.key==="ioc"?suggest:""),type=f.type; %>
+<label><%= L(f.sv,f.en) %><%= f.required?" *":"" %>
+<% if(type==="area"){ %><textarea name="<%= f.key %>" <%= f.required?"required":"" %>><%= v %></textarea>
+<% }else if(type.includes(",")||type.startsWith("@")){ %><select name="<%= f.key %>" <%= f.required?"required":"" %>><option value="">–</option>
+<% for(const opt of type.includes(",")?type.split(",").map(x=>({id:x,title:x})):records(type.slice(1))){ %><option value="<%= opt.id %>" <%= String(opt.id)===v?"selected":"" %>><%= type.startsWith("@")?opt.title:optionLabel(opt.title) %></option><% } %></select>
+<% }else{ %><input name="<%= f.key %>" type="<%= type==="datetime"?"datetime-local":type==="user"||type==="zone"?"text":type %>" <%= f.required?"required":"" %> list="<%= type==="user"?"accounts":"na" %>" value="<%= v %>"><% } %></label><% } %>
+<% if(m.share){ %><label><input type="checkbox" name="publish" value="yes" <%= current?.published?"checked":"" %>><%= L("Publicera för kunden","Publish to customer") %></label><% } %><button class="primary"><%= tr("Spara") %></button>
+<% for(const x of history){ %><details><summary>v<%= x.version %> · <%= x.author %> · <%= stamp(x.at) %></summary><p><%= x.title %> · <%= x.data %></p></details><% } %></form><% } %></div>

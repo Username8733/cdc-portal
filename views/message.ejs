@@ -1,0 +1,6 @@
+<a href="/poc/inbox">‹ <%= tr("Meddelanden") %></a><article class="panel pad stack" lang="<%= item.language %>">
+<small>CDC · <%= item.category %> · v<%= item.version %></small><h1><%= item.title %></h1>
+<strong><%= item.summary %></strong><div class="noticeBody"><%= item.body %></div>
+<% if(item.recommendation){ %><h2><%= L("Rekommenderad åtgärd","Recommended action") %></h2><p><%= item.recommendation %></p><% }if(item.link){ %><a href="<%= item.link %>"><%= L("Mer information","More information") %> ›</a><% } %>
+<% if(item.ack){ %><strong><%= L("Kvitterat","Acknowledged") %> · <%= date(item.ack) %></strong>
+<% }else if(item.mayAck&&item.kind==="flash"){ %><form method="post" action="/poc/messages/<%= item.id %>/ack"><input type="hidden" name="version" value="<%= item.version %>"><button><%= L("Kvittera läsning","Acknowledge receipt") %></button><p><%= L("Kvittensen gäller endast läsning. Incidentåtgärder kräver separat godkännande.","This confirms reading only. Incident actions require separate approval.") %></p></form><% } %></article>

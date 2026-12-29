@@ -27,3 +27,10 @@
 <small><%= tr("Minst 12 tecken. Efter bytet loggas ditt konto ut på alla enheter.") %></small>
 <button class="primary"><%= tr("Byt lösenord") %></button></form>
 </div>
+<form action="/poc/account/ui" method="post" class="panel pad stack" id="appearance">
+<h2><%= L("Utseende och genvägar","Appearance and shortcuts") %></h2><input name="full" type="hidden" value="yes">
+<div class="fields">
+<% for(const [key,label,options] of [["theme",L("Tema","Theme"),[["system",L("Följ systemet","System")],["light",L("Ljust","Light")],["dark",L("Mörkt","Dark")]]],["density",L("Täthet","Density"),[["normal","Normal"],["compact",L("Kompakt","Compact")]]],["landing",L("Startsida","Landing page"),[["",L("Enligt roll","Role default")],...nav.items.map(x=>[x.id,x.label])]]]){ %>
+<label><%= label %><select name="<%= key %>"><% for(const [value,title] of options){ %><option value="<%= value %>" <%= nav.prefs[key]===value?'selected':'' %>><%= title %></option><% } %></select></label><% } %></div>
+<fieldset class="check-list"><legend><%= L("Favoriter","Favorites") %></legend><% for(const x of nav.items){ %><label><input type="checkbox" name="favorites" value="<%= x.id %>" <%= nav.favorites.includes(x)?"checked":"" %>><%= x.label %></label><% } %></fieldset>
+<button class="primary"><%= tr("Spara") %></button></form>

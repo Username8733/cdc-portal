@@ -1241,3 +1241,155 @@ body .login-shell {
 #tags form {
   margin-top: 12px;
 }
+
+.work-nav {
+  padding: 10px 0 20px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(345px, 100%), 1fr));
+  align-items: start;
+  gap: 18px;
+  margin: 18px 0;
+}
+.work-grid > * {
+  min-width: 0;
+}
+.work-grid small,
+.work-side small {
+  display: block;
+  color: #50657c;
+  font-size: 13px;
+}
+.work-grid .panel,
+.work-side,
+.work-grid label,
+main details {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.work-grid form,
+.work-grid input:not([type="checkbox"]),
+.work-grid select,
+.work-grid textarea {
+  max-width: 100%;
+  min-width: 0;
+}
+.work-grid .stack {
+  gap: 14px;
+}
+.work-grid article + article {
+  margin-top: 12px;
+}
+.work-grid h2,
+.work-side h2 {
+  font-size: 19px;
+  margin: 0;
+}
+.case-three-columns .detail-aside > .work-side {
+  display: flex;
+  padding: 18px;
+  gap: 14px;
+}
+.work-side details[open] summary {
+  margin-bottom: 12px;
+}
+.work-grid summary,
+.work-side summary {
+  min-height: 36px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.work-grid .panel a:not(.secondary):not(.primary),
+.work-side a {
+  color: #004182;
+  font-weight: 650;
+}
+@media (max-width: 700px) {
+  .work-nav > a {
+    min-height: 42px;
+  }
+  .work-grid .panel {
+    padding: 15px;
+  }
+  .line > * {
+    max-width: 100%;
+  }
+}
+
+.work-table {
+  overflow: auto;
+  max-width: 100%;
+}
+.work-table table {
+  min-width: 730px;
+}
+
+#canvas {
+  height: clamp(340px, 55vh, 710px);
+  width: 100%;
+  margin: 16px 0;
+  background: radial-gradient(#d4e2eb 1px, transparent 1px) 0 0/19px 19px
+    #fafcfe;
+}
+.break,
+#metadata {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+#filters > * {
+  max-width: 210px;
+}
+#tools button,
+#filters button {
+  min-height: 44px;
+}
+@media (max-width: 600px) {
+  #filters > * {
+    max-width: 100%;
+    flex: 1 1 124px;
+  }
+  #tools {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  #tools > * {
+    padding: 7px 3px;
+    white-space: nowrap;
+    min-width: 0;
+    font-size: 13px;
+  }
+  #nodes {
+    max-width: 100%;
+  }
+}
+
+.graph-list {
+  margin: 18px 0;
+  overflow-wrap: anywhere;
+}
+.graph-list summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: #004182;
+}
+.graph-list a {
+  color: #004182;
+  text-decoration: underline;
+}
+#metadata {
+  font-size: 13px;
+  line-height: 1.6;
+}
+#canvas {
+  touch-action: none;
+}
+#tools {
+  flex-wrap: wrap;
+}
+#tools > * {
+  min-height: 44px;
+}

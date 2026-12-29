@@ -279,7 +279,9 @@ test("CDC isolerad HTTPS", async (ctx) => {
         { ...profile, prefix: "SK02" },
         422,
       );
-      await s.post("/customers/C01/profile", profile);
+      await s.post("/customers/C01/profile",profile,403);
+ await a.post("/access",{name:"soc",contracts:"1"});
+ await s.post("/customers/C01/profile",profile);
       await irt.post("/customers/C01/profile", profile, 409);
       await irt.post("/customers/C01/contact", {
         revision: 2,

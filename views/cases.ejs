@@ -1,6 +1,17 @@
 <div class="section-heading"><div><span class="eyebrow"><%= tr("ÄRENDEHANTERING") %></span><h1><%= tr("Ärenden") %></h1><p><%= counted(rows.length, "träff", "träffar") %> <%= Number(q.days)?tr(' · senaste ')+Number(q.days)+tr(' dagarna'):'' %></p></div><div class="line"><% if(staff){ %><a class="secondary" href="/poc/cases?mine=1"><%= tr("Mina ärenden") %></a><% } %><a class="secondary" href="/poc/cases?status=late"><%= tr("Försenade") %></a><a class="text-button" href="/poc/cases"><%= tr("Rensa") %></a></div></div>
 <section class="panel"><form class="filters"><input type="hidden" name="sort" value="<%= order.sort %>"><input type="hidden" name="dir" value="<%= order.dir %>"><input name="search" aria-label="<%= tr("Sök ärende") %>" placeholder="<%= tr("Sök ärende eller IOC") %>" value="<%= q.search||'' %>">
-<%- include("scope") %>
+<%- include("scope") %><%- include("queueFilters") %>
+<% if(q.onlyOpen==="1"){ %><label><input type="checkbox" checked name="onlyOpen" value="1"><%= tr("Öppna") %></label><% } %>
+<% if(q.segment){ %><label><input type="checkbox" checked name="segment" value="<%= q.segment %>"><%= segmentLabel(q.segment) %></label><% } %>
 <% for(const [key,all,opts] of [["team",tr("Alla team"),Object.fromEntries(teams.map(t=>[t,t]))],["priority",tr("Alla prioriteter"),priorities],["status",tr("Alla statusar"),{open:tr("Öppna"),late:tr("Försenade"),...statuses}]]){ %><select name="<%= key %>" aria-label="<%= all %>"><option value=""><%= all %></option><% for(const [k,v] of Object.entries(opts)){ %><option value="<%= k %>" <%= q[key]===k?"selected":"" %>><%= v %></option><% } %></select><% } %>
 <% if(staff){ %><label><input type="checkbox" name="mine" value="1" <%= q.mine?'checked':'' %>> <%= tr("Mina") %></label><% } %><% if(q.days){ %><input type="hidden" name="days" value="<%= q.days %>"><% } %><button class="primary"><%= tr("Filtrera") %></button></form>
+<% if(indicators.size){ %>
+<section class="pad stack" id="indicatorMatches">
+<h2><%= L("Matchande indikatorer","Matching indicators") %> · <%= indicators.size %></h2>
+<% for(const [object,hits] of indicators){ const clients=[...new Set(hits.map(i=>i.cid))]; %>
+<div class="line break">
+<a class="text-button break" href="/poc/indicator/<%= object %>?cid=<%= clients[0] %>"><%= safeIndicator(hits[0].value) %> ↗</a>
+<% if(clients.length>1){ for(const cid of clients){ %><a class="chip" href="/poc/indicator/<%= object %>?cid=<%= cid %>"><%= cid %></a><% }} %>
+<small><%= counted(hits.length,"ärende","ärenden") %></small>
+</div><% } %></section><% } %>
 <%- include("table",{items:rows}) %></section>

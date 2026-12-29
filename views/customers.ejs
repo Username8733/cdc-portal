@@ -31,6 +31,7 @@
 <div title="<%= tr("Svarstid och lösningstid") %>"><strong><%= c.response %> h / <%= c.resolution %> h</strong><%= tr("Svar / lösning") %></div>
 </div>
 <div class="org-links">
+<% if(has("profile")){ %><a href="/poc/work?cid=<%= c.cid %>">Customer 360</a><% for(const x of c.tools){ %><a href="<%= x.d.url %>" target="_blank" rel="noopener noreferrer"><%= x.d.platform||x.title %> · <%= x.d.instance %> ↗</a><% }} %>
 <a href="/poc/cases?cid=<%= c.cid %>"><%= tr("Ärenden") %></a><a href="/poc/ioc?cid=<%= c.cid %>"><%= tr("IOC:er") %></a>
 <% if(can("kpi")){ %><a href="/poc/reports?cid=<%= c.cid %>"><%= tr("Rapport") %></a><% } %>
 <a href="/poc/services?cid=<%= c.cid %>"><%= tr("Tjänster") %></a><a href="/poc/meetings/<%= c.cid %>"><%= tr("Journal") %></a></div>

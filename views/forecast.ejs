@@ -1,0 +1,12 @@
+<% const hrs=h=>h==null?L("Okänt","Unknown"):h.toFixed(1)+" h" %>
+<section class="panel pad"><h3><%= slots[0] %> – <%= slots.at(-1) %> · <%= zone %></h3>
+<p><%= L("Godkända arbetspass före och efter frånvaro och byten. Jour ingår inte. Belastning per team bygger på återstående åtgärdsestimat och övriga öppna ärenden samt 28 dagars inflöde skalat till perioden.","Approved shifts before and after leave and substitutions. On-call excluded. Demand uses remaining action estimates, other open cases and 28 days of arrivals scaled to this period.") %></p>
+<p><%= L("Medeltiden använder godkända minuter per unikt ärende. Okänt behov visas om underlag saknas. Öppna ärenden belastar hela perioden. Prognosen har hög osäkerhet.","Average time uses approved minutes per distinct case. Missing evidence yields unknown demand. All backlog is included in this period. High uncertainty.") %></p>
+<% if(cid){ %><small><%= L("Vald kunds belastning jämförs med hela teamets bemanning. Ingen kapacitet är reserverad för kunden.","Customer workload is compared with whole-team staffing. No capacity is reserved for the customer.") %></small><% } %></section>
+<% if(q.person||q.role||q.service){ %><p><%= L("Rensa person-, roll- och tjänstefilter för att jämföra hela teamets prognos.","Clear staff, role and service filters for a comparable team forecast.") %></p><% }else{ %>
+<div class="work-grid"><% for(const c of capacity){ %><section class="panel pad stack" data-team="<%= c.team %>"><h2><%= c.team %> · <%= L("Marginal","Balance") %> <%= hrs(c.gap) %></h2>
+<div><%= L("Planerad / tillgänglig","Planned / available") %> · <%= hrs(c.planned) %> / <%= hrs(c.available) %></div>
+<div><%= L("Behov / explicit uppskattat","Demand / explicit estimates") %> · <%= hrs(c.expected) %> / <%= hrs(c.remaining) %></div>
+<small><%= L("Öppna / sena","Open / overdue") %> · <%= c.open %> / <%= c.late %> · <%= L("Förväntat inflöde","Expected arrivals") %> <%= c.incoming.toFixed(1) %></small>
+<small><%= L("Snitt per ärende","Mean per case") %> · <%= hrs(c.average) %> · n=<%= c.sample %></small>
+<%= c.owners.join(", ") %></section><% } %></div><% } %>

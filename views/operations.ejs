@@ -1,0 +1,7 @@
+<div class="section-heading"><h1>Major Incident · <%= cid %></h1><a class="secondary" href="/poc/work?cid=<%= cid %>&section=operations"><%= L("Alla avsnitt","All sections") %></a></div>
+<div class="line work-nav"><% for(const x of incidents){ %><a class="secondary" href="?cid=<%= cid %>&ticket=<%= x.ticket %>"><%= x.title %></a><% } %></div>
+<% if(id&&has("command")){ %><div class="line work-nav"><% for(const m of Object.values(models).filter(m=>m.section==="operations"&&has(m.right))){ %><a class="secondary" href="/poc/registry/<%= m.kind %>?cid=<%= cid %>&ticket=<%= id %>">+ <%= L(m.sv,m.en) %></a><% } %></div><% } %>
+<div class="work-grid"><% for(const o of items){const m=models[o.kind] %><section class="panel pad stack"><small><%= L(m.sv,m.en) %> · <%= date(o.at) %> · v<%= o.version %></small>
+<h2><a href="/poc/registry/<%= o.kind %>?cid=<%= cid %>&id=<%= o.id %>"><%= o.title %></a></h2>
+<% for(const f of m.fields.filter(f=>o.d[f.key]&&!f.type.startsWith("@"))){ %><div><small><%= L(f.sv,f.en) %></small><%= o.d[f.key] %></div><% } %>
+<% if(o.ticket){ %><a href="/poc/cases/<%= o.ticket %>"><%= num(o.ticket) %> →</a><% } if(o.published){ %><a class="secondary" href="/poc/document/<%= o.id %>">PDF ↓</a><% if(!staff){ %><form method="post" action="/poc/acknowledge/<%= o.id %>"><button class="primary"><%= L("Kvittera","Acknowledge") %></button></form><% }} %></section><% } %></div>

@@ -23,3 +23,13 @@
 !intake.js
 !i18n.js
 !en.json
+
+!enterprise/
+!enterprise/**
+!test/**
+
+!npm-input/
+!npm-input/README
+!npm-input/_cacache/
+!npm-input/_cacache/content-v2/
+!npm-input/_cacache/content-v2/**

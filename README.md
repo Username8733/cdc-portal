@@ -1,92 +1,65 @@
-# CDC Portal
+# CDC Portal 2.0
 
-**Incidenthantering och kundsamarbete på svenska och engelska** · Version 0.6.0 · Teknisk prototyp
+**Version 2.0.0 · Intern demo · Svenska och engelska**
 
-En kund rapporterar ovanlig DNS-trafik. SOC tar emot ärendet, IRT utreder händelsen och TI bedömer indikatorerna. Alla tre teamen arbetar i samma incident. Kunden kan följa vad som händer, svara och se vilka åtgärder som återstår. Interna anteckningar och hotbedömningar stannar hos personalen.
+Prova hur en säkerhetsincident går från kundens första rapport till en samordnad insats. Följ samma ärende som kund, analytiker och incidentledare. Se vilka uppgifter rollerna får dela, vem som ansvarar för nästa åtgärd och när kunden behöver ett svar.
 
-[Se alla 53 skärmdumpar](docs/GALLERY.md) · [Installera och prova](docs/GUIDE.md) · [Konfigurera funktionspost](MAIL.md) · [Teknik och tester](docs/DEVELOPMENT.md)
+[Kom igång](#starta-en-övning) · [Användarguide](docs/PORTAL_2.md) · [Alla bilder](docs/VIEWS_2.md) · [Bygg och installation](docs/BUILD_2.md) · [Tester och behörigheter](docs/ACCEPTANCE_2.md)
 
-![Incident SK01-0081 med analys, uppdateringar och ansvar](docs/screenshots/incident.png)
+![Lägesbild för SOC med ärendekö och tidsfrister](docs/portal2/light/soc-home-1440.png)
 
-## Rapportera en händelse
+## Prova samma incident från tre håll
 
-[Öppna formuläret i bildguiden](docs/GALLERY.md#rapportera-en-händelse) · [Följ ett ärende steg för steg](docs/GUIDE.md#skapa-och-följa-ett-ärende)
+Använd olika webbläsarprofiler för samtidiga inloggningar. Kontona nedan finns när du startar en ny övning med `CDC_EXERCISE=1`.
 
-Kunden väljer mottagande grupp, granskar automatiska IoC-förslag och anger MITRE ATT&CK och TLP direkt i rapporten. Kopiemottagare och taggade personer eller grupper får en notis. Externa adresser sparas utan utskick. Kunden svarar direkt i portalen.
+1. Logga in som **kund01** och öppna ärende **81**. Se vad som publicerats för kunden. Kvittera den kritiska aviseringen under SLA och lämna ett svar.
+2. Byt till **soc**. Öppna samma ärende, kontrollera kundens kontaktvägar, utse ansvarig och skriv en intern anteckning. Kontrollera som kund att anteckningen är dold.
+3. Byt till **ti**. Öppna en indikator från ärendet och följ länken till relationsgrafen. Välj en nod, granska underlaget och expandera den. En gemensam observation behöver inte innebära ett angrepp.
 
-## Välj språk
-
-Under **Inställningar** anger administratören portalens standardspråk. Via **SV** eller **EN** i menyraden kan varje användare välja sitt eget språk eller följa standarden. Valet följer kontot mellan enheter.
-
-[Se språkvalen i bildguiden](docs/GALLERY.md#språk) · [Läs instruktionerna](docs/GUIDE.md#svenska-och-engelska)
-
-## Prova ett ärende från två håll
-
-Demon innehåller **10 syntetiska kunder, 27 lokala konton och 80 grundärenden**. Den medföljande övningen lägger till incidenten SK01-0081, en utredning och en motåtgärd. Jämför samma händelse med olika inloggningar.
-
-| Konto | Prova detta |
+| Ärende och ansvar | Indikatorer och relationer |
 |---|---|
-| `kund01` | [Läs kundens ärende](docs/GALLERY.md#kundens-incidentvy) och följ de två signerade svaren. |
-| `soc` | [Sortera ärendekön](docs/GALLERY.md#ärendekö), prioritera och lämna över ansvaret. |
-| `irt` | [Följ underärendena](docs/GALLERY.md#underärenden-och-playbooks) och fördela uppgifter till andra team. |
-| `ti` | [Bedöm en indikator](docs/GALLERY.md#bedöm-en-ioc) och välj vad kunden ska kunna se. |
-| `sdm` | [Öppna Mina kunder](docs/GALLERY.md#mina-kunder), hantera kund 02:s mötesförfrågan och jämför journalen med kundens vy. |
-| `cdc` | [Prova fyra roller samtidigt](docs/GALLERY.md#flera-roller-på-samma-konto). SOC, IRT, TI och SDM ingår. En administratör kan tilldela kundansvar på kundkortet. |
-| `admin` | [Skapa en kund](docs/GALLERY.md#ny-kund), välj prefix och tjänster och lägg till det första kundkontot. |
+| [![Ärendedetalj i ljust tema](docs/portal2/light/soc-cases-81-1440.png)](docs/portal2/light/soc-cases-81-1440.png) | [![Relationsgraf i mörkt tema](docs/portal2/dark/ti-graph-1440.png)](docs/portal2/dark/ti-graph-1440.png) |
 
-## Överblick och uppföljning
+## Fler roller att prova
 
-| Personalens lägesbild | Kundens lägesbild |
+| Konto | Uppgift |
 |---|---|
-| [![Alla kunder](docs/screenshots/overview.png)](docs/screenshots/overview.png) | [![En kund](docs/screenshots/customer-home.png)](docs/screenshots/customer-home.png) |
+| `irt` | Led en större incident och granska beslut och uppdateringar. |
+| `sdm` | Följ upp tilldelade kunder och skilj intern mötesjournal från publicerad sammanfattning. |
+| `manager`, `planner` | Planera jour, SOC-pass, kompetens och kapacitet. |
+| `cdc` | Arbeta med bland annat incidentledning, jakt, mandat och planering. |
+| `admin` | Hantera konton, grupper, integrationer och kundkommunikation. |
+| `auditor` | Granska läshistorik och bered en begäran om auditunderlag. |
+| `las01`, `kund02` | Jämför läsbehörighet med skrivbehörighet och kontrollera gränsen mellan kunder. |
 
-Välj kund och period, följ svarstider och se vilka ärenden som närmar sig sin lösningsfrist. Månadsrapporten visar sex månaders utveckling och går att exportera till CSV. [Så räknas måtten](docs/GUIDE.md#vad-som-mäts).
-
-### Kunder och tjänster
-
-Kundkorten visar avtalade tjänster, ansvarig, öppna ärenden, aktiva konton och tidsfrister. Du kan även växla till lista, söka efter en kund eller filtrera på tjänst.
-
-![Kunder med prefix, avtal och genvägar](docs/screenshots/customers.png)
-
-I tjänstekatalogen kan kunden be om ett möte om SOC, IRT, TI, Pentest eller Red Teaming. Kundansvarig bokar en tid i portalen och väljer vilken sammanfattning som ska publiceras efter mötet. Endast aktuell kundansvarig och administratörer har tillgång till den interna delen.
-
-| Tjänster och mötesförfrågan | Mötesjournal för kundansvarig |
+| Veckojour | Kundkommunikation |
 |---|---|
-| [![Tjänstekatalog](docs/screenshots/services.png)](docs/screenshots/services.png) | [![Journal](docs/screenshots/journal.png)](docs/screenshots/journal.png) |
+| ![Veckojour med tjänstgörande personal](docs/portal2/dark/manager-rota-duty-1440.png) | ![Administration av kundmeddelanden](docs/portal2/light/admin-communications-1440.png) |
 
-## Starta lokalt med Docker Compose
+## Starta en övning
 
-Använd en ny projektkatalog och en ledig lokal port 8443. Kör i projektets rot med ett POSIX-skal. Docker hämtar beroenden vid första bygget.
+Använd Node.js 24 eller senare, npm och OpenSSL. Kör följande från projektroten i ett macOS- eller Linux-skal.
 
 ```sh
-docker compose up -d --build
-docker compose ps
+npm ci
+export STATE="$(mktemp -d)"
+export BIND=127.0.0.1 PORT=8443 DNS_NAME=localhost TLS_PROXY=0
+export CDC_EXERCISE=1 CDC_COMM_MAIL=sink CDC_CHAT=sink
+npm start
 ```
 
-När portalen har startat kan du hämta de genererade inloggningsuppgifterna och det publika webbcertifikatet. Håll kontolistan privat.
+Öppna [https://localhost:8443/poc/](https://localhost:8443/poc/). Kontrollera och betro övningens certifikat `$STATE/web-localhost.crt` i testprofilen. Kontona genereras i `$STATE/konton.json`. Skydda katalogen och behåll samma sökväg för omstart. Övningen fyller endast en ny databas. Stoppa med Ctrl+C. Välj en ny, tom katalog för en oberoende övning.
 
-```sh
-umask 077
-mkdir -p state
-docker compose exec -T portal cat state/konton.json > state/konton.json
-docker compose exec -T portal cat state/web-localhost.crt > state/web-localhost.crt
-curl --cacert state/web-localhost.crt https://localhost:8443/poc/ -o /dev/null
-```
+Det finns också en [Docker-guide](docs/BUILD_2.md) och [anvisningar för ett förberett offlinepaket](docs/PACKAGE_2.md). Kör `npm test` för isolerade funktionstester.
 
-Kör sedan övningen på den nya volymen innan du skapar egna ärenden.
+## Nytt i 2.0
 
-```sh
-docker compose exec -T -e NODE_EXTRA_CA_CERTS=/app/state/web-localhost.crt portal node --input-type=module - < demo.mjs
-```
+Portalen har fyra arbetsytor för personalen och en egen startsida för kunden. Nu kan du spara tema, språk och startsida, följa ett ärende från lägesbilden till relationsgrafen och kontrollera vem som faktiskt har jour. Kritiska meddelanden har separata kvittenser och kan följas upp i portalen.
 
-Öppna [den lokala portalen](https://localhost:8443/poc/) med en klient som litar på det genererade certifikatet. Logga in med uppgifterna för valt konto i `state/konton.json`. Stoppa med `docker compose down` för att behålla datavolymen.
 
-[Installationsguiden](docs/GUIDE.md) beskriver direktkörning med Node, eget DNS-namn, flytt till en annan värd och hur ett separat demoläge fungerar.
+* **CDC-drift** samlar ärenden, SLA, överlämningar, incidentledning, indikatorer och detektionsarbete.
+* **Kundleverans** innehåller kundprofil, mandat, möten, rapporter och riktad kommunikation med kvittens.
+* **Intern verksamhet** innehåller gemensam jour, bemanning, kompetens, kapacitet, tid och årshjul.
+* **Administration** hanterar lokala roller, grupper, åtkomst, audit och integrationsinställningar. TLP:RED kräver namngiven läsrätt även för administratörer.
 
-## Avgränsningar
-
-- Prototypen är avsedd för syntetiska övningar i en sluten miljö. Bindningen är lokal som standard. Använd inga verkliga kunduppgifter.
-- Kundkonton knyts till exakt en organisation. Personliga rättigheter har företräde framför de samlade rollrättigheterna. Åtkomst kontrolleras på servern.
-- S/MIME och OpenPGP använder funktionsnycklar. I standardläget hanterar samma installation båda ändarna av brevväxlingen. Ärendet lagrar läsbar text. En separat testbrevlåda är [valfri](MAIL.md).
-- Mötesförfrågningar hanteras i portalen. Inga kalenderinbjudningar eller beställningar skickas. Pentest och Red Teaming är poster i katalogen.
-- Säkerhetskopiering, driftövervakning och produktionshärdning ingår inte. Källkoden innehåller varken en körande databas eller färdiga inloggningsuppgifter.
+Använd enbart syntetiska data i en avgränsad testmiljö. Chatt och e-post i startkommandot fångas lokalt. [Funktionspost](MAIL.md) är separat och kräver en egen testserver. Externa SIEM-, EDR-, MISP- och OpenCTI-miljöer ingår inte. [ATT&CK-katalogens licens](enterprise/ATTACK-LICENSE.txt) följer med källkoden.

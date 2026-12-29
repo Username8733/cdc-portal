@@ -1,9 +1,12 @@
-name: cdc-poc
+name: cdc-portal2-lab
 services:
   portal:
     build: .
-    image: cdc-poc:0.6.0
+    image: cdc-poc:2.0.0
     environment:
+      CDC_EXERCISE: ${CDC_EXERCISE:-0}
+      CDC_CHAT: ${CDC_CHAT:-}
+      CDC_COMM_MAIL: ${CDC_COMM_MAIL:-}
       DNS_NAME: ${DNS_NAME:-localhost}
       TLS_PROXY: ${TLS_PROXY:-0}
     volumes:

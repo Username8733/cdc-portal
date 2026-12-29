@@ -1,0 +1,9 @@
+<section class="opsStats operationsStats" aria-label="<%= L("Operativ lägesbild","Operational overview") %>">
+<% for(const [segment,n] of Object.entries(counts)){ %><a class="stat" href="<%= queueLink({segment}) %>"><span><%= segmentLabel(segment) %></span><strong><%= n %></strong><i><%- include("icon",{icon:({incident:"shield",critical:"alert",exposed:"clock",new:"mail",unassigned:"users"})[segment]}) %></i></a><% } %>
+</section><small>CDC Portal · <%= L("Ärenderegister och aktiva SLA-klockor för valt urval","Case register and active SLA timers for current selection") %></small>
+<div class="opsLayout"><%- include("priorityQueue") %><div class="stack"><section class="panel pad"><h2>Major Incidents · <%= ops.majors.length %></h2>
+<% for(const m of ops.majors){ %><a class="row pad" href="/poc/operations?cid=<%= m.cid %>&amp;ticket=<%= m.ticket %>"><%= num(m.ticket) %> · <%= m.title %> · <%= m.d.commander %></a><% } %>
+<% if(can("work")){ %><a href="/poc/tasks"><%= L("Arbetskö och överlämningar","Tasks and handovers") %> ›</a><% } %></section>
+<section class="panel pad"><h2><%= L("Pågående pass","Active shifts") %></h2><% for(const x of ops.shifts){ %>
+<a class="row pad" href="/poc/rota/<%= ['Primary','Secondary'].includes(x.d.role)?'duty':'soc' %>"><strong><%= x.d.team %> · <%= x.who %></strong> · <%= x.d.role %><small><%= x.d.handover %></small></a><% } if(!ops.shifts.length){ %><p><%= L("Inga pass i ditt urval","No shifts in scope") %></p><% } %>
+<a href="/poc/capacity"><%= L("Kapacitet och arbetsbelastning","Capacity and workload") %> ›</a></section></div></div>

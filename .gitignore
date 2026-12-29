@@ -17,3 +17,5 @@ konton.json
 *.zip
 secrets/
 CDC-Portal-*.html
+
+/npm-input/_cacache/

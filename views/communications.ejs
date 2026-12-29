@@ -1,0 +1,38 @@
+<% const tabs={banner:L("Banners","Banners"),flash:L("Flash-meddelanden","Flash messages"),history:L("Historik","History")},d=edit?.d||{},now=Date.now(),state=x=>x.revoked?L("Återkallad","Revoked"):x.status==="draft"?L("Utkast","Draft"):x.end<=now?L("Utgången","Expired"):x.start>now?L("Schemalagd","Scheduled"):L("Publicerad","Published") %>
+<div class="section-heading"><h1><%= L("Kundkommunikation","Customer communications") %></h1></div>
+<nav class="line"><% for(const [k,v] of Object.entries(tabs)){ %><a class="<%= mode===k?'primary':'secondary' %>" href="?tab=<%= k %>"><%= v %></a><% } %></nav>
+<% if(preview){ const p=preview %>
+<h2><%= L("Förhandsgranskning","Preview") %> · <%= tabs[p.kind] %> · <%= p.status %></h2>
+<p><%= local(p.start) %> — <%= local(p.end) %> · <%= p.data.language %> · CDC</p>
+<div class="previewBoxes"><% for(const theme of ["light","dark"]){ %><article class="panel pad" data-theme="<%= theme %>"><small><%= theme==="light"?L("Ljust · dator","Light · desktop"):L("Mörkt · mobil","Dark · mobile") %></small><div class="noticeTop pad"><strong><%= p.data.title %></strong> · <%= p.data.category %></div><b><%= p.data.summary %></b><p class="noticeBody"><%= p.data.body %></p><p><%= p.data.recommendation %></p><small><%= p.data.link %></small></article><% } %></div>
+<form class="panel pad stack" action="/poc/communications/confirm" method="post"><input type="hidden" name="token" value="<%= p.token %>">
+<strong><%= p.global?L("Alla kunder","All customers"):L("Valda kunder","Selected customers") %> (<%= p.cids.length %>) · <%= p.cids.join(", ") %></strong>
+<p><%= L("E-postmottagare","Email recipients") %> · <%= p.email&&p.status==="published"?p.count:0 %></p>
+<label><input required name="confirm" value="yes" type="checkbox"> <%= L("Jag har kontrollerat målgruppen och att innehållet får delas med alla valda mottagare.","I verified the audience and permission to share all content with these recipients.") %></label>
+<button><%= p.status==="draft"?L("Spara utkast","Save draft"):L("Bekräfta publicering","Confirm publication") %></button></form>
+<% }else if(mode!=="history"){ %>
+<form method="post" action="/poc/communications/preview" class="panel pad stack"><h2><%= tabs[mode] %></h2>
+<input type="hidden" name="kind" value="<%= mode %>"><input type="hidden" name="id" value="<%= edit?.id %>"><input type="hidden" name="version" value="<%= edit?.version %>">
+<div class="fields"><label><%= L("Rubrik","Title") %><input required name="title" maxlength="150" value="<%= d.title %>"></label>
+<label><%= L("Klassning","Classification") %><input required name="category" maxlength="90" value="<%= d.category||L('Viktig säkerhetsinformation','Important security information') %>"></label>
+<label><%= L("Språk","Language") %><select name="language"><% for(const t of ["sv","en"]){ %><option <%= (d.language||language)===t?"selected":"" %>><%= t %></option><% } %></select></label></div>
+<label><%= L("Sammanfattning","Summary") %><input name="summary" maxlength="250" value="<%= d.summary %>"></label>
+<label><%= L("Meddelande","Message") %><textarea name="body" required maxlength="4000"><%= d.body %></textarea></label>
+<label><%= L("Rekommendation","Recommendation") %><textarea name="recommendation" maxlength="600"><%= d.recommendation %></textarea></label>
+<div class="fields"><label><%= L("Portallänk","Portal link") %><select name="link"><% for(const link of ["","/poc/inbox","/poc/services","/poc/reports","/poc/work"]){ %><option <%= link===d.link?"selected":"" %>><%= link %></option><% } %></select></label>
+<% for(const n of ["start","end"]){ %><label><%= n==="start"?L("Start","Start"):L("Slut","End") %><input required type="datetime-local" name="<%= n %>" value="<%= local(edit?.[n]||now+(n==="end"?86400000:0)) %>"></label><% } %></div>
+<fieldset id="audience"><legend><%= L("Målgrupp","Audience") %> · <output></output></legend>
+<% if(globalOK&&(!edit||edit.global)){ %><label><input name="global" type="checkbox" value="yes" <%= edit?.global?"checked":"" %>> <%= L("Alla kunder, inklusive nya under visningstiden","All customers, including new ones during publication") %></label><% } %>
+<input type="search" aria-label="<%= tr('Sök') %>" placeholder="<%= L("Sök kund","Find customer") %>"><div class="audience"><% for(const x of targets){ %><label><input type="checkbox" name="cid" value="<%= x.cid %>" <%= edit?.ids.includes(x.cid)?"checked":"" %>> <%= x.cid %> · <%= x.name %></label><% } %></div></fieldset>
+<label><input type="checkbox" name="email" value="yes" <%= edit?.email?"checked":"" %>> <%= L("Köa även en kort portallänk till godkända e-postkontakter vid publicering","Queue a short portal link for approved email contacts upon publication") %></label>
+<select aria-label="Status" name="status"><option value="draft"><%= L("Utkast","Draft") %></option><option value="published"><%= L("Publicera vid start","Publish at start") %></option></select>
+<button><%= L("Förhandsgranska","Preview") %></button></form>
+<% }else{ for(const x of items){ %><article class="panel pad stack">
+<small><%= tabs[x.kind] %> · <%= x.author %> → <%= x.editor %> · v<%= x.version %> · <%= state(x) %></small><h2><%= x.d.title %></h2><p><%= local(x.start) %> — <%= local(x.end) %></p>
+<% if(x.global){ %><strong><%= L("Global publicering","Global publication") %></strong><% } %>
+<% const action=(act,text,cid="")=>{ %><form method="post" action="/poc/communications/<%= x.id %>/<%= act %>"><input type="hidden" name="cid" value="<%= cid %>"><input type="hidden" name="version" value="<%= x.version %>"><button class="secondary"><%= text %></button></form><% };for(const cid of x.ids){ const rows=x.stats.filter(r=>r.cid===cid) %>
+<div class="line"><b><%= cid %></b><span><%= L("Läst","Read") %> <%= rows.filter(r=>r.seen).length %> · <%= L("Kvitterat","Acknowledged") %> <%= rows.filter(r=>r.ack).length %></span><small><%= x.jobs.filter(r=>r.cid===cid).map(r=>r.person+" · "+r.state).join(", ") %></small>
+<% if(x.kind==="flash"&&!x.revoked&&x.status==="published"&&x.start<=now&&now<x.end&&!rows.some(r=>r.ack))action("remind",L("Påminn","Remind"),cid); %></div>
+<% for(const r of rows){ %><small><%= r.person %> · <%= r.seen?date(r.seen):"—" %> · <%= r.ack?date(r.ack):"—" %></small><% }} %>
+<details><summary><%= L("Versioner","Versions") %></summary><% for(const v of x.history){const f=JSON.parse(v.data) %><p>v<%= v.version %> · <%= v.editor %> · <%= date(v.at) %> · <%= f.title %> · <%= f.body %> · <%= f.recommendation %></p><% } %></details>
+<% if(!x.revoked){ %><div class="line"><a href="?edit=<%= x.id %>"><%= L("Redigera","Edit") %></a><% if(x.jobs.some(j=>["unconfigured","failed"].includes(j.state)))action("retry",L("Försök igen","Retry"));action("revoke",L("Återkalla","Revoke")) %></div><% } %></article><% }} %>

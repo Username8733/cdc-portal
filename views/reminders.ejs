@@ -1,0 +1,1 @@
+<% for(const x of agenda){ %><div class="panel pad line"><a href="/poc/calendar?id=<%= x.id %>"><%= date(x.start) %> · <%= x.title %></a><form method="post" action="/poc/calendar/<%= x.id %>/seen"><button class="secondary"><%= L("Markera som läst","Mark as read") %></button></form></div><% } %>

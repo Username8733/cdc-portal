@@ -1,0 +1,16 @@
+<div class="section-heading"><h1>Threat Intelligence · <%= cid %></h1><a class="secondary" href="/poc/work?section=intelligence&cid=<%= cid %>"><%= L("Register","Registers") %> →</a></div>
+<div class="work-grid"><div class="stack">
+<section class="panel pad stack"><h2><%= L("Kampanjer","Campaigns") %></h2>
+<% for(const x of groups){ %><a href="?cid=<%= cid %>&code=<%= encodeURIComponent(x.d.code) %>"><%= x.title %> · <%= x.d.code %></a><% } %>
+<% for(const x of campaign){ %><a class="row" href="/poc/cases/<%= x.ticket %>"><%= x.cid %> · <%= num(x.ticket) %> · <%= x.d.status %> · <%= x.d.next %></a><% } %></section>
+<section class="panel pad stack"><h2>Hunting</h2><% for(const x of hunts){ %><form method="post" class="line" action="/poc/enrich/<%= x.d.ioc %>"><a href="/poc/registry/hunt?cid=<%= cid %>&id=<%= x.id %>"><%= x.title %></a>
+<input name="hunt" type="hidden" value="<%= x.id %>"><button class="secondary" name="provider" value="<%= x.d.provider %>"><%= x.d.provider %> · <%= L("Sök","Search") %></button></form><% } %>
+<% for(const p of policies){ %><form class="line" method="post" action="/poc/probe/<%= p.id %>"><a href="/poc/registry/adapter?cid=<%= cid %>&id=<%= p.id %>"><%= p.d.provider %> · <%= p.d.mode %></a>
+<% if(p.d.mode!=="Off"){ %><button class="secondary"><%= L("Prova anslutning","Test connection") %></button><% } if(p.probe){ %><small><%= p.probe.status %> · <%= date(p.probe.at) %></small><% } %></form><% } %>
+<h2><%= L("Körningar","Jobs") %></h2><% for(const x of jobs){ %><a href="/poc/cases/<%= x.ticket %>#ioc"><%= x.provider %> · <%= num(x.ticket) %> · <%= x.status %> · <%= x.attempts %></a>
+<a href="/poc/indicator/<%= x.object %>?cid=<%= cid %>"><%= L("Indikator","Indicator") %> →</a>
+<% if(x.result){ %><small><%= x.result.summary %></small><% } if(x.hunt&&!x.reviewed&&x.result?.matches&&can("work")&&has("hunt")){ %><form method="post" class="stack" action="/poc/matches/<%= x.id %>"><label><%= L("Bedöm träff","Review hit") %><input required name="reason"></label><button name="action" value="link" class="secondary"><%= L("Koppla till ärendet","Link to case") %></button><button name="action" value="create" class="primary"><%= L("Skapa underärende","New child case") %></button></form><% }} %></section>
+</div>
+<section class="panel pad stack"><h2>MITRE ATT&amp;CK · <%= catalog.version %></h2><small>© 2026 The MITRE Corporation · <%= catalog.updated %></small>
+<form class="line"><input type="hidden" name="cid" value="<%= cid %>"><input name="q" value="<%= q %>" placeholder="T1071.004"><button class="primary"><%= L("Sök","Search") %></button></form>
+<% for(const x of items){ %><details><summary><%= x.code %> · <%= x.name %> <%= x.deprecated?"(deprecated)":"" %></summary><%= x.tactics.join(", ") %> <%= x.relations.flat().join(" · ") %></details><% } %></section></div>

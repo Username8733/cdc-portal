@@ -1,0 +1,15 @@
+<form id="nodeWatch" data-saved="<%= JSON.stringify(watches) %>" class="panel pad stack" action="/poc/watch" method="post"><h2><%= L("Bevakning","Watch") %></h2>
+<input type="hidden" name="cid" value="<%= cid %>"><input type="hidden" name="node" value="<%= key %>">
+<small id="activeWatches" aria-live="polite"></small>
+<select aria-label="<%= L("Målgrupp","Audience") %>" name="audience"><option value="personal"><%= L("Personlig","Personal") %></option><% if(has("command")){for(const x of ["customer",...teams.map(t=>"team:"+t)]){ %><option value="<%= x %>"><%= x==="customer"?L("Kunden","Customer"):x.slice(5) %></option><% }} %></select>
+<label><%= L("Personlig kanal","Personal channel") %>
+<select name="channel">
+<option value="Portal"><%= L("Endast portalen","Portal only") %></option>
+<option value="Email"><%= L("Portal och e-post i testmiljön","Portal and test email") %></option>
+<option value="Chat"><%= L("Portal och chatt i testmiljön","Portal and test chat") %></option>
+</select></label>
+<small><%= L("Team och kunder aviseras endast i portalen. Testkanalerna registrerar mottagning lokalt och skickar ingenting externt. Restriktiva ärenden stannar i portalen.","Team and customer watches use the portal only. Test channels record receipt locally without sending anything externally. Restricted cases stay in the portal.") %></small>
+<div class="check-list"><% for(const [i,x] of events.entries()){ %><label><input name="kinds" type="checkbox" value="<%= x %>" <%= watches.find(w=>w.audience==="personal")?.kinds.split(",").includes(x)?"checked":"" %>><%= L(["Observation","Ärende","Relation","Bedömning","Berikning","Kampanj","Hunting","Giltighet","Återkallad"][i],x) %></label><% } %></div>
+<label><input name="digest" type="checkbox" value="yes" <%= watches.find(w=>w.audience==="personal")?.digest?"checked":"" %>><%= L("Samla per dag och ärende","Group by day and case") %></label>
+<small><%= L("Avmarkera alla för att avsluta bevakningen.","Clear all events to stop watching.") %></small><button class="secondary"><%= tr("Spara") %></button></form>
+<script defer src="/poc/static/watch.js"></script>

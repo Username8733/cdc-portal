@@ -7,10 +7,28 @@ const escape = (text) =>
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const chapters = fs
-  .readFileSync("docs/GALLERY.md", "utf8")
-  .split(/^## /m)
-  .slice(1);
+const guide = fs.readFileSync("docs/VIEWS_2.md", "utf8");
+const chapters = [];
+for (const line of guide.split("\n")) {
+  if (!line.includes("](portal2/")) continue;
+  const title = line.split("|")[1].trim();
+  const items = [
+    ...line.matchAll(
+      /\[([^\]]+)\]\((portal2\/(light|dark)\/[a-zA-Z0-9-]+\.png)\)/g,
+    ),
+  ].map(([, label, file, theme]) => {
+    const mode = theme === "light" ? "Ljust tema" : "Mörkt tema";
+    const caption =
+      label === "EN"
+        ? "Engelska · 768 px"
+        : label === "Mobil"
+          ? "Svenska · 390 px"
+          : "Svenska · 1440 px";
+    return "### " + mode + " · " + label + "\n\n" + caption + "\n\n" + file;
+  });
+  assert.ok(items.length >= 4);
+  chapters.push([title, ...items].join("\n"));
+}
 let count = 0;
 const nav = [],
   body = [];
@@ -30,7 +48,7 @@ for (const [index, chapter] of chapters.entries()) {
   );
   for (const entry of parts) {
     const [name, caption, link] = entry.trim().split("\n\n");
-    const file = link.match(/screenshots\/[a-z0-9-]+\.png/)[0];
+    const file = link;
     const buffer = fs.readFileSync("docs/" + file);
     const width = buffer.readUInt32BE(16);
     const height = buffer.readUInt32BE(20);
@@ -63,7 +81,9 @@ for (const [index, chapter] of chapters.entries()) {
 }
 assert.equal(
   count,
-  fs.readdirSync("docs/screenshots").filter((x) => x.endsWith(".png")).length,
+  fs
+    .readdirSync("docs/portal2", { recursive: true })
+    .filter((x) => x.endsWith(".png")).length,
 );
 const version = JSON.parse(fs.readFileSync("package.json")).version;
 const html = `<!doctype html><html lang="sv"><head><meta charset="utf-8">

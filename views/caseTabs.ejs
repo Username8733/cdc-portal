@@ -1,0 +1,2 @@
+<nav class="sectionLinks" aria-label="<%= tr("Ärende") %>">
+<% for(const [id,title,ok=true] of [["overview",L("Översikt","Overview")],["dialog",L("Tidslinje","Timeline")],["tasks",tr("Uppgifter"),can("work")],["ioc","IoC"],["files",tr("Bilagor")],["decisions",L("Beslut","Decisions"),staff&&has("profile")],["coord",L("Underärenden","Subcases")],["sla","SLA"],["case-profile","Customer 360",has("profile")]]){if(ok){ %><a href="#<%= id %>"><%= title %></a><% }} %></nav>

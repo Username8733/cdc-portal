@@ -1,0 +1,4 @@
+<% const opts=[["severity",L("Alla allvarlighetsgrader","All severities"),priorities],["risk",L("Alla SLA-lägen","All SLA states"),Object.fromEntries(["Late","At risk","On time","Paused","Stopped","Unknown"].map(v=>[v,slaLabel(v)]))]]
+if(staff)opts.push(["service",L("Tjänst / uppdrag","Service / assignment"),Object.fromEntries(missions.map(t=>[t,t]))])
+if(typeof overview!=="undefined")opts.push(["team",tr("Alla team"),Object.fromEntries(teams.map(t=>[t,t]))],["status",tr("Alla statusar"),{open:tr("Öppna"),late:tr("Försenade"),...statuses}])
+for(const [k,text,set] of opts){ %><select aria-label="<%= text %>" name="<%= k %>"><option value=""><%= text %></option><% for(const [v,label] of Object.entries(set)){ %><option value="<%= v %>" <%= q[k]===v?"selected":"" %>><%= label %></option><% } %></select><% } %>

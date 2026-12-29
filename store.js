@@ -1,3 +1,4 @@
+import { start, migrate, visible, person } from "./enterprise/security.js";
 import { DatabaseSync } from "node:sqlite";
 import fs from "node:fs";
 import { randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
@@ -6,7 +7,10 @@ import { isIP } from "node:net";
 export const root = process.env.STATE || "state";
 process.umask(0o077);
 fs.mkdirSync(root, { recursive: true, mode: 0o700 });
+if (process.env.CDC_EXERCISE === "1" && !fs.existsSync(root + "/cdc.sqlite"))
+  fs.writeFileSync(root + "/.new-enterprise-lab", "", { flag: "wx" });
 const db = new DatabaseSync(root + "/cdc.sqlite");
+start(db, root);
 export const all = (q, ...a) => db.prepare(q).all(...a);
 export const one = (q, ...a) => db.prepare(q).get(...a);
 export const run = (q, ...a) => db.prepare(q).run(...a);
@@ -121,14 +125,30 @@ export function resolveNumber(value) {
     )?.id || 0
   );
 }
+export function safeIndicator(value) {
+  const type = indicator(value)?.[0];
+  if (!["URL", "Domän", "Email"].includes(type)) return value;
+  return value
+    .replace(/^http/i, "hxxp")
+    .replaceAll(".", "[.]")
+    .replace("@", "[@]");
+}
 export function indicator(input) {
-  const v = input.trim().replaceAll("[.]", ".").replace(/^hxxp/i, "http");
+  const v = input
+    .trim()
+    .replaceAll("[.]", ".")
+    .replace("[@]", "@")
+    .replace(/^hxxp/i, "http");
   if (!v || v.length > 512) return;
   if (isIP(v))
     return [
       "IP",
       isIP(v) === 6 ? new URL("http://[" + v + "]/").hostname.slice(1, -1) : v,
     ];
+  if (/^[a-f0-9]{32}$/i.test(v)) return ["MD5", v.toLowerCase()];
+  if (/^[a-f0-9]{40}$/i.test(v)) return ["SHA-1", v.toLowerCase()];
+  if (/^[^@\s]+@(?:[a-z0-9-]+\.)+[a-z]{2,63}$/i.test(v))
+    return ["Email", v.toLowerCase()];
   if (/^[a-f0-9]{64}$/i.test(v)) return ["SHA-256", v.toLowerCase()];
   if (/^https?:\/\//i.test(v)) {
     try {
@@ -142,7 +162,7 @@ export function indicator(input) {
 export function record(id, input, source, visible) {
   const pair = indicator(input);
   if (!pair) return false;
-  run(
+  const inserted = run(
     "insert or ignore into iocs(ticket,type,value,source,visible,verdict) values(?,?,?,?,?,?)",
     id,
     ...pair,
@@ -150,6 +170,32 @@ export function record(id, input, source, visible) {
     +visible,
     verdicts[0],
   );
+  if (
+    !inserted.changes &&
+    one("select 1 from sqlite_master where name='sightings'")
+  ) {
+    const x = one(
+      "select s.* from sightings s join iocs i on s.ioc=i.id where i.ticket=? and i.value=?",
+      id,
+      pair[1],
+    );
+    if (x) {
+      const now = Date.now();
+      run("update sightings set last=? where ioc=?", now, x.ioc);
+      run(
+        "update relations set last=?,version=version+1 where automatic and (src=? or dst=?)",
+        now,
+        "i:" + x.ioc,
+        "i:" + x.ioc,
+      );
+      run(
+        "insert into signals(node,ticket,kind,created) values(?,?,'observation',?)",
+        "o:" + x.object,
+        id,
+        now,
+      );
+    }
+  }
   return true;
 }
 export function extract(id, body, source) {
@@ -376,6 +422,7 @@ export const internalUsers = () =>
     "select name,role,active,cid,rules from users where active and cid is null",
   ).filter((u) => allowed(u, "read"));
 export function alert(name, id, reason) {
+  if (!visible(person(name), id)) return;
   run(
     "insert into alerts(person,ticket,reason,at) values(?,?,?,?)",
     name,
@@ -428,21 +475,23 @@ export function escalate(now = Date.now()) {
         t.due < now ? "Lösningsfrist passerad" : "Svarsfrist passerad";
       if (!run("insert or ignore into applied values(?,?)", t.id, rule).changes)
         continue;
-      const priority = t.priority === "Critical" ? "Critical" : "High";
-      run(
-        "update tickets set priority=?,revision=revision+1 where id=?",
-        priority,
-        t.id,
-      );
+
       event(
         t.id,
         "Automatik",
         rule +
           " · " +
-          priorities[priority] +
+          priorities[t.priority] +
           " prioritet. Ansvarigt team och administratör notifierade.",
         1,
       );
+      if (
+        one(
+          "select 1 from clocks where ticket=? and policy not like '%Legacy%'",
+          t.id,
+        )
+      )
+        continue;
       for (const u of internalUsers().filter(
         (u) => memberships(u).includes(t.team) || allowed(u, "admin"),
       ))
@@ -522,3 +571,5 @@ transaction(() => {
   }
   run("insert into settings values('cdc-v4','1')");
 });
+
+migrate();

@@ -1,3 +1,7 @@
+import { watchSummary } from "./enterprise/graph.js";
+import { cap, visible, restricted } from "./enterprise/security.js";
+import { stop } from "./enterprise/sla.js";
+import { opened } from "./enterprise/routes.js";
 import { serviceKeys } from "./sdm.js";
 import {
   all,
@@ -70,19 +74,20 @@ export function details(t, u) {
     techniques,
     tlps,
     parent: one(
-      "select t.id,t.title from children c join tickets t on t.id=c.parent where child=? and t.cid=?",
+      "select t.id,t.title from children c join permitted t on t.id=c.parent where child=? and t.cid=?",
       id,
       t.cid,
     ),
     children: all(
-      "select t.id,t.title,t.kind,t.status,t.team from children c join tickets t on t.id=c.child where parent=? and t.cid=?",
+      "select t.id,t.title,t.kind,t.status,t.team from children c join permitted t on t.id=c.child where parent=? and t.cid=?",
       id,
       t.cid,
     ),
     intel: staff
       ? all(
-          "select * from intel where ticket=? and (tlp<>'TLP:RED' or author=?) order by id desc",
+          "select * from intel where ticket=? and (tlp<>'TLP:RED' or author=? or exists(select 1 from intel_acl a where a.intel=intel.id and a.name=?)) order by id desc",
           id,
+          u.name,
           u.name,
         )
       : [],
@@ -122,6 +127,7 @@ export function features(
 ) {
   router.get("/customers/:cid", (r, s) => {
     can(r, "read");
+    check(cap(r.u, "profile"), 403);
     const cid = scope(r, r.params.cid),
       c = s.locals.customers.find((c) => c.cid === cid);
     check(c, 404);
@@ -143,7 +149,7 @@ export function features(
         ? all("select * from customer_log where cid=? order by id desc", cid)
         : [],
       recent: all(
-        "select * from tickets where cid=? order by id desc limit 5",
+        "select * from permitted where cid=? order by id desc limit 5",
         cid,
       ),
     });
@@ -151,6 +157,8 @@ export function features(
   router.post("/customers/:cid/:op", (r, s) => {
     can(r, "read");
     check(personal(r.u), 403);
+    check(cap(r.u, "edit"), 403);
+    scope(r, r.params.cid);
     const cid = r.params.cid,
       c = s.locals.customers.find((x) => x.cid === cid),
       b = r.body;
@@ -196,6 +204,12 @@ export function features(
               resolution >= response &&
               resolution <= 8760,
           );
+          if (
+            response !== c.response ||
+            resolution !== c.resolution ||
+            services !== c.services
+          )
+            check(cap(r.u, "contracts"), 403);
           change = diff(
             c,
             {
@@ -328,22 +342,25 @@ export function features(
     can(r, "read");
     view(s, "alerts", {
       alerts: all(
-        "select a.*,t.title from alerts a join tickets t on a.ticket=t.id where a.person=? and (? is null or t.cid=?) order by seen,id desc limit 150",
+        "select a.*,t.title from permitted_alerts a join permitted t on a.ticket=t.id where a.person=? and (? is null or t.cid=?) order by seen,id desc limit 150",
         r.u.name,
         r.u.cid,
         r.u.cid,
-      ),
+      ).map((a) => ({ ...a, watch: watchSummary(r.u, a.id) })),
       shifts: !personal(r.u)
         ? []
         : all(
-            "select h.*,t.title from handovers h join tickets t on t.id=h.ticket where h.recipient=? and accepted is null",
+            "select h.*,t.title from handovers h join permitted t on t.id=h.ticket where h.recipient=? and accepted is null",
             r.u.name,
           ),
     });
   });
   router.post("/alerts/read", (r, s) => {
     can(r, "read");
-    run("update alerts set seen=1 where person=?", r.u.name);
+    run(
+      "update alerts set seen=1 where person=? and id in (select a.id from permitted_alerts a join permitted t on t.id=a.ticket)",
+      r.u.name,
+    );
     go(s, "/alerts");
   });
   router.get("/intel", (r, s) => {
@@ -351,7 +368,8 @@ export function features(
     can(r, "ioc");
     const q = String(r.query.search || "").toLowerCase();
     const hits = all(
-      "select i.*,t.cid,t.title from intel i join tickets t on t.id=i.ticket where i.tlp<>'TLP:RED' or i.author=? order by i.at desc",
+      "select i.*,t.cid,t.title from intel i join permitted t on t.id=i.ticket where i.tlp<>'TLP:RED' or i.author=? or exists(select 1 from intel_acl a where a.intel=i.id and a.name=?) order by i.at desc",
+      r.u.name,
       r.u.name,
     ).filter((i) =>
       [i.campaign, i.actor, i.technique, i.tlp, i.cid, i.summary]
@@ -378,6 +396,7 @@ export function features(
           else run("insert or ignore into watching values(?,?)", id, author);
           break;
         case "ack":
+          stop(id, "ack");
           if (
             run(
               "insert or ignore into acknowledgement values(?,?)",
@@ -392,7 +411,7 @@ export function features(
           const kind = pick(b.kind, ["Utredning", "Motåtgärd"]),
             team = pick(b.team, teams),
             now = Date.now(),
-            c = one("select * from customers where cid=?", t.cid);
+            c = one("select * from organisations where cid=?", t.cid);
           const child = run(
             "insert into tickets(cid,title,description,kind,team,owner,priority,status,created,replyDue,due) values(?,?,?,?,?,'',?,'New',?,?,?)",
             t.cid,
@@ -406,6 +425,7 @@ export function features(
             now + c.resolution * 3600000,
           ).lastInsertRowid;
           run("insert into children values(?,?)", child, id);
+          opened(child, r.u, { mission: t.team }, id);
           event(id, author, kind + " skapad · " + num(child));
           event(child, author, "Huvudincident · " + num(id));
           extract(child, b.title + " " + b.description, "Underärende");
@@ -430,7 +450,19 @@ export function features(
             author,
             Date.now(),
           );
-          event(id, author, "Intern hotbedömning tillagd · " + tlp, 1);
+          if (tlp === "TLP:RED" && b.readers) {
+            check(cap(r.u, "acl"), 403);
+            const intel = one("select last_insert_rowid() id").id;
+            for (const name of new Set(
+              String(b.readers).split(/[, ]+/).filter(Boolean),
+            )) {
+              const u = one("select * from users where name=?", name);
+              check(u && !u.cid && visible(u, id), 403);
+              run("insert into intel_acl values(?,?)", intel, name);
+            }
+          }
+          if (tlp !== "TLP:RED")
+            event(id, author, "Intern hotbedömning tillagd · " + tlp, 1);
           path = "/cases/" + id + "#intel";
           break;
         }
@@ -535,7 +567,7 @@ export function features(
         404,
       );
     const rows = all(
-      "select * from tickets where (? is null or cid=?)",
+      "select * from permitted where (? is null or cid=?)",
       cid,
       cid,
     );
@@ -564,7 +596,7 @@ export function features(
     };
     const acks = new Map(
       all(
-        "select a.* from acknowledgement a join tickets t on t.id=a.ticket where (? is null or t.cid=?)",
+        "select a.* from acknowledgement a join permitted t on t.id=a.ticket where (? is null or t.cid=?)",
         cid,
         cid,
       ).map((x) => [x.ticket, x.at]),
@@ -583,6 +615,7 @@ export function features(
     });
     const selected = rows.filter((t) => monthOf(t.created) === month);
     if (r.query.export === "csv") {
+      check(cap(r.u, "export"), 403);
       const csv = [
         s.locals.tr(
           "Månad;Antal;Öppna;Försenade;MTTA min;MTTR min;Kvitterade;Lösta",

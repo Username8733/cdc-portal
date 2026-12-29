@@ -1,3 +1,18 @@
+import { navigation, attachShell } from "./enterprise/shell.js";
+import catalog from "./enterprise/attack.json" with { type: "json" };
+import { listFor, active } from "./enterprise/model.js";
+import { stop, lifecycle } from "./enterprise/sla.js";
+import {
+  auditRequest,
+  cap,
+  covers,
+  person,
+  visible,
+  restricted,
+  get,
+  log as journal,
+} from "./enterprise/security.js";
+import { enterprise, opened, panel } from "./enterprise/routes.js";
 import { locale, validLanguage } from "./i18n.js";
 import { settings, attachPreferences, caseOrder } from "./preferences.js";
 import { customerContext, attachSDM, serviceKeys, assign } from "./sdm.js";
@@ -13,6 +28,7 @@ import {
 import { features, details, prefixFor, techniques, tlps } from "./features.js";
 import {
   memberships,
+  safeIndicator,
   roleOptions,
   setAdditionalRoles,
   demoMode,
@@ -77,14 +93,18 @@ const pick = (v, list) => {
 const user = (n) => one("select * from users where name=?", n);
 const can = (r, k) => check(allowed(r.u, k), 403);
 const scope = (r, id) => {
-  check(!r.u.cid || id === r.u.cid, 404);
+  if (id) {
+    check(covers(r.u, id), 404);
+    r.tenant = id;
+  } else check(!r.u.cid, 404);
   return id;
 };
 const ticket = (r, id) => {
   can(r, "read");
-  const t = one("select * from tickets where id=?", resolveNumber(id));
+  const t = one("select * from permitted where id=?", resolveNumber(id));
   check(t, 404);
   scope(r, t.cid);
+  r.ticketId = t.id;
   return t;
 };
 const go = (s, path) => s.redirect(303, base + path);
@@ -123,7 +143,13 @@ router.get("/static/roboto.woff2", (r, s) =>
     { root: process.cwd() },
   ),
 );
+router.get("/static/cytoscape.js", (r, s) =>
+  s.sendFile("node_modules/cytoscape/dist/cytoscape.min.js", {
+    root: process.cwd(),
+  }),
+);
 router.use("/static", express.static("public"));
+router.use(auditRequest);
 router.use((r, s, next) => {
   r.u = current(r);
   const portal = settings();
@@ -146,6 +172,7 @@ router.use((r, s, next) => {
 router.use(express.urlencoded({ extended: false, limit: "64kb" }));
 router.post("/login", (r, s) => {
   const u = user(field(r.body.name, 64));
+  r.identity = u?.name || "unknown";
   if (!u?.active || !verify(field(r.body.password, 200), u.hash))
     return s.status(401).render("login", { error: true, portal: settings() });
   sessions.delete(sid(r));
@@ -158,10 +185,7 @@ router.post("/login", (r, s) => {
     path: base,
     maxAge: 8 * 3600000,
   });
-  go(
-    s,
-    memberships(u).includes("SDM") && allowed(u, "read") ? "/portfolio" : "/",
-  );
+  go(s, navigation(u).landing?.path || "/");
 });
 router.use((r, s, next) => {
   s.locals.changed = r.query.changed === "1";
@@ -171,21 +195,55 @@ router.use((r, s, next) => {
       : s.sendStatus(401);
   const u = r.u,
     staff = personal(u);
+  if (
+    get("select 1 from limited where name=?", u.name) &&
+    /^\/(admin|settings|mailboxes)(\/|$)/i.test(r.path)
+  )
+    check(false, 403);
   const customers = all(
-    "select c.*,p.prefix,p.services,p.revision,p.description from customers c join profiles p on p.cid=c.cid where (? is null or c.cid=?) order by c.cid",
+    "select c.*,p.prefix,p.services,p.revision,p.description from organisations c join profiles p on p.cid=c.cid where (? is null or c.cid=?) order by c.cid",
     u.cid,
     u.cid,
   );
   const delivery = customerContext(customers, u);
   Object.assign(s.locals, {
     ...delivery,
+    has: (k) => cap(u, k),
+    slaLabel: (k) =>
+      s.locals.language === "en"
+        ? k
+        : {
+            "On time": "I tid",
+            "At risk": "I riskzon",
+            Late: "Försenad",
+            Paused: "Pausad",
+            Stopped: "Stoppad",
+            Unknown: "Okänd",
+          }[k],
+    segmentLabel: (k) =>
+      (s.locals.language === "en"
+        ? {
+            incident: "Active incidents",
+            critical: "Critical",
+            exposed: "SLA at risk or late",
+            new: "New cases",
+            unassigned: "Unassigned",
+          }
+        : {
+            incident: "Aktiva incidenter",
+            critical: "Kritiska",
+            exposed: "SLA-risk eller försenat",
+            new: "Nya ärenden",
+            unassigned: "Ej tilldelade",
+          })[k],
+    en: s.locals.language === "en",
     profile:
       one("select display,email,phone from people where name=?", u.name) || {},
     me: u.name,
     shared: demoMode(),
     unread: allowed(u, "read")
       ? one(
-          "select count(*) n from alerts a join tickets t on a.ticket=t.id where a.person=? and a.seen=0 and (? is null or t.cid=?)",
+          "select count(*) n from permitted_alerts a join permitted t on a.ticket=t.id where a.person=? and a.seen=0 and (? is null or t.cid=?)",
           u.name,
           u.cid,
           u.cid,
@@ -196,6 +254,7 @@ router.use((r, s, next) => {
     role: memberships(u).map(s.locals.tr).join(" · "),
     roleOptions,
     memberships,
+    safeIndicator,
     can: (k) => allowed(u, k),
     customers,
     teams,
@@ -217,21 +276,15 @@ router.post("/logout", (r, s) => {
   go(s, "/");
 });
 
+attachShell(router, { go });
+enterprise(router, { ticket, view, can, scope, go, check, field });
 attachPreferences(router, { can, check, view, field, go, sessions });
 attachSDM(router, { can, scope, view, go, check, field, pick });
 attachMail(router, { can, go, check, view });
 features(router, { can, scope, view, go, check, field, pick, ticket });
+import { queue, operations, filters } from "./enterprise/overview.js";
 function list(r) {
-  const cid = scope(r, r.query.cid || r.u.cid);
-  const rows = all(
-    "select * from tickets where (? is null or cid=?) order by id desc",
-    cid,
-    cid,
-  );
-  const days = Number(r.query.days);
-  return [7, 30, 90].includes(days)
-    ? rows.filter((t) => t.created >= Date.now() - days * 86400000)
-    : rows;
+  return queue(r.u, scope(r, r.query.cid || r.u.cid), r.query);
 }
 router.get("/", (r, s) => {
   if (!allowed(r.u, "kpi"))
@@ -240,7 +293,8 @@ router.get("/", (r, s) => {
       : allowed(r.u, "admin")
         ? go(s, "/admin")
         : view(s, "locked");
-  const rows = list(r),
+  const result = list(r),
+    rows = result.rows,
     open = rows.filter((t) => !closed(t)),
     answered = rows.filter((t) => t.first),
     solved = rows.filter((t) => t.finished);
@@ -254,7 +308,23 @@ router.get("/", (r, s) => {
   const assessed =
     answered.length +
     rows.filter((t) => !t.first && t.replyDue < Date.now()).length;
+  const access = allowed(r.u, "read"),
+    cid = r.u.cid;
+  const deadlines = access
+    ? open.flatMap((t) => t.deadlines).sort((a, b) => a.due - b.due)
+    : [];
+  const publications =
+    cid && access
+      ? ["report", "bulletin"]
+          .flatMap((kind) => listFor(r.u, cid, kind))
+          .sort((a, b) => b.at - a.at)
+          .slice(0, 5)
+      : [];
   view(s, "home", {
+    ...result,
+    deadlines,
+    publications,
+    ops: access && !cid ? operations(r.u, rows) : null,
     q: r.query,
     rows,
     open,
@@ -269,48 +339,67 @@ router.get("/cases", (r, s) => {
   can(r, "read");
   const q = r.query,
     str = String(q.search || "").toLowerCase();
-  const hits = new Set(
-    all(
-      "select i.ticket from iocs i join tickets t on i.ticket=t.id where (? is null or t.cid=?) and (i.visible or ?) and instr(lower(i.value),?)",
-      r.u.cid,
-      r.u.cid,
-      +personal(r.u),
-      str,
-    ).map((i) => i.ticket),
-  );
+  const filter =
+    q.cid ||
+    r.u.cid ||
+    (!cap(r.u, "correlate") ? s.locals.customers[0]?.cid : null);
+  if (str && !filter && cap(r.u, "correlate")) journal("correlation.search");
+  const matches = str
+    ? all(
+        "select ticket,cid,object,value from listed_indicators where (? is null or cid=?) and instr(lower(value),?) order by value,cid,ticket",
+        filter,
+        filter,
+        str,
+      )
+    : [];
+  const hits = new Set(matches.map((i) => i.ticket));
   if (str)
     for (const match of all(
-      "select c.ticket from classification c join tickets t on t.id=c.ticket where (? is null or t.cid=?) and (instr(lower(c.technique),?) or instr(lower(c.tlp),?))",
+      "select c.ticket from classification c join permitted t on t.id=c.ticket where (? is null or t.cid=?) and (instr(lower(c.technique),?) or instr(lower(c.tlp),?))",
       r.u.cid,
       r.u.cid,
       str,
       str,
     ))
       hits.add(match.ticket);
-  const rows = list(r).filter(
-    (t) =>
-      (!q.status ||
-        q.status === t.status ||
-        (q.status === "open" && !closed(t)) ||
-        (q.status === "late" && late(t))) &&
-      (!q.team || t.team === q.team) &&
-      (!q.mine || t.owner === r.u.name) &&
-      (!q.priority || t.priority === q.priority) &&
-      (!str ||
-        hits.has(t.id) ||
-        resolveNumber(str) === t.id ||
-        [
-          t.cid,
-          t.title,
-          num(t.id),
-          t.ref,
-          s.locals.customers.find((c) => c.cid === t.cid).name,
-        ]
-          .join(" ")
-          .toLowerCase()
-          .includes(str)),
+  const result = list(r),
+    rows = result.rows.filter(
+      (t) =>
+        (!q.status ||
+          q.status === t.status ||
+          (q.status === "open" && !closed(t)) ||
+          (q.status === "late" && late(t))) &&
+        (!q.team || t.team === q.team) &&
+        (!q.mine || t.owner === r.u.name) &&
+        (!q.priority || t.priority === q.priority) &&
+        (!str ||
+          hits.has(t.id) ||
+          resolveNumber(str) === t.id ||
+          [
+            t.cid,
+            t.title,
+            num(t.id),
+            t.ref,
+            s.locals.customers.find((c) => c.cid === t.cid).name,
+          ]
+            .join(" ")
+            .toLowerCase()
+            .includes(str)),
+    );
+  const shown = new Set(rows.map((t) => t.id));
+  const indicators = Map.groupBy(
+    matches.filter((i) => shown.has(i.ticket)),
+    (i) => i.object,
   );
-  view(s, "cases", { rows, q, order: caseOrder(rows, q, s.locals.language) });
+  if (indicators.size && filter) journal("indicator.search", "", filter);
+  view(s, "cases", {
+    indicators,
+    ...result,
+    rows,
+    q,
+    queryString: filters(q),
+    order: caseOrder(rows, q, s.locals.language),
+  });
 });
 router.get("/customers", (r, s) => {
   can(r, "read");
@@ -328,8 +417,13 @@ router.get("/customers", (r, s) => {
     )
     .map((c) => ({
       ...c,
+      tools: cap(r.u, "profile")
+        ? listFor(r.u, c.cid, "tool").filter(
+            (x) => active(x.d) && x.d.url && !x.ticket,
+          )
+        : [],
       open: one(
-        "select count(*) n from tickets where cid=? and status not in ('Closed','Resolved')",
+        "select count(*) n from permitted where cid=? and status not in ('Closed','Resolved')",
         c.cid,
       ).n,
       accounts: one(
@@ -349,7 +443,18 @@ router.get("/new", (r, s) => {
   can(r, "create");
   can(r, "read");
   const cid = r.u.cid || s.locals.customers[0]?.cid;
-  view(s, "new", { directory: directory(r.u, cid), techniques, tlps });
+  view(s, "new", {
+    directory: directory(r.u, cid),
+    techniques: {
+      ...techniques,
+      ...Object.fromEntries(
+        catalog.entries
+          .filter((t) => !t.deprecated)
+          .map((t) => [t.code, t.name]),
+      ),
+    },
+    tlps,
+  });
 });
 router.get("/new/people", (r, s) => {
   can(r, "create");
@@ -378,7 +483,10 @@ router.post("/new", (r, s) => {
   can(r, "create");
   can(r, "read");
   const b = r.body,
-    c = one("select * from customers where cid=?", scope(r, b.cid ?? r.u.cid));
+    c = one(
+      "select * from organisations where cid=?",
+      scope(r, b.cid ?? r.u.cid),
+    );
   check(c);
   const title = field(b.title),
     description = field(b.description, 10000),
@@ -397,6 +505,8 @@ router.post("/new", (r, s) => {
       now + c.resolution * 3600000,
     ).lastInsertRowid;
     classify(id, b, tlps, check);
+    opened(id, r.u, b);
+    r.ticketId = id;
     saveIndicators(id, r.u, b, title + " " + description, check);
     const cursor = one("select coalesce(max(id),0) id from alerts").id;
     event(id, r.u.name, "Rapport registrerad");
@@ -407,31 +517,49 @@ router.post("/new", (r, s) => {
 });
 router.get("/ioc", (r, s) => {
   can(r, "read");
-  const cid = scope(r, r.query.cid || r.u.cid);
+  const cid = scope(
+    r,
+    r.query.cid ||
+      r.u.cid ||
+      (!cap(r.u, "correlate") ? s.locals.customers[0]?.cid : null),
+  );
+  if (!cid) check(cap(r.u, "correlate"), 403);
+  journal(cid ? "indicator.search" : "correlation", "", cid);
   const rows = all(
-    "select i.*,t.cid,t.title from iocs i join tickets t on i.ticket=t.id where (? is null or t.cid=?) and (i.visible or ?) and instr(lower(i.value),lower(?)) order by i.value,i.ticket desc",
+    "select * from listed_indicators where (? is null or cid=?) and instr(lower(value),lower(?)) order by value,ticket desc",
     cid,
     cid,
-    +personal(r.u),
     String(r.query.search || ""),
   );
-  view(s, "ioc", { groups: Map.groupBy(rows, (i) => i.value), q: r.query });
+  view(s, "ioc", {
+    groups: Map.groupBy(rows, (i) => i.value),
+    q: { ...r.query, cid, one: !cap(r.u, "correlate") },
+  });
 });
+function safeReference(e) {
+  const ref =
+    /^(?:Huvudincident|Utredning skapad ·|Motåtgärd skapad ·|Länkat till) ([A-Z0-9]+-[0-9]+)$/.exec(
+      e.body,
+    );
+  return (
+    !ref || !!one("select id from permitted where id=?", resolveNumber(ref[1]))
+  );
+}
 router.get("/inbox", (r, s) => {
   can(r, "read");
   const rows = all(
-    "select e.id,e.at,e.author,e.body,e.ticket,e.channel,t.title,t.cid from events e join tickets t on t.id=e.ticket where (? is null or t.cid=?) and (not e.internal or ?) order by e.at desc,e.id desc limit 80",
+    "select e.id,e.at,e.author,e.body,e.ticket,e.channel,t.title,t.cid from events e join permitted t on t.id=e.ticket where (? is null or t.cid=?) and (not e.internal or ?) order by e.at desc,e.id desc limit 80",
     r.u.cid,
     r.u.cid,
     +personal(r.u),
   );
-  view(s, "inbox", { rows });
+  view(s, "inbox", { rows: rows.filter(safeReference) });
 });
 router.get("/tasks", (r, s) => {
   can(r, "read");
   can(r, "work");
   const rows = all(
-    "select a.*,t.title as subject,t.cid from tasks a join tickets t on a.ticket=t.id where not a.done and (?='' or a.team=?) order by a.id desc",
+    "select a.*,t.title as subject,t.cid from tasks a join permitted t on a.ticket=t.id where not a.done and (?='' or a.team=?) order by a.id desc",
     String(r.query.team || ""),
     String(r.query.team || ""),
   );
@@ -452,13 +580,9 @@ router.get("/cases/:id", (r, s) => {
     staff,
   );
   const tasks = staff ? all("select * from tasks where ticket=?", id) : [];
-  const iocs = all(
-    "select * from iocs where ticket=? and (visible or ?)",
-    id,
-    staff,
-  );
+  const iocs = all("select * from listed_indicators where ticket=?", id);
   const links = all(
-    "select t.id,t.title,t.kind from tickets t join links l on (l.a=t.id and l.b=?) or (l.b=t.id and l.a=?) where t.cid=?",
+    "select t.id,t.title,t.kind from permitted t join links l on (l.a=t.id and l.b=?) or (l.b=t.id and l.a=?) where t.cid=?",
     id,
     id,
     t.cid,
@@ -469,16 +593,18 @@ router.get("/cases/:id", (r, s) => {
       ).filter((u) => allowed(u, "work") && allowed(u, "read"))
     : [];
   view(s, "detail", {
+    backToQueue: "/poc/cases?" + filters(r.query),
     t,
-    events,
+    events: events.filter(safeReference),
     files,
     tasks,
     iocs,
     ...details(t, r.u),
+    ...panel(t, r.u, s.locals),
     classification: one("select * from classification where ticket=?", id),
     recipients: recipients(t, r.u),
     directory: allowed(r.u, "reply") ? directory(r.u, t.cid) : [],
-    external: staff ? destination(t) : null,
+    external: staff && !restricted(id) ? destination(t) : null,
     links,
     people,
     customer: s.locals.customers.find((c) => c.cid === t.cid),
@@ -561,17 +687,20 @@ router.post("/cases/:id/:op", async (r, s) => {
       staff = personal(r.u);
     let m;
     if (mail) {
+      check(!restricted(t.id), 403);
       can(r, "mail");
       if (mode.startsWith("SMTP ")) {
         check(staff && destination(t), 403);
         m = await outbound(t, mode.slice(5), text, () => {
           check(r.u?.name === author, 403);
+          check(!restricted(t.id), 403);
           can(r, "mail");
           can(r, "reply");
           check(ticket(r, id).revision === t.revision, 409);
         });
       } else m = await deliver(t, staff, mode, text);
       check(r.u?.name === author, 403);
+      check(!restricted(t.id), 403);
       can(r, "mail");
       can(r, "reply");
       check(ticket(r, id).revision === t.revision, 409);
@@ -586,6 +715,10 @@ router.post("/cases/:id/:op", async (r, s) => {
         m?.channel || mode,
         m?.eml || null,
       );
+      if (staff && !internal) {
+        stop(id, "notify");
+        stop(id, "update");
+      }
       extract(id, text, "Inlägg #" + n);
       if (!internal && staff)
         run(
@@ -604,6 +737,7 @@ router.post("/cases/:id/:op", async (r, s) => {
           "update tickets set status='InProgress',finished=null,revision=revision+1 where id=?",
           id,
         );
+        lifecycle(t);
         log("Kundsvar · ärendet återupptaget", false);
       }
     });
@@ -625,14 +759,14 @@ router.post("/cases/:id/:op", async (r, s) => {
           if (closed({ status }))
             check(
               !one(
-                "select 1 from children c join tickets t on t.id=c.child where c.parent=? and t.status not in ('Closed','Resolved')",
+                "select 1 from children c join permitted t on t.id=c.child where c.parent=? and t.status not in ('Closed','Resolved')",
                 id,
               ),
               409,
             );
           if (owner) {
             const u = user(owner);
-            check(u && allowed(u, "work") && allowed(u, "read"));
+            check(u && allowed(u, "work") && visible(u, id));
           }
           const finished = closed({ status }) ? t.finished || Date.now() : null;
           run(
@@ -645,6 +779,7 @@ router.post("/cases/:id/:op", async (r, s) => {
             finished,
             id,
           );
+          lifecycle(t);
           log(
             [
               kind,
@@ -710,13 +845,14 @@ router.post("/cases/:id/:op", async (r, s) => {
           break;
         case "review": {
           const i = one(
-            "select * from iocs where id=? and ticket=?",
+            "select * from listed_indicators where id=? and ticket=?",
             Number(b.indicator),
             id,
           );
           check(i, 404);
           const verdict = pick(b.verdict, verdicts),
             visible = +(b.visible === "yes");
+          check(!visible || i.sighting_tlp !== "TLP:RED", 403);
           run(
             "update iocs set visible=?,verdict=? where id=?",
             visible,
@@ -738,6 +874,11 @@ router.post("/cases/:id/:op", async (r, s) => {
     });
   go(s, "/cases/" + id + "#" + anchor);
 });
+import {
+  attachGroups,
+  directory as userDirectory,
+} from "./enterprise/groups.js";
+attachGroups(router, { view, go, can, field });
 router.get(["/admin", "/admin/user", "/admin/customer"], (r, s) => {
   can(r, "admin");
   const mode =
@@ -767,6 +908,7 @@ router.get(["/admin", "/admin/user", "/admin/customer"], (r, s) => {
     nextId: "C" + String(n).padStart(2, "0"),
     saved: users.find((u) => u.name === r.query.saved)?.name,
     groups: all("select * from groups"),
+    directory: mode === "manage" ? userDirectory(r, users) : null,
   });
 });
 function selectedRoles(raw, cid) {
@@ -799,7 +941,7 @@ router.post("/admin/:op", (r, s) => {
           : "/admin/user?cid=" + cid;
         check(
           /^C[0-9]{2,6}$/.test(cid) &&
-            !one("select * from customers where cid=?", cid),
+            !one("select * from organisations where cid=?", cid),
         );
         run(
           "insert into customers values(?,?,?,?,?,?)",
@@ -950,17 +1092,23 @@ router.post("/admin/:op", (r, s) => {
             JSON.stringify(rules) +
             (b.password ? " · lösenord ändrat" : ""),
         );
-        for (const [id, v] of sessions)
-          if (v.name === u.name) sessions.delete(id);
         break;
       }
       default:
         fail(404);
     }
+    for (const a of all("select name,ticket from red where steward=1"))
+      check(
+        visible(person(a.name), a.ticket) && cap(person(a.name), "acl"),
+        409,
+      );
   });
+  if (r.params.op === "person")
+    for (const [id, v] of sessions) if (v.name === b.name) sessions.delete(id);
   go(s, destination);
 });
 app.use((e, r, s, next) => {
+  if (r.u) journal("failure", r.ticketId || "", r.tenant, r.ticketId, "denied");
   const code = e instanceof multer.MulterError ? 413 : e.status || 500;
   if (code >= 500)
     console.error(
@@ -988,6 +1136,8 @@ app.use((e, r, s, next) => {
       ),
     );
 });
+if (process.env.CDC_EXERCISE === "1")
+  (await import("./enterprise/exercise.js")).exercise();
 const port = Number(process.env.PORT || 8443),
   host = process.env.BIND || "127.0.0.1";
 if (process.env.TLS_PROXY === "1") app.listen(port, host);

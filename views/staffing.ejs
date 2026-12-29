@@ -1,0 +1,16 @@
+<% const nameFor=role=>({Day:L("Dag","Day"),Evening:L("Kväll","Evening"),Night:L("Natt","Night"),Primary:L("Primär","Primary"),Secondary:L("Sekundär","Secondary")})[role]||role %>
+<section class="panel pad" id="staffing"><div class="section-heading"><h2><%= L("Bemanning","Staffing") %> · <%= zone %></h2>
+<a href="/poc/rota/soc?date=<%= slots[0] %>"><%= L("Öppna SOC-schema","Open SOC schedule") %> ›</a></div>
+<% if(summaryEnabled){ %><div class="table-wrap"><table class="weekplan"><caption><%= L("Bemanning / behov vid minsta marginal under passet. Utan registrerat behov visas minst en person per pass.","Staff / required at the narrowest margin during each shift. One person per shift is assumed if no minimum is recorded.") %></caption><thead><tr><th><%= L("Pass","Shift") %></th>
+<% for(const day of slotsByDate){ %><th scope="col"><a href="/poc/rota/soc?date=<%= day.date %>"><%= day.date.slice(5) %></a><small><%= day.holiday||"" %></small></th><% } %></tr></thead><tbody>
+<% for(const [i,role] of ["Day","Evening","Night"].entries()){ %><tr><th scope="row"><%= nameFor(role) %></th>
+<% for(const day of slotsByDate){ const c=day.counts[i] %><td><a class="chip <%= c.n<c.required?'red':'green' %>" href="#day-<%= day.date %>"><%= c.n %> / <%= c.required %></a>
+<% if(!c.n){ %><small><%= L("Obemannat","Unstaffed") %></small><% } %></td><% } %></tr><% } %></tbody></table></div><% } %>
+<div class="pair"><div><h3><%= L("Jour nu","On call now") %></h3>
+<% for(const x of nowDuty){ %><a class="row pad" href="/poc/rota/duty"><b><%= x.d.team %> · <%= nameFor(x.d.role) %></b> · <%= x.who %></a><% } if(!nowDuty.length){ %><small><%= L("Ingen aktuell jour i urvalet","No current on-call duty in scope") %></small><% } %></div>
+<div><h3><%= L("Nästa passlut","Upcoming handovers") %></h3>
+<% for(const x of handovers){ %><a class="row pad" href="/poc/rota/<%= ['Primary','Secondary'].includes(x.d.role)?'duty':'soc' %>?date=<%= local(x.b-1).slice(0,10) %>"><%= local(x.b).replace("T"," ") %> · <%= x.d.team %> · <%= x.who %></a><% } %></div></div></section>
+<details class="panel pad shiftDetails" <%= internalHome?"":"open" %>><summary><%= L("Pass per dag","Shifts by day") %> · <%= slots.length %></summary>
+<div class="work-grid"><% for(const day of slotsByDate){ %><section class="panel pad stack" id="day-<%= day.date %>"><b><%= day.date %></b><small><%= day.holiday||"" %></small>
+<% for(const x of day.parts){ %><div><b><%= x.d.team %> · <%= nameFor(x.d.role) %></b><small><%= x.range %> · <%= x.who %></small>
+<% if((manager||plan)&&x.d.skill&&!qualifications.some(o=>o.d.team===x.d.team&&o.d.area===x.d.skill&&o.d.person===x.who&&(!o.d.until||o.d.until>=day.date))){ %><b><%= L("Kompetensgap","Skill gap") %> · <%= x.d.skill %></b><% } %></div><% } %></section><% } %></div></details>

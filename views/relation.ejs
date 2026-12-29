@@ -1,0 +1,12 @@
+<form method="post" class="panel pad stack" action="/poc/relation" id="relation">
+<h2><%= L("Relation","Relationship") %></h2>
+<input type="hidden" name="id"><input type="hidden" name="version"><input type="hidden" name="src" value="<%= key %>">
+<label><%= L("Ärendets numeriska ID","Case ID") %><input name="ticket" type="number" value="<%= typeof items==='undefined'?'':items[0].ticket %>" required></label>
+<label><%= L("Målobjekt","Target") %><input name="dst" list="objects" placeholder="t:81" required></label><datalist id="objects"><% for(const o of typeof choices==="undefined"?[]:choices){ %><option value="<%= o.id %>"><%= o.label %></option><% } %></datalist>
+<label><%= L("Samband","Relation") %><select name="kind"><option value="possible"><%= L("Möjligt","Possible") %></option><option value="confirmed"><%= L("Bekräftat","Confirmed") %></option><option value="co-observed"><%= L("Observerade tillsammans","Co-observed") %></option></select></label>
+<select name="direction" aria-label="<%= L("Riktning","Direction") %>"><option value="out">→</option><option value="in">←</option><option value="both">↔</option></select>
+<label><%= L("Källa","Source") %><input name="source" required></label>
+<label>Confidence<input name="confidence" type="number" min="0" max="100" required></label>
+<label><%= L("Först UTC","First UTC") %><input type="datetime-local" name="first"></label><label><%= L("Senast UTC","Last UTC") %><input type="datetime-local" name="last"></label>
+<select name="tlp" aria-label="TLP"><% for(const t of ["TLP:AMBER","TLP:RED","TLP:AMBER+STRICT","TLP:GREEN","TLP:CLEAR"]){ %><option><%= t %></option><% } %></select>
+<label><input type="checkbox" name="publish" value="yes"><%= L("Dela med kund","Share with customer") %></label><button class="primary"><%= tr("Spara") %></button></form>

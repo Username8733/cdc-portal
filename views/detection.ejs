@@ -1,0 +1,6 @@
+<h1>Detection Engineering · <%= cid %></h1>
+<form class="line"><input name="cid" type="hidden" value="<%= cid %>"><input name="q" placeholder="ATT&CK / SIEM"><button class="primary"><%= L("Filtrera","Filter") %></button>
+<% if(staff){ %><a class="secondary" href="/poc/work?cid=<%= cid %>&section=detection"><%= L("Regler och test","Rules and tests") %></a><% } %></form>
+<div class="work-grid"><% for(const x of rows){ %><article class="panel pad stack"><div class="line"><span class="eyebrow"><%= x.platform %> · <%= x.technique %></span><strong class="chip"><%= x.status %></strong></div><h2><%= x.code %> · v<%= x.version %></h2>
+<p><%= x.recommendation %></p><small><%= L("Verifierad / nästa test","Tested / next test") %> · <%= x.tested||"–" %> / <%= x.next||"–" %></small><small>FP · <%= x.fp %> · <%= x.period %></small>
+<% if(staff){ %><a href="/poc/registry/detection?cid=<%= cid %>&id=<%= x.id %>"><%= L("Öppna regel","Open rule") %> →</a><% } %></article><% } if(!rows.length){ %><p><%= L("Täckning okänd","Coverage unknown") %></p><% } %></div>

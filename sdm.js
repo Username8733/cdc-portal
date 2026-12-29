@@ -66,7 +66,7 @@ function openQueue(customers, u) {
     customers.filter((c) => manages(u, c)).map((c) => c.cid),
   );
   return all(
-    "select r.*,c.name from appointment r join customers c on c.cid=r.cid where state in ('new','planned') order by case state when 'new' then 0 else 1 end,slot,created",
+    "select r.*,c.name from appointment r join organisations c on c.cid=r.cid where state in ('new','planned') order by case state when 'new' then 0 else 1 end,slot,created",
   ).filter((x) => assigned.has(x.cid));
 }
 export function customerContext(customers, u) {
@@ -133,7 +133,7 @@ export function attachSDM(
       last: one("select max(day) d from meetings where cid=?", c.cid).d,
       meetings: one("select count(*) n from meetings where cid=?", c.cid).n,
       cases: one(
-        "select count(*) n from tickets where cid=? and status not in ('Closed','Resolved')",
+        "select count(*) n from permitted where cid=? and status not in ('Closed','Resolved')",
         c.cid,
       ).n,
     }));

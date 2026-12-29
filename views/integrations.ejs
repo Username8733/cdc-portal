@@ -1,0 +1,21 @@
+<div class="section-heading"><h1><%= L("Integrationer","Integrations") %> · <%= cid %></h1>
+<form class="line"><%- include("scope",{q:{cid,one:true}}) %><button class="secondary"><%= tr("Visa") %></button></form></div>
+<nav class="line"><a class="primary" href="/poc/registry/adapter?cid=<%= cid %>"><%= L("Hantera integrationsavtal","Manage integration policies") %></a><% if(can("admin")){ %><a class="secondary" href="/poc/mailboxes"><%= tr("Funktionsbrevlådor") %></a><% } %></nav>
+<section class="panel pad"><h2><%= L("Anslutningar och senaste prov","Connections and latest checks") %></h2>
+<p><%= L("Fixture är en lokal testkälla. Ett prov gäller endast den testade versionen.","Fixture means a local test source. Each check applies to the tested revision only.") %></p>
+<% if(!policies.length){ %><p><%= L("Inga avtal i urvalet.","No policies in scope.") %></p><% } %>
+<% for(const p of policies){ %><div class="row pad line"><a href="/poc/registry/adapter?cid=<%= cid %>&amp;id=<%= p.id %>"><%= p.title %> · v<%= p.version %></a>
+<span><%= p.d.provider %> · <%= p.d.mode %> · <%= p.d.permit %> · <%= p.d.until %></span>
+<b><%= p.last?p.last.status+" · "+date(p.last.at):L("Ej testad","Untested") %></b>
+<% if(p.d.mode!=="Off"&&Date.parse(p.d.until)+86400000>Date.now()){ %><form method="post" action="/poc/probe/<%= p.id %>"><button class="secondary"><%= L("Testa","Test") %></button></form><% } %></div><% } %></section>
+<div class="pair"><section class="panel pad"><h2>IMAP / SMTP</h2><% if(!mail.length){ %><small><%= L("Ingen extern funktionsbrevlåda för kunden","No external mailbox configured for this customer") %></small><% }for(const m of mail){ %><p><%= m.team %> · <%= m.state||L("Okänd","Unknown") %></p><% } %></section>
+<section class="panel pad"><h2><%= L("Kritiska aviseringar","Critical notifications") %></h2>
+<% for(const c of ["Chat","Email"]){ %><p><b><%= c %></b> · <%= channelMode(c) %></p><% for(const x of results.filter(x=>x.channel===c)){ %><small><%= x.state %> · <%= x.n %></small><% }} %><p><%= L("Sink sparar testmeddelanden lokalt. Ingen extern leverans.","Sink stores test messages locally. No external delivery.") %></p></section></div>
+<h2><%= L("Larmintag","Alert intake") %></h2><p><%= L("Aktivera larmintag i ett giltigt SIEM- eller EDR-avtal. Varje nytt larm skapar ett TLP:RED-ärende med dig som namngiven förvaltare. Dela separat efter granskning.","Enable intake in a valid SIEM or EDR policy. Each new alert creates a TLP:RED case with you as named steward. Review before sharing.") %></p>
+<% for(const p of importers){ %><details class="panel pad"><summary><%= p.title %> · <%= p.d.mode %></summary>
+<form method="post" action="/poc/integrations/intake" class="stack"><input type="hidden" name="cid" value="<%= cid %>"><input type="hidden" name="policy" value="<%= p.id %>"><input type="hidden" name="version" value="<%= p.version %>">
+<label><%= L("Externt larm-ID","External alert ID") %><input required name="external" maxlength="96"></label>
+<label><%= L("Allvar","Severity") %><select name="severity"><% for(const k of Object.keys(priorities)){ %><option value="<%= k %>" <%= k==="Medium"?"selected":"" %>><%= priorities[k] %></option><% } %></select></label>
+<label><%= tr("Rubrik") %><input name="title" maxlength="160" required></label><label><%= tr("Beskrivning") %><textarea name="description" maxlength="10000" required></textarea></label>
+<button><%= L("Skapa skyddat ärende","Create restricted case") %></button></form></details><% } %>
+<% for(const x of recent){ %><a class="panel row pad" href="/poc/cases/<%= x.id %>"><%= x.external %> · <%= num(x.id) %> · <%= x.title %></a><% } %>

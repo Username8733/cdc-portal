@@ -1,0 +1,19 @@
+<h1><%= internalHome?L("Intern verksamhet","Internal operations"):L("Kapacitetsplanering","Capacity") %> · <%= cid||"CDC" %></h1>
+<div class="stats"><% for(const [name,value,path] of [[L("Öppna uppgifter","Open tasks"),tasks.length,"#backlog"],[L("Blockerade åtgärder","Blocked actions"),blocked,"#blocked"],[L("Pass och jour","Shifts and duty"),new Set(shifts.map(x=>x.id)).size,"#staffing"],[L("Tid","Time"),(minutes/60).toFixed(1)+" h","#hours"]]){ %><a class="stat" href="<%= path %>"><span><%= name %></span><strong><%= value %></strong></a><% } %></div>
+<form class="line work-nav"><%- include("scope") %><input value="<%= slots[0] %>" name="start" type="date">
+<select name="days"><% for(const [n,v] of [[1,L("Dag","Day")],[7,L("Vecka","Week")],[31,L("Månad","Month")]]){ %><option value="<%= n %>" <%= n===days?"selected":"" %>><%= v %></option><% } %></select>
+<select name="team"><option value="">Team</option><% for(const t of [...teams,"RedTeam"]){ %><option <%= q.team===t?"selected":"" %>><%= t %></option><% } %></select>
+<input name="service" value="<%= q.service %>" placeholder="<%= L('Tjänst för tidrapport','Timesheet service') %>"><input name="person" value="<%= q.person %>" placeholder="<%= L('Person','Staff') %>"><input name="role" placeholder="Day, Primary…"><input name="q" placeholder="<%= L('Kompetens','Skill') %>">
+<button class="secondary"><%= L("Visa","View") %></button>
+<% if(manager||sdm){ %><button class="secondary" name="export" value="csv">CSV ↓</button><% } %>
+<a class="primary" href="/poc/registry/time?cid=<%= cid %>"><%= L("Registrera","Register") %> →</a></form>
+<%- include("staffing") %>
+<% if(manager||plan){ %><h2><%= L("Kapacitetsprognos","Capacity forecast") %></h2>
+<%- include("forecast") %>
+<h2><%= L("Kompetensmatris","Skills matrix") %></h2><% if(plan){ %><a href="/poc/registry/skill"><%= L("Alla områden och beroenden","All areas and dependencies") %> →</a><% } %><div class="work-grid"><% for(const [area,rows] of Object.entries(Object.groupBy(skills,x=>x.d.area))){ %><section class="panel pad"><h2><%= area %></h2><% for(const x of rows){ %><div><%= x.d.person %> · <%= x.d.level %></div><% } if(new Set(rows.map(x=>x.d.person)).size===1){ %>⚠ <%= L("Endast en specialist","Single specialist") %><% } %></section><% } %></div><% } %>
+<details class="panel pad" id="backlog"><summary><%= L("Öppna uppgifter","Open tasks") %> · <%= tasks.length %></summary>
+<% if(can("work")){for(const x of tasks){ %><a class="row pad" href="/poc/cases/<%= x.ticket %>#tasks"><%= num(x.ticket) %> · <%= x.team %> · <%= x.title %></a><% }}else{for(const x of backlog){ %><p><%= x.team %> · <%= x.n %></p><% }} %></details>
+<section class="panel pad" id="blocked"><h2><%= L("Blockerade åtgärder","Blocked actions") %> · <%= blockedActions.length %></h2>
+<% for(const x of blockedActions){ %><a class="row pad" href="/poc/cases/<%= x.ticket %>#decisions"><%= num(x.ticket) %> · <%= x.title %> · <%= x.d.team %></a><% } %></section>
+<h2 id="hours"><%= L("Leverans","Delivery") %> · <%= (minutes/60).toFixed(1) %> h</h2><% for(const x of selected){ %><div><%= x.cid||"CDC" %> · <%= x.d.day %> · <%= x.d.service %> · <%= x.d.minutes %> min</div><% } %>
+<div class="table-wrap"><table><thead><tr><th><%= tr("Kund") %></th><th><%= L("Tjänst eller funktion","Service or function") %></th><th><%= L("Godkänd tid","Approved") %></th><th><%= L("Varav debiterbar","Of which billable") %></th><th><%= L("Väntar","Pending") %></th></tr></thead><tbody><% for(const x of totals){ %><tr><td><%= x.cid||L("Intern","Internal") %></td><td><%= x.service %></td><% for(const n of [x.approved,x.billable,x.pending]){ %><td><%= (n/60).toFixed(1) %> h</td><% } %></tr><% } %></tbody></table></div>

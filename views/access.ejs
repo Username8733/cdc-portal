@@ -1,0 +1,6 @@
+<h1><%= L("Behörigheter","Permissions") %></h1>
+<form class="line"><select name="name"><% for(const n of subjects){ %><option <%= n===target?"selected":"" %>><%= n %></option><% } %></select><button class="secondary"><%= L("Visa","View") %></button></form>
+<form method="post" class="panel pad stack"><input type="hidden" name="name" value="<%= target %>"><h2><%= target %></h2>
+<div class="work-grid"><% for(const k of caps){ const v=grants.find(g=>g.capability===k)?.grantValue %><label><%= k %><select name="<%= k %>"><option value="inherit"><%= L("Ärv","Inherit") %></option><option value="1" <%= v===1?"selected":"" %>><%= L("Tillåt","Allow") %></option><option value="0" <%= v===0?"selected":"" %>><%= L("Neka","Deny") %></option></select></label><% } %></div>
+<% if(!target.startsWith("@")){ %><select name="mode"><option value="all"><%= L("Alla tillåtna kunder","All permitted customers") %></option><option value="limited" <%= limited?"selected":"" %>><%= L("Endast angivna kunder och uppdrag","Specified customers and assignments only") %></option></select>
+<label><%= L("En rad per kund eller uppdrag","One customer or assignment per line") %> · C01:* / C02:IRT<textarea name="scopeList"><%= scopes.map(x=>x.cid+":"+x.mission).join("\n") %></textarea></label><% } %><button class="primary"><%= tr("Spara") %></button></form>

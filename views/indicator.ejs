@@ -1,0 +1,27 @@
+<div class="section-heading"><div class="break"><span class="eyebrow"><%= o.type %> · <%= cid %></span><h1 id="indicatorText"><%= safeIndicator(o.value) %></h1><div class="line" id="copyActions">
+<button class="secondary" type="button" data-copy="safe"><%= L("Kopiera säkert","Copy defanged") %></button>
+<% if(o.value!==safeIndicator(o.value)){ %><details><summary><%= L("Visa originalvärde","Reveal original") %></summary>
+<code id="originalText"><%= o.value %></code><button class="secondary" type="button" data-copy="original"><%= L("Kopiera original","Copy original") %></button></details><% } %>
+<output role="status"></output></div></div>
+<a class="primary" href="/poc/graph?node=<%= key %>&cid=<%= cid %>"><%= L("Relationsgraf","Knowledge graph") %> →</a></div>
+<% if(has("correlate")){ %><a class="secondary" href="?cid=<%= cid %>&cross=yes"><%= L("Korrelera mellan kunder","Correlate across customers") %></a><% for(const x of other){ %><a class="secondary" href="/poc/cases/<%= x.ticket %>"><%= x.cid %> · <%= num(x.ticket) %></a><% }} %>
+<%- include("indicatorSummary") %>
+<div class="work-grid" data-tabpanel="observations" id="observations"><div class="stack">
+<% for(const x of items){ %><section class="panel pad stack" id="obs<%= x.id %>"><span class="eyebrow"><%= tr(x.kind) %> · <%= x.tlp %></span>
+<h2><a href="/poc/cases/<%= x.ticket %>"><%= num(x.ticket) %> · <%= x.title %></a></h2>
+<div class="line"><strong><%= tr(x.verdict) %></strong><span class="chip">Confidence · <%= x.confidence??"–" %></span><span class="chip"><%= x.visible?L("Kundsynlig","Shared"):L("Intern","Internal") %></span></div>
+<small><%= L("Källa","Source") %> · <%= staff?systemLabel(x.source):"Portal" %><br><%= L("Först / senast","First / last") %> · <%= date(x.first) %> / <%= date(x.last) %><br><%= L("Giltig till","Expires") %> · <%= date(x.expiry) %> <%= x.expiry&&x.expiry<Date.now()?L("Utgången","Expired"):"" %></small>
+<% if(can("ioc")){ %><details><summary><%= L("Ompröva och anteckna","Reassess and annotate") %></summary>
+<form class="stack" method="post" action="/poc/observe/<%= x.id %>"><input name="version" type="hidden" value="<%= x.revision %>">
+<select name="verdict"><% for(const v of [...verdicts,"Revoked","Conflicting"]){ %><option value="<%= v %>" <%= v===x.verdict?"selected":"" %>><%= tr(v) %></option><% } %></select>
+<label>Confidence<input type="number" required name="confidence" value="<%= x.confidence %>" min="0" max="100"></label>
+<label><%= L("Giltig till","Expires") %><input type="date" name="expiry" value="<%= x.expiry?new Date(x.expiry).toISOString().slice(0,10):'' %>"></label>
+<label><%= L("Källa","Source") %><input required name="source"></label><label><%= L("Analys","Analysis") %><textarea name="note" required></textarea></label>
+<button class="primary"><%= tr("Spara") %></button></form></details>
+<% for(const n of x.notes){ %><div class="row"><small><%= date(n.at) %> · <%= n.actor %> · <%= n.source %></small><%= n.verdict %> · <%= n.confidence %> · <%= n.note %></div><% } %>
+<% for(const n of x.sources){ %><div><b><%= n.provider %> · <%= date(n.at) %></b><small><%= n.body.summary %> · <%= date(n.expires) %></small><% for(const ref of n.body.sources||[]){ %><a rel="noopener noreferrer" target="_blank" href="<%= ref.url %>"><%= n.provider %> · <%= ref.id %> ↗</a><% } %></div><% } %>
+<% if(has("hunt")){ %><form method="post" action="/poc/enrich/<%= x.id %>" class="line"><button class="secondary" name="provider" value="MISP">+ MISP</button><button name="provider" value="OpenCTI" class="secondary">+ OpenCTI</button></form>
+<a class="secondary" href="/poc/registry/hunt?cid=<%= cid %>&ticket=<%= x.ticket %>&ioc=<%= x.id %>">+ Threat hunting</a><% }} %></section><% } %>
+</div><div class="stack"><section class="panel pad stack"><h2><%= L("Relaterade objekt","Related objects") %></h2>
+<% for(const n of new Map([...graph.nodes.filter(x=>x.id!==key),...related].map(n=>[n.id,n])).values()){ %><a href="<%= n.url %>"><%= n.id.startsWith("o:")?safeIndicator(n.label):n.label %> →</a><% } %></section><div id="followIndicator"><%- include("watch") %></div>
+<% if(can("ioc")){ %><%- include("relation") %><% } %></div></div>
