@@ -1,4 +1,4 @@
-import { covers } from "./enterprise/security.js";
+import { covers, person, visible } from "./enterprise/security.js";
 import {
   all,
   one,
@@ -58,7 +58,6 @@ export function recipients(t, user) {
   );
 }
 export function addRecipients(t, user, body, check, firstAlert = null) {
-  const valid = new Set(directory(user, t.cid).map((x) => x.name));
   const pending = new Map(),
     staff = internalUsers();
   let added = 0;
@@ -74,7 +73,15 @@ export function addRecipients(t, user, body, check, firstAlert = null) {
   ]) {
     for (const value of items) {
       if (kind === "group") check(teams.includes(value));
-      else if (kind !== "external") check(valid.has(value), 404);
+      else if (kind !== "external") {
+        const p = person(value);
+        check(
+          p &&
+            (p.cid === t.cid || (personal(user) && !p.cid)) &&
+            visible(p, t.id),
+          404,
+        );
+      }
       if (
         !run(
           "insert or ignore into recipients values(?,?,?,?)",
@@ -101,6 +108,7 @@ export function addRecipients(t, user, body, check, firstAlert = null) {
   }
   if (firstAlert === null) check(added > 0);
   for (const [name, reason] of pending) {
+    if (!visible(person(name), t.id)) continue;
     // Coalesce a simultaneous queue alert and direct notification on creation.
     if (
       firstAlert !== null &&

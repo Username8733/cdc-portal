@@ -321,7 +321,7 @@ test("CDC isolerad HTTPS", async (ctx) => {
         assert.ok(page.includes(value), value);
       const customerPage = await k.get("/customers/C01");
       assert.doesNotMatch(
-        customerPage.split("<main>")[1],
+        customerPage.split(/<main[^>]*>/)[1],
         /Kontoinnehavare|456|Ärendeprefix|Inaktiv|Uppdateringar/,
       );
       assert.match(customerPage, /Övningsledare/);
@@ -945,7 +945,11 @@ test("CDC isolerad HTTPS", async (ctx) => {
     async () => {
       const page = await member.get("/new");
       assert.doesNotMatch(page, /name="cid"|kund02|las01|value="admin"/);
-      assert.match(page, /las03/);
+      assert.doesNotMatch(page, /las03/);
+      const opts=JSON.parse(await member.get("/api/options?kind=recipient&term=las"));
+      assert.deepEqual(opts.rows.map(x=>x.value),["las03"]);
+      await member.get("/api/options?kind=recipient&term=las&cid=C02",404);
+      await member.get("/api/options?kind=staff&term=a",403);
       await member.get("/new/people?cid=C03", 403);
       await ccReader.get("/new", 403);
       await ccReader.post("/new/indicators", { text: "test" }, 403);

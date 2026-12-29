@@ -27,7 +27,7 @@ const grants = (u, cid) =>
   (cap(u, "manager") ||
     memberships(u).includes("Admin") ||
     get("select 1 from managers where cid=? and person=?", cid, u.name));
-function customers(u) {
+export function customers(u) {
   return query("select cid,name from customers order by cid").filter((c) =>
     grants(u, c.cid),
   );
@@ -97,6 +97,7 @@ function visibleMessages(u, archive = false) {
       id: x.id,
       kind: x.kind,
       ...JSON.parse(x.data),
+      version: x.version,
       ...receipt(x, u),
     }));
 }

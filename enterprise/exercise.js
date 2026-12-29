@@ -10,8 +10,40 @@ import { tick } from "./sla.js";
 import { publish } from "./comms.js";
 import { activity } from "./planning.js";
 import { local } from "./rota.js";
+// Deliberately empty grant sets. Membership adds no capabilities.
+function exerciseGroups() {
+  if (get("select 1 from access_groups limit 1")) return;
+  transaction(() => {
+    for (const [title, cid, names] of [
+      ["SOC · Analys", null, ["soc", "cdc"]],
+      ["Incidenthantering", null, ["irt", "cdc"]],
+      ["Hotinformation", null, ["ti", "cdc"]],
+      ["Kundleverans", null, ["sdm", "manager"]],
+      ["Resursplanering", null, ["planner", "manager"]],
+      ["Kund 01 · Kontakt", "C01", ["kund01", "las01"]],
+      ["Kund 02 · Läsare", "C02", ["las02"]],
+    ]) {
+      const id = exec(
+        "insert into access_groups(title,cid,permissions,version) values(?,?,'[]',1)",
+        title,
+        cid,
+      ).lastInsertRowid;
+      for (const name of names) {
+        const u = person(name);
+        if (
+          u?.active &&
+          u.cid === cid &&
+          u.role !== "Admin" &&
+          !JSON.parse(u.rules).admin
+        )
+          exec("insert into access_members values(?,?)", id, name);
+      }
+    }
+  });
+}
 export function exercise() {
-  if (get("select 1 from settings where key='isolated-exercise'")) return;
+  if (get("select 1 from settings where key='isolated-exercise'"))
+    return exerciseGroups();
   must(
     fs.existsSync(root + "/.new-enterprise-lab") &&
       get("select count(*) n from tickets").n === 80 &&
@@ -641,5 +673,6 @@ export function exercise() {
     JSON.stringify(credentials, null, 2),
     { mode: 0o600 },
   );
+  exerciseGroups();
   tick();
 }

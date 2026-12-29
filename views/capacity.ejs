@@ -1,13 +1,19 @@
 <h1><%= internalHome?L("Intern verksamhet","Internal operations"):L("Kapacitetsplanering","Capacity") %> · <%= cid||"CDC" %></h1>
-<div class="stats"><% for(const [name,value,path] of [[L("Öppna uppgifter","Open tasks"),tasks.length,"#backlog"],[L("Blockerade åtgärder","Blocked actions"),blocked,"#blocked"],[L("Pass och jour","Shifts and duty"),new Set(shifts.map(x=>x.id)).size,"#staffing"],[L("Tid","Time"),(minutes/60).toFixed(1)+" h","#hours"]]){ %><a class="stat" href="<%= path %>"><span><%= name %></span><strong><%= value %></strong></a><% } %></div>
-<form class="line work-nav"><%- include("scope") %><input value="<%= slots[0] %>" name="start" type="date">
+<div class="stats"><% let cardIndex=0;for(const [name,value,path] of [[L("Öppna uppgifter","Open tasks"),tasks.length,"#backlog"],[L("Blockerade åtgärder","Blocked actions"),blocked,"#blocked"],[L("Pass och jour","Shifts and duty"),new Set(shifts.map(x=>x.id)).size,"#staffing"],[L("Tid","Time"),(minutes/60).toFixed(1)+" h","#hours"]]){ %><a class="stat statWithIcon" href="<%= path %>"><i><%- include("icon",{icon:["check","alert","users","clock"][cardIndex++]}) %></i><span><%= name %></span><strong><%= value %></strong></a><% } %></div>
+<form class="line work-nav capacityBar"><%- include("scope") %><input value="<%= slots[0] %>" name="start" type="date">
 <select name="days"><% for(const [n,v] of [[1,L("Dag","Day")],[7,L("Vecka","Week")],[31,L("Månad","Month")]]){ %><option value="<%= n %>" <%= n===days?"selected":"" %>><%= v %></option><% } %></select>
 <select name="team"><option value="">Team</option><% for(const t of [...teams,"RedTeam"]){ %><option <%= q.team===t?"selected":"" %>><%= t %></option><% } %></select>
-<input name="service" value="<%= q.service %>" placeholder="<%= L('Tjänst för tidrapport','Timesheet service') %>"><input name="person" value="<%= q.person %>" placeholder="<%= L('Person','Staff') %>"><input name="role" placeholder="Day, Primary…"><input name="q" placeholder="<%= L('Kompetens','Skill') %>">
+<input name="service" value="<%= q.service %>" placeholder="<%= L('Tjänst för tidrapport','Timesheet service') %>"><input data-pick="staff" name="person" value="<%= q.person %>" placeholder="<%= L('Person','Staff') %>"><input name="role" placeholder="Day, Primary…"><input name="q" placeholder="<%= L('Kompetens','Skill') %>">
 <button class="secondary"><%= L("Visa","View") %></button>
 <% if(manager||sdm){ %><button class="secondary" name="export" value="csv">CSV ↓</button><% } %>
 <a class="primary" href="/poc/registry/time?cid=<%= cid %>"><%= L("Registrera","Register") %> →</a></form>
-<%- include("staffing") %>
+<% if(internalHome){ %><div class="staffBoard"><div><% } %><%- include("staffing") %>
+<% if(internalHome){ %></div><aside class="stack">
+<% if(summaryEnabled){ %><section class="panel pad"><h2><%= L("Bemanning","Staffing") %> · <%= slots[0] %></h2>
+<% const first=slotsByDate[0];if(first){ for(const [i,c] of first.counts.entries()){ %><div class="staffLoad"><span><%= L(["Dag","Kväll","Natt"],["Day","Evening","Night"])[i] %></span><progress max="<%= Math.max(1,c.required,c.n) %>" value="<%= c.n %>"></progress><b><%= c.n %> / <%= c.required %></b></div><% }} %></section><% } %>
+<section class="panel pad"><h2><%= L("Arbetsbelastning","Workload") %></h2>
+<% for(const [team,list] of Object.entries(Object.groupBy(tasks,x=>x.team||x.d?.team||L("Övrigt","Other")))){ %><a class="staffLoad" href="#backlog"><span><%= team %></span><progress max="<%= tasks.length||1 %>" value="<%= list.length %>"></progress><b><%= list.length %></b></a><% } %></section>
+<% if(nav.items.some(x=>x.path==="/communications")){ %><section class="panel pad stack"><h2><%= L("Kundkommunikation","Client communications") %></h2><a href="/poc/communications">Banner ›</a><a href="/poc/communications?tab=flash">Flash ›</a></section><% } %></aside></div><% } %>
 <% if(manager||plan){ %><h2><%= L("Kapacitetsprognos","Capacity forecast") %></h2>
 <%- include("forecast") %>
 <h2><%= L("Kompetensmatris","Skills matrix") %></h2><% if(plan){ %><a href="/poc/registry/skill"><%= L("Alla områden och beroenden","All areas and dependencies") %> →</a><% } %><div class="work-grid"><% for(const [area,rows] of Object.entries(Object.groupBy(skills,x=>x.d.area))){ %><section class="panel pad"><h2><%= area %></h2><% for(const x of rows){ %><div><%= x.d.person %> · <%= x.d.level %></div><% } if(new Set(rows.map(x=>x.d.person)).size===1){ %>⚠ <%= L("Endast en specialist","Single specialist") %><% } %></section><% } %></div><% } %>

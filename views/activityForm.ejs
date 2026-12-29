@@ -15,13 +15,13 @@
 <label><%= L("Antal tillfällen","Occurrences") %><input name="count" type="number" value="1" min="1" max="52"></label><% } %>
 <label><%= tr("Kund") %><select name="cid"><% if(!x?.cid){ %><option value=""><%= L("Intern","Internal") %></option><% } for(const c of targets.filter(t=>!x||t.cid===x.cid)){ %><option value="<%= c.cid %>" <%= scope===c.cid?"selected":"" %>><%= c.name %></option><% } %></select></label>
 <label><%= L("Tjänst","Service") %><select name="service"><option></option><% opt(serviceKeys,x?.service) %></select></label>
-<label><%= L("Ärendets interna nummer","Internal case number") %><input name="ticket" type="number" min="1" value="<%= x?.ticket %>" <%= x?"readonly":"" %>></label>
+<label><%= L("Ärendets interna nummer","Internal case number") %><input name="ticket" data-pick="case" value="<%= x?.ticket %>" <%= x?"readonly":"" %>></label>
 <label><%= L("Plats","Location") %><input name="location" value="<%= x?.location %>"></label>
 <label><%= L("Godkänd möteslänk","Approved meeting URL") %><input type="url" name="url" value="<%= x?.url %>"></label></div>
 <label><%= L("Mötesinformation som får delas","Shareable meeting information") %><textarea name="publicNote"><%= x?.publicNote %></textarea></label>
 <label><input type="checkbox" name="shared" value="yes" <%= x?.shared?"checked":"" %>> <%= L("Publicera bekräftat möte hos vald kund","Publish confirmed meeting for selected customer") %></label>
 <label><input type="checkbox" name="approve" value="yes"> <%= L("Jag har granskat alla uppgifter ovan för delning med kunden.","I reviewed all fields above for sharing with the customer.") %></label>
-<h3><%= L("Intern planering","Internal planning") %></h3><div class="fields"><label><%= L("Ansvarig","Owner") %><input required name="owner" value="<%= x?.owner||me %>"></label><label>Team<select name="team"><option></option><% opt([...teams,"RedTeam"],x?.team) %></select></label>
-<label><%= L("Projekt","Project") %><input name="project" value="<%= x?.project %>"></label><label><%= L("Deltagare, kommaseparerade konton","Attendees, comma-separated accounts") %><input name="attendees" value="<%= x?.attendees.join(', ') %>"></label></div>
+<h3><%= L("Intern planering","Internal planning") %></h3><div class="fields"><label><%= L("Ansvarig","Owner") %><input required data-pick="activity" name="owner" value="<%= x?.owner||me %>"></label><label>Team<select name="team"><option></option><% opt([...teams,"RedTeam"],x?.team) %></select></label>
+<label><%= L("Projekt","Project") %><input name="project" value="<%= x?.project %>"></label><label><%= L("Deltagare","Attendees") %><input data-pick="activity" data-multi="csv" name="attendees" value="<%= x?.attendees.join(', ') %>"></label></div>
 <label><%= L("Beskrivning","Description") %><textarea name="description"><%= x?.description %></textarea></label>
 <label><%= L("Uppgifter","Tasks") %><textarea name="tasks"><%= x?.tasks %></textarea></label><button><%= tr("Spara") %></button></form>

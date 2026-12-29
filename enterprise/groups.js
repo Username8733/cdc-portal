@@ -31,7 +31,18 @@ const typeMatches = (type, x) => !type || (type === "staff" ? !x.cid : !!x.cid);
 export function directory(r, users) {
   const f = r.query,
     groups = allGroups().filter((g) => !g.archived);
+  const logins = new Map(
+    query(
+      "select actor,max(at) at from ledger where action='login' and result='303' group by actor",
+    ).map((row) => [row.actor, row.at]),
+  );
   for (const u of users) {
+    Object.assign(
+      u,
+      get("select display,email,phone from people where name=?", u.name),
+    );
+    u.login = logins.get(u.name);
+
     u.teams = groups.filter(
       (g) => g.cid === u.cid && g.members.includes(u.name),
     );
@@ -44,13 +55,13 @@ export function directory(r, users) {
           )
         : ["*"];
   }
-  const sort = ["name", "cid", "role", "active"].includes(f.sort)
+  const sort = ["name", "cid", "role", "active", "login"].includes(f.sort)
     ? f.sort
     : "name";
   const found = users
     .filter(
       (u) =>
-        matches(f.find, u.name) &&
+        matches(f.find, [u.name, u.display, u.email].join(" ")) &&
         typeMatches(f.type, u) &&
         (!f.role || u.selected.includes(f.role)) &&
         (!f.gid || u.teams.some((g) => g.id === +f.gid)) &&
@@ -64,7 +75,8 @@ export function directory(r, users) {
           numeric: true,
         }),
     );
-  const pages = Math.max(1, Math.ceil(found.length / 25));
+  const size = [10, 20, 25, 50].includes(+f.size) ? +f.size : 10;
+  const pages = Math.max(1, Math.ceil(found.length / size));
   const page = Math.min(pages, Math.max(1, parseInt(f.p) || 1));
   const selected = users.find((u) => u.name === (f.selected || f.saved));
   const link = (opts) =>
@@ -77,7 +89,8 @@ export function directory(r, users) {
     link,
     selected,
     total: found.length,
-    rows: found.slice((page - 1) * 25, page * 25),
+    size,
+    rows: found.slice((page - 1) * size, page * size),
     matrix: selected ? matrix(selected) : [],
     history:
       selected && cap(r.u, "audit")
@@ -129,9 +142,28 @@ export function attachGroups(router, { view, go, can, field }) {
     can(r, "admin");
     const f = r.query,
       users = query(
-        "select name,cid,role,active,rules from users order by name",
+        "select name,cid,role,active,rules from users where name in (select name from access_members) order by name",
       ).map((u) => ({ ...u, selected: memberships(u) }));
+    for (const u of users) {
+      u.scope = u.cid
+        ? [u.cid]
+        : get("select 1 from limited where name=?", u.name)
+          ? query("select cid,mission from scopes where name=?", u.name).map(
+              (s) => s.cid + "/" + s.mission,
+            )
+          : ["*"];
+    }
     const all = allGroups();
+    for (const t of all) {
+      const members = users.filter(
+        (u) => t.members.includes(u.name) && u.cid === t.cid,
+      );
+      t.roles = [...new Set(members.flatMap((u) => u.selected))];
+      t.scope = t.cid
+        ? [t.cid]
+        : [...new Set(members.filter((u) => u.active).flatMap((u) => u.scope))];
+      if (t.scope.includes("*")) t.scope = ["*"];
+    }
     const groups = query("select * from groups");
     const g = all.find((g) => g.id === +f.id);
     if (f.id) must(g, 404);
@@ -151,6 +183,17 @@ export function attachGroups(router, { view, go, can, field }) {
       cid,
       users,
       groupRights,
+      roleCapability,
+      groupLink: (opts) =>
+        "?" +
+        new URLSearchParams({
+          ...f,
+          member: "",
+          id: "",
+          new: "",
+          tab: "",
+          ...opts,
+        }),
       editable: manage(r.u),
       selected,
       matrix: selected ? matrix(selected) : [],
@@ -186,7 +229,16 @@ export function attachGroups(router, { view, go, can, field }) {
     must(!prior.includes(r.u.name) && !names.includes(r.u.name), 403);
     for (const n of names) {
       const p = person(n);
-      must(p?.active && p.cid === cid && !allowed(p, "admin"), 403);
+      must(
+        p &&
+          p.cid === cid &&
+          (p.active
+            ? !allowed(p, "admin")
+            : prior.includes(n) &&
+              p.role !== "Admin" &&
+              !JSON.parse(p.rules).admin),
+        403,
+      );
     }
     const archive = +(b.archive === "yes");
     must(g || !archive);

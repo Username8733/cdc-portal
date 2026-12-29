@@ -9,6 +9,7 @@ export function must(ok, status = 400) {
   if (!ok) throw Object.assign(Error("Denied"), { status });
 }
 let db;
+export const iterate = (sql, ...args) => db.prepare(sql).iterate(...args);
 export const query = (sql, ...args) => db.prepare(sql).all(...args);
 export const get = (sql, ...args) => db.prepare(sql).get(...args);
 export const exec = (sql, ...args) => db.prepare(sql).run(...args);

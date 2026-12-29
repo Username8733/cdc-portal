@@ -43,7 +43,7 @@ const permitted = (u, x) =>
       x.cid === u.cid &&
       x.d.status === "Confirmed" &&
       (!x.ticket || !restricted(x.ticket))));
-const editScope = (u, cid) =>
+export const editScope = (u, cid) =>
   !u.cid &&
   read(u) &&
   covers(u, cid, "*") &&

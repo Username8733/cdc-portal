@@ -15,7 +15,7 @@
 <details <%= handovers.some(h=>!h.accepted)?"open":"" %>><summary><%= tr("Skiftöverlämning") %></summary>
 <% for(const h of handovers){ %><div class="row"><b><%= h.sender %> → <%= h.recipient %></b><p><%= h.body %></p><small><%= h.accepted?tr("Kvitterad ")+date(h.accepted):tr("Inväntar kvittens") %></small>
 <% if(h.recipient===me&&!h.accepted){ %><form method="post" action="<%= act %>/accept"><button class="primary" name="shift" value="<%= h.id %>"><%= tr("Ta över ärendet") %></button></form><% } %></div><% } %>
-<form method="post" action="<%= act %>/shift" class="stack"><label><%= tr("Nästa handläggare") %><select name="recipient" required><% for(const p of people.filter(x=>x.name!==me)){ %><option value="<%= p.name %>"><%= p.name %> · <%= memberships(p).join(" · ") %></option><% } %></select></label>
+<form method="post" action="<%= act %>/shift" class="stack"><label><%= tr("Nästa handläggare") %><input name="recipient" required data-pick="handover" data-ticket="<%= t.id %>" data-cid="<%= t.cid %>"></label>
 <label><%= tr("Återstående arbete") %><textarea name="body" required></textarea></label><button class="secondary"><%= tr("Begär överlämning") %></button></form></details>
 <small><%= tr("Skriv @användarnamn i en intern anteckning för att avisera en kollega.") %></small>
 <% }} %></section>
@@ -24,5 +24,5 @@
 <details><summary><%= tr("Registrera hotbedömning") %></summary><form method="post" action="<%= act %>/intel" class="stack">
 <label><%= tr("Kampanj") %><input required name="campaign"></label><label><%= tr("Hotaktör") %><input required name="actor"></label>
 <label>MITRE ATT&amp;CK<input list="tech" name="technique" value="<%= classification?.technique?.split(', ')[0]||'' %>" placeholder="T1071.004" pattern="T[0-9]{4}(\.[0-9]{3})?" required></label><datalist id="tech"><% for(const [k,v] of Object.entries(techniques)){ %><option value="<%= k %>"><%= v %></option><% } %></datalist>
-<label><%= tr("Delningsmärkning") %><select name="tlp"><% for(const v of tlps){ %><option <%= v===(classification?.tlp||"TLP:AMBER+STRICT")?"selected":"" %>><%= v %></option><% } %></select></label><small><%= tr("Endast internt. TLP:RED visas enbart för den som registrerat bedömningen.") %></small><% if(has("acl")){ %><label>RED · <%= L("Namngivna läsare","Named readers") %><input name="readers"></label><% } %><textarea name="summary" required placeholder="<%= tr("Underlag och bedömning") %>"></textarea>
+<label><%= tr("Delningsmärkning") %><select name="tlp"><% for(const v of tlps){ %><option <%= v===(classification?.tlp||"TLP:AMBER+STRICT")?"selected":"" %>><%= v %></option><% } %></select></label><small><%= tr("Endast internt. TLP:RED visas enbart för den som registrerat bedömningen.") %></small><% if(has("acl")){ %><label>RED · <%= L("Namngivna läsare","Named readers") %><input name="readers" data-pick="readers" data-multi="csv" data-ticket="<%= t.id %>" data-cid="<%= t.cid %>"></label><% } %><textarea name="summary" required placeholder="<%= tr("Underlag och bedömning") %>"></textarea>
 <button class="secondary"><%= tr("Spara bedömning") %></button></form></details></section><% } %>

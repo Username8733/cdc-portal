@@ -173,6 +173,14 @@ export function navigation(u, en = false) {
     i("capacity", "Kapacitetsplanering", "Capacity", "/capacity", r, "chart");
     const a = area("admin", "Administration", "Administration");
     a("admin", "Användare", "Users", "/admin", admin, "users");
+    a(
+      "baseRoles",
+      "Grundroller",
+      "Base roles",
+      "/admin/roles",
+      admin,
+      "shield",
+    );
     a("groups", "Grupper", "Groups", "/admin/groups", admin, "layers");
     a(
       "access",

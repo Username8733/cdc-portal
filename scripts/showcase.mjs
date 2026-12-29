@@ -83,7 +83,7 @@ assert.equal(
   count,
   fs
     .readdirSync("docs/portal2", { recursive: true })
-    .filter((x) => x.endsWith(".png")).length,
+    .filter((x) => /^(light|dark)\//.test(x) && x.endsWith(".png")).length,
 );
 const version = JSON.parse(fs.readFileSync("package.json")).version;
 const html = `<!doctype html><html lang="sv"><head><meta charset="utf-8">

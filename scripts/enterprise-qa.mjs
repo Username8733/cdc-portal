@@ -70,6 +70,9 @@ try {
       "/admin",
       "/admin?selected=cdc",
       "/admin/groups",
+      "/admin/groups?id=1&tab=permissions",
+      "/admin/groups?id=1&tab=members",
+      "/admin/roles",
       "/admin/groups?cid=C01&new=yes",
       "/communications",
       "/communications?tab=flash",
@@ -160,7 +163,7 @@ try {
     });
     for (const width of [1440, 390, 768]) {
       if (width === 768) await post("/account/language", { language: "en" });
-      await page.setViewportSize({ width, height: width === 390 ? 844 : 980 });
+      await page.setViewportSize({ width, height: width === 390 ? 844 : 900 });
       for (const path of paths) {
         const res = await page.goto(origin + "/poc" + path);
         if (res.status() !== 200) continue;
@@ -250,8 +253,15 @@ try {
               state: "attached",
             });
             const before = await page.locator("#nodes option").count();
-            await page.selectOption(
-              "#nodes",
+            const selectNode = async (id) => {
+              const field = page.locator("[data-field=nodes] [role=combobox]");
+              await field.fill(id);
+              await page
+                .locator('.pickItem[data-value="' + id + '"]:visible')
+                .tap();
+              assert.equal(await page.locator("#nodes").inputValue(), id);
+            };
+            await selectNode(
               await page
                 .locator('#nodes option[value^="i:"]')
                 .first()
@@ -263,12 +273,12 @@ try {
               );
               const selected = await page.locator("#nodes").inputValue();
               assert.equal(await expiry.isChecked(), false);
-              await page.selectOption("#nodes", subscription.node);
+              await selectNode(subscription.node);
               assert.ok(await expiry.isChecked());
               assert.ok(
                 await page.locator('#nodeWatch [name="digest"]').isChecked(),
               );
-              await page.selectOption("#nodes", selected);
+              await selectNode(selected);
               assert.equal(await expiry.isChecked(), false);
             }
             await page.tap("#expand");
@@ -308,7 +318,9 @@ try {
         if (path === "/") {
           await page.locator(".extendedFilters summary").click();
           const sizes = await page
-            .locator(".overviewFilters select")
+            .locator(
+              ".overviewFilters select:visible, .overviewFilters .picker",
+            )
             .evaluateAll((els) => els.map((e) => e.clientWidth));
           if (sizes.some((n) => n < 128))
             errors.push([user, width, "narrow filters", sizes]);
@@ -321,6 +333,34 @@ try {
           await page.locator(".extendedFilters summary").click();
           await page.evaluate(() => window.scrollTo(0, 0));
           await page.waitForTimeout(300);
+        }
+        if (path === "/admin") {
+          await page.locator(".directoryTable .dots").first().click();
+          await page.waitForSelector(".rowMenu:popover-open");
+          await page.keyboard.press("Escape");
+        }
+        if (path === "/admin?selected=cdc") {
+          await page.locator("input[form=bulk][value=cdc]").check();
+          await page.locator("input[form=bulk][value=irt]").check();
+          assert.equal(await page.locator("#bulk output").innerText(), "2");
+          await page.evaluate(() => window.scrollTo(0, 0));
+          assert.ok(await page.locator(".inspector").isVisible());
+        }
+        if (path.includes("tab=permissions")) {
+          await page.locator("[data-tab=members]").click();
+          assert.ok(await page.locator("#members").isVisible());
+          await page.locator("[data-tab=permissions]").click();
+          await page
+            .locator("#permissions [name=permission][value=edit]")
+            .check();
+          assert.equal(
+            await page.locator("#permissions .directGrant:visible").count(),
+            1,
+          );
+          await page
+            .locator("#permissions [name=permission][value=edit]")
+            .uncheck();
+          await page.locator(".inspector").evaluate((e) => (e.scrollTop = 0));
         }
         const overflow = await page.evaluate(
           () => document.documentElement.scrollWidth - innerWidth,
@@ -348,6 +388,7 @@ try {
                     : "");
         if (
           width === 1440 ||
+          width === 768 ||
           width === 390 ||
           [
             "graph",

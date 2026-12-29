@@ -19,14 +19,15 @@
 <h2><%= current?L("Uppdatera","Update"):L("Ny post","New entry") %></h2>
 <input type="hidden" name="cid" value="<%= cid %>"><input type="hidden" name="id" value="<%= current?.id %>"><input type="hidden" name="version" value="<%= current?.version %>">
 <label><%= tr("Rubrik") %><input name="title" maxlength="160" required value="<%= current?.title %>"></label>
-<label><%= tr("Ansvarig") %><input name="owner" list="accounts" value="<%= current?.owner||me %>"></label>
-<label><%= tr("Ärende") %> · ID<input name="ticket" type="number" value="<%= caseId %>"></label>
-<datalist id="accounts"><% for(const u of staffList){ %><option value="<%= u.name %>"></option><% } %></datalist>
+<label><%= tr("Ansvarig") %><input name="owner" data-pick="registry" data-model="<%= m.kind %>" value="<%= current?.owner||me %>"></label>
+<label><%= tr("Ärende") %> · ID<input name="ticket" data-pick="case" value="<%= caseId %>"></label>
+
 <% for(const f of m.fields){let v=d[f.key]||(f.key==="ioc"?suggest:""),type=f.type; %>
 <label><%= L(f.sv,f.en) %><%= f.required?" *":"" %>
 <% if(type==="area"){ %><textarea name="<%= f.key %>" <%= f.required?"required":"" %>><%= v %></textarea>
-<% }else if(type.includes(",")||type.startsWith("@")){ %><select name="<%= f.key %>" <%= f.required?"required":"" %>><option value="">–</option>
-<% for(const opt of type.includes(",")?type.split(",").map(x=>({id:x,title:x})):records(type.slice(1))){ %><option value="<%= opt.id %>" <%= String(opt.id)===v?"selected":"" %>><%= type.startsWith("@")?opt.title:optionLabel(opt.title) %></option><% } %></select>
-<% }else{ %><input name="<%= f.key %>" type="<%= type==="datetime"?"datetime-local":type==="user"||type==="zone"?"text":type %>" <%= f.required?"required":"" %> list="<%= type==="user"?"accounts":"na" %>" value="<%= v %>"><% } %></label><% } %>
+<% }else if(type.startsWith("@")||type==="user"||f.key==="ioc"){const match=type.startsWith("@")&&records(type.slice(1)).find(x=>String(x.id)===String(v)); %><input name="<%= f.key %>" data-pick="<%= type==="user"?"registry":f.key==="ioc"?"ioc":"record" %>" data-model="<%= m.kind %>" data-label="<%= match?.title||"" %>" value="<%= v %>" <%= f.required?"required":"" %>>
+<% }else if(type.includes(",")){ %><select name="<%= f.key %>" <%= f.required?"required":"" %>><option value="">–</option>
+<% for(const opt of type.split(",")){ %><option value="<%= opt %>" <%= opt===v?"selected":"" %>><%= optionLabel(opt) %></option><% } %></select>
+<% }else{ %><input name="<%= f.key %>" type="<%= type==="datetime"?"datetime-local":type==="zone"?"text":type %>" <%= f.required?"required":"" %> value="<%= v %>"><% } %></label><% } %>
 <% if(m.share){ %><label><input type="checkbox" name="publish" value="yes" <%= current?.published?"checked":"" %>><%= L("Publicera för kunden","Publish to customer") %></label><% } %><button class="primary"><%= tr("Spara") %></button>
 <% for(const x of history){ %><details><summary>v<%= x.version %> · <%= x.author %> · <%= stamp(x.at) %></summary><p><%= x.title %> · <%= x.data %></p></details><% } %></form><% } %></div>

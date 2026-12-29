@@ -1,113 +1,17 @@
-import fs from "node:fs";
-import { DatabaseSync } from "node:sqlite";
-import { randomUUID } from "node:crypto";
-import { chromium } from "playwright";
 import assert from "node:assert/strict";
-const root = process.env.STATE;
-const db = new DatabaseSync(root + "/cdc.sqlite", { readOnly: true });
-assert(
-  db.prepare("select * from settings where key='isolated-exercise'").get(),
-);
-const credentials = JSON.parse(fs.readFileSync(root + "/konton.json"));
-const origin = "https://127.0.0.1:" + Number(process.env.PORT),
-  base = origin + "/poc";
-assert.equal(process.env.NODE_EXTRA_CA_CERTS, root + "/web-localhost.crt");
-const tag = randomUUID().slice(0, 8);
-const browser = await chromium.launch();
-const errors = [];
-async function open(page, path) {
-  const response = await page.goto(base + path);
-  assert.equal(response.status(), 200, path);
-  await page.evaluate(() => document.fonts.ready);
-  assert.ok(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= innerWidth + 1,
-    ),
-    path + " page width",
-  );
-}
-async function submit(form, button = "button:visible") {
-  const page = form.page();
-  const [response] = await Promise.all([
-    page.waitForResponse(
-      (r) =>
-        r.request().method() === "POST" && r.request().isNavigationRequest(),
-    ),
-    form.locator(button).last().click(),
-  ]);
-  assert.equal(
-    response.status(),
-    200,
-    new URL(response.url()).pathname + " status " + response.status(),
-  );
-  await page.waitForLoadState("domcontentloaded");
-  const next = response.headers()["x-qa-next"];
-  if (next) {
-    assert.match(next, /^\/poc\/(?!poc\/)/);
-    // A redirect to a fragment of the POST URL needs a new document,
-    // otherwise a browser reload could repeat the form submission.
-    await page.goto("about:blank");
-    await open(page, next.slice(4));
-  }
-}
-async function login(account, width = 1440) {
-  const page = await browser.newPage({
-    viewport: { width, height: 900 },
-    hasTouch: true,
-    serviceWorkers: "block",
-  });
-  page.setDefaultTimeout(7500);
-  page.on("pageerror", (e) => errors.push(e.name));
-  // Delegate local test certificate validation to Node. Keep browser cookies,
-  // request headers and CSP. Playwright skips route interception on redirect
-  // targets. Follow validated 303 paths as a fresh browser navigation.
-  await page.route("**/*", async (route) => {
-    const req = route.request(),
-      url = new URL(req.url());
-    if (
-      url.origin !== origin ||
-      !url.pathname.startsWith("/poc/") ||
-      !["GET", "POST"].includes(req.method())
-    )
-      return route.abort();
-    const h = await req.allHeaders();
-    const headers = {};
-    for (const k of ["content-type", "cookie", "origin", "accept"])
-      if (h[k]) headers[k] = h[k];
-    const r = await fetch(url, {
-      headers,
-      method: req.method(),
-      redirect: "manual",
-      body: req.postDataBuffer() || undefined,
-    });
-    const out = Object.fromEntries(r.headers);
-    for (const key of [
-      "content-length",
-      "content-encoding",
-      "transfer-encoding",
-      "connection",
-    ])
-      delete out[key];
-    if (r.status === 303 && req.isNavigationRequest()) {
-      assert.match(out.location, /^\/poc\//);
-      out["x-qa-next"] = out.location;
-      delete out.location;
-      await r.arrayBuffer();
-      return route.fulfill({ status: 200, headers: out, body: "" });
-    }
-    await route.fulfill({
-      status: r.status,
-      headers: out,
-      body: Buffer.from(await r.arrayBuffer()),
-    });
-  });
-  await open(page, "/");
-  await page.locator("#username").fill(account);
-  await page.locator("#password").fill(credentials[account]);
-  await submit(page.locator("#login-form"));
-  await page.locator("main").waitFor({ timeout: 1500 });
-  return page;
-}
+import {
+  browser,
+  db,
+  origin,
+  base,
+  tag,
+  errors,
+  open,
+  submit,
+  login,
+  choose,
+} from "./browser-session.mjs";
+
 try {
   const user = await login("kund01", 390);
   const soc = await login("soc");
@@ -120,7 +24,7 @@ try {
     (await form.locator("[name=team] option").allTextContents()).sort(),
     ["IRT", "Pentest", "SDM", "SOC", "TI"],
   );
-  await form.locator("[name=team]").selectOption("SOC");
+  await choose(form, "team", "SOC");
   await form.locator("[name=title]").fill(title);
   await form
     .locator("[name=description]")
@@ -232,7 +136,7 @@ try {
     .locator("[name=body]")
     .fill("Gruppen bekräftar mottagandet innan övningen börjar.");
   await draft.locator("[name=status]").selectOption("published");
-  await draft.locator("[name=cid][value=C01]").check();
+  await choose(draft, "cid", "C01");
   await submit(draft);
   const confirm = admin.locator('form[action$="/confirm"]');
   assert.match(await confirm.innerText(), /C01/);
@@ -253,16 +157,17 @@ try {
   await open(reader, msg);
   assert.equal(await reader.locator('form[action$="/ack"]').count(), 0);
   await open(admin, "/admin/groups?cid=C01&new=yes");
-  const group = admin
-    .locator("form")
-    .filter({ has: admin.locator("[name=member]") });
+  const group = admin.locator(".groupEdit");
   await group.locator("[name=title]").fill("Kvittensansvariga " + tag);
   assert.equal(await group.locator("[name=member][value=kund02]").count(), 0);
-  await group.locator("[name=member][value=las01]").check();
+  await group.locator("[data-tab=members]").click();
+  await choose(group, "member", "las01");
+  await group.locator("[data-tab=permissions]").click();
   await group.locator("[name=permission][value=ackFlash]").check();
-  await submit(group);
+  await submit(group, ".saveBar button");
   await open(reader, msg);
   assert.equal(await reader.locator('form[action$="/ack"]').count(), 1);
+  await group.locator("#overview details summary").click();
   await submit(group, "button[name=archive]");
   await open(reader, msg);
   assert.equal(await reader.locator('form[action$="/ack"]').count(), 0);
@@ -306,10 +211,10 @@ try {
   await open(manager, "/calendar?new=1");
   const plan = manager.locator('form[action="/poc/calendar"]');
   await plan.locator("[name=title]").fill("Kundgenomgång " + tag);
-  await plan.locator("[name=cid]").selectOption("C01");
+  await choose(plan, "cid", "C01");
   await plan.locator("[name=status]").selectOption("Confirmed");
   await plan.locator("[name=type]").selectOption("Service review");
-  await plan.locator("[name=team]").selectOption("SDM");
+  await choose(plan, "team", "SDM");
   await plan.locator("[name=publicNote]").fill("Offentlig mötespunkt " + tag);
   await plan.locator("[name=description]").fill("Privat mötespunkt " + tag);
   await plan.locator("[name=shared]").check();
@@ -350,7 +255,7 @@ try {
       await parent.locator(":scope > summary").click();
   }
   await reveal(handover);
-  await handover.locator("[name=recipient]").selectOption("irt");
+  await choose(handover, "recipient", "irt");
   await handover.locator("[name=body]").fill("Granska kompletteringen " + tag);
   await submit(handover);
   await open(irt, path);
@@ -444,7 +349,7 @@ try {
     const filter = page.locator("#filters");
     const search = filter.locator("input[name=search]");
     await search.fill("empty-" + tag);
-    await filter.locator("button").tap();
+    await filter.locator("button.primary").tap();
     await page.waitForFunction(() =>
       /Inga synliga|No visible/.test(
         document.querySelector("#graphState")?.textContent,
@@ -453,7 +358,7 @@ try {
     assert.equal(await page.locator("#visibleEdges a").count(), 0);
     assert.equal(await page.locator("#nodes option").count(), 1);
     await search.fill("");
-    await filter.locator("button").tap();
+    await filter.locator("button.primary").tap();
     await page.waitForSelector(loaded, { state: "attached" });
     assert.ok((await page.locator("#visibleEdges a").count()) > 0);
     await page.tap("#fold");

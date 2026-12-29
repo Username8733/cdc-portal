@@ -1,10 +1,2 @@
-<fieldset class="people-picker">
-<legend><%= tr("Personer") %></legend>
-<div data-people="person" class="check-list">
-<% for(const u of directory.filter(x=>!existing.some(y=>y.kind==="person"&&y.value===x.name))){ %>
-<label><input type="checkbox" name="person" value="<%= u.name %>"><%= u.display?u.display+" · "+u.name:u.name %></label>
-<% } %></div></fieldset>
-<fieldset class="people-picker"><legend><%= tr("Grupper") %></legend><div class="check-list">
-<% for(const team of teams.filter(x=>!existing.some(y=>y.kind==="group"&&y.value===x))){ %>
-<label><input type="checkbox" name="group" value="<%= team %>"><%= team %></label>
-<% } %></div></fieldset>
+<label><%= tr("Personer") %><input name="person" data-pick="recipient" data-multi="repeat" data-skip="<%= existing.filter(x=>x.kind==='person').map(x=>x.value).join(',') %>" <% if(typeof t!=="undefined"){ %>data-ticket="<%= t.id %>" data-cid="<%= t.cid %>"<% } %>></label>
+<label><%= tr("Grupper") %><select name="group" multiple data-pick="local"><% for(const team of teams.filter(x=>!existing.some(y=>y.kind==="group"&&y.value===x))){ %><option><%= team %></option><% } %></select></label>

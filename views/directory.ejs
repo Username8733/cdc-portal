@@ -1,8 +1,26 @@
-<% const opts=(k,label,options)=>{ %><label><%= label %><select name="<%= k %>"><option value=""><%= L("Alla","All") %></option><% for(const [v,t] of options){ %><option value="<%= v %>" <%= f[k]===String(v)?"selected":"" %>><%= t %></option><% } %></select></label><% } %>
-<form class="panel pad fields"><label><%= tr("Sök") %><input name="find" value="<%= f.find %>"></label>
-<% opts("type",L("Typ","Type"),[["staff",L("Intern","Staff")],["customer",tr("Kund")]]);opts("role",L("Roll","Role"),Object.keys(roles).map(r=>[r,tr(r)]));opts("gid",L("Grupp","Group"),groups.map(g=>[g.id,g.title]));opts("status","Status",[["1",tr("Aktiv")],["0",L("Inaktiv","Inactive")]]) %>
-<label><%= L("Kund eller uppdrag","Customer or assignment") %><input name="scope" value="<%= f.scope %>"></label><button><%= L("Filtrera","Filter") %></button></form>
-<section class="panel"><div class="table-wrap"><table><thead><tr><% for(const [k,t] of [["name",L("Användare","User")],["role",L("Roller","Roles")],["cid",L("Omfattning","Scope")],["active","Status"]]){ %>
-<th><a href="<%= link({sort:k,desc:f.sort===k&&!f.desc?"1":"",p:1}) %>"><%= t %> ↕</a></th><% } %><th><%= tr("Grupper") %></th></tr></thead>
-<tbody><% for(const u of rows){ %><tr><td><a href="<%= link({selected:u.name}) %>#person-<%= u.name %>"><b><%= u.name %></b></a></td><td><%= u.selected.map(tr).join(" · ") %></td><td><%= u.scopes.join(", ")||"—" %></td><td><%= u.active?tr("Aktiv"):L("Inaktiv","Inactive") %></td><td><% for(const t of u.teams){ %><a href="/poc/admin/groups?id=<%= t.id %>"><%= t.title %></a> <% } %></td></tr><% } %></tbody></table></div>
-<nav class="line pad"><b><%= total %> · <%= L("Sida","Page") %> <%= page %> / <%= pages %></b><% if(page>1){ %><a href="<%= link({p:page-1}) %>">‹ <%= L("Föregående","Previous") %></a><% }if(page<pages){ %><a href="<%= link({p:page+1}) %>"><%= L("Nästa","Next") %> ›</a><% } %></nav></section>
+<% const opts=(k,label,options)=>{ %><select name="<%= k %>" aria-label="<%= label %>"><option value=""><%= label %></option><% for(const [v,t] of options){ %><option value="<%= v %>" <%= f[k]===String(v)?"selected":"" %>><%= t %></option><% } %></select><% }, bulk=role==="Admin"&&has("scope"), mark=(value,tone)=>include("mark",{value,tone}); %>
+<form class="filterBar" id="userFilter">
+<label class="finder"><%- include("icon",{icon:"search"}) %><input type="search" name="find" placeholder="<%= L("Sök användare","Find user") %>" aria-label="<%= tr("Sök") %>" value="<%= f.find %>"></label>
+<% opts("role",L("Alla roller","All roles"),Object.keys(roles).map(r=>[r,tr(r)]));opts("gid",L("Alla grupper","All groups"),groups.map(g=>[g.id,g.title]));opts("type",L("Intern / Kund","Staff / Client"),[["staff",L("Intern","Staff")],["customer",tr("Kund")]]);opts("status",L("Alla statusar","All statuses"),[["1",tr("Aktiv")],["0",L("Inaktiv","Inactive")]]) %>
+<input name="scope" list="orgScope" placeholder="<%= L("Kund / uppdrag","Client / scope") %>" aria-label="<%= L("Kund eller uppdrag","Client or assignment") %>" value="<%= f.scope %>"><datalist id="orgScope"><% for(const c of customers){ %><option value="<%= c.cid %>"><%= c.name %></option><% } %></datalist>
+<button class="secondary"><%= L("Visa","Apply") %></button></form>
+<% if(changed){ %><p role="status" class="feedback"><%= L("Kontostatus uppdaterad.","Account status updated.") %></p><% } %>
+<form id="bulk" method="post" action="/poc/admin/status" class="bulkBar" hidden><strong aria-live="polite"><output>0</output> <%= L("valda","selected") %></strong>
+<% if(bulk){ %><button name="state" value="0"><%= L("Inaktivera","Disable") %></button><button name="state" value="1"><%= L("Aktivera","Enable") %></button><small><%= L("Granska före ändring","Review before applying") %></small><% } %>
+<button type="reset"><%= tr("Rensa") %></button></form>
+<div class="panel table-wrap directoryTable userTable"><table><thead><tr>
+<% if(bulk){ %><th><input type="checkbox" id="pickAll" aria-label="<%= L("Markera sidan","Select page") %>"></th><% } %>
+<% for(const [k,t] of [["name",L("Användare","User")],["cid",L("Typ","Type")],["role",L("Roller","Roles")],["",tr("Grupper")],["active","Status"],["login",L("Senast inloggad","Last login")]]){ %>
+<th><% if(k){ %><a href="<%= link({sort:k,desc:f.sort===k&&!f.desc?"1":"",p:1}) %>"><%= t %> <%= (f.sort||"name")===k?f.desc?"↓":"↑":"↕" %></a><% }else{ %><%= t %><% } %></th><% } %><th></th></tr></thead>
+<tbody><% for(const u of rows){const open=link({selected:u.name}),active=selected?.name===u.name; %><tr class="<%= active?'picked':'' %>">
+<% if(bulk){ %><td><input form="bulk" aria-label="<%= u.name %>" type="checkbox" name="account" value="<%= u.name %>" data-active="<%= u.active %>" <%= u.name===me||u.role==="Admin"||JSON.parse(u.rules).admin?"disabled":"" %>></td><% } %>
+<td class="userIdentity"><a class="rowOpen" href="<%= open %>"><%- include("personBadge",{u}) %></a></td>
+<td><%- mark(u.cid?tr("Kund"):L("Intern","Staff"),u.cid?"Kund":"SOC") %><small><%= u.cid||"" %></small></td>
+<td><div class="tokens"><% for(const n of u.selected){ %><%- mark(tr(n),n) %><% } %></div></td>
+<td><div class="tokens"><% for(const t of u.teams){ %><a href="/poc/admin/groups?id=<%= t.id %>"><%- mark(t.title,"group"+t.id%5) %></a><% } %><%= u.teams.length?"":"—" %></div></td>
+<td><%- mark(u.active?tr("Aktiv"):L("Inaktiv","Inactive"),u.active?"active":"off") %></td><td class="lastLogin" data-label="<%= L('Senast inloggad','Last login') %>"><%= u.login?date(u.login):"—" %></td>
+<td><button class="dots" type="button" aria-label="<%= L("Åtgärder","Actions") %> · <%= u.name %>" popovertarget="act<%= u.name %>">•••</button><div class="rowMenu" popover id="act<%= u.name %>"><strong><%= u.name %></strong><a href="<%= open %>"><%= L("Kontouppgifter","Account details") %></a><a href="<%= open %>#effective"><%= tr("Behörigheter") %></a><% if(has("scope")){ %><a href="/poc/access?name=<%= encodeURIComponent(u.name) %>"><%= L("Hantera omfattning","Manage scope") %></a><% } %></div></td></tr><% } %></tbody></table>
+<% if(!rows.length){ %><p class="pad"><%= L("Inga användare matchar urvalet.","No users match.") %> <a href="/poc/admin"><%= tr("Rensa") %></a></p><% } %></div>
+<nav class="pager"><span><%= total?1+(page-1)*size:0 %>–<%= Math.min(total,page*size) %> <%= L("av","of") %> <%= total %></span>
+<% if(page>1){ %><a href="<%= link({p:page-1}) %>">‹ <%= tr("Föregående") %></a><% } %><b><%= page %> / <%= pages %></b><% if(page<pages){ %><a href="<%= link({p:page+1}) %>"><%= tr("Nästa") %> ›</a><% } %>
+<label><%= L("Rader","Rows") %> <select id="pageSize" name="size" form="userFilter"><% for(const v of [10,20,25,50]){ %><option <%= size===v?"selected":"" %> data-url="<%= link({size:v,p:1}) %>" value="<%= v %>" data-size="<%= v %>"><%= v %></option><% } %></select></label></nav>

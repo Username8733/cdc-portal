@@ -1,0 +1,2 @@
+<div class="identity"><span class="portrait" data-tone="<%= u.role %>" aria-hidden="true"><%= (u.display||u.name).split(/[ ._-]/).length>1?(u.display||u.name).split(/[ ._-]/).map(s=>s[0]).join("").slice(0,2).toUpperCase():u.name.slice(0,2).toUpperCase() %></span>
+<div><b><%= u.display||u.name %></b><% if(u.display||u.email){ %><small><%= u.email||u.name %></small><% } %></div></div>

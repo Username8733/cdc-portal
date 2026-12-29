@@ -23,7 +23,7 @@
 <% for(const n of ["start","end"]){ %><label><%= n==="start"?L("Start","Start"):L("Slut","End") %><input required type="datetime-local" name="<%= n %>" value="<%= local(edit?.[n]||now+(n==="end"?86400000:0)) %>"></label><% } %></div>
 <fieldset id="audience"><legend><%= L("Målgrupp","Audience") %> · <output></output></legend>
 <% if(globalOK&&(!edit||edit.global)){ %><label><input name="global" type="checkbox" value="yes" <%= edit?.global?"checked":"" %>> <%= L("Alla kunder, inklusive nya under visningstiden","All customers, including new ones during publication") %></label><% } %>
-<input type="search" aria-label="<%= tr('Sök') %>" placeholder="<%= L("Sök kund","Find customer") %>"><div class="audience"><% for(const x of targets){ %><label><input type="checkbox" name="cid" value="<%= x.cid %>" <%= edit?.ids.includes(x.cid)?"checked":"" %>> <%= x.cid %> · <%= x.name %></label><% } %></div></fieldset>
+<label><%= L("Sök kund","Find customer") %><input name="cid" data-pick="audience" data-multi="repeat" data-total="<%= targets.length %>" value="<%= edit?.ids?.join(',') %>"></label></fieldset>
 <label><input type="checkbox" name="email" value="yes" <%= edit?.email?"checked":"" %>> <%= L("Köa även en kort portallänk till godkända e-postkontakter vid publicering","Queue a short portal link for approved email contacts upon publication") %></label>
 <select aria-label="Status" name="status"><option value="draft"><%= L("Utkast","Draft") %></option><option value="published"><%= L("Publicera vid start","Publish at start") %></option></select>
 <button><%= L("Förhandsgranska","Preview") %></button></form>

@@ -479,7 +479,10 @@ export function features(
           check(
             internalUsers().some(
               (u) =>
-                u.name === recipient && u.name !== author && allowed(u, "work"),
+                u.name === recipient &&
+                u.name !== author &&
+                allowed(u, "work") &&
+                visible(u, id),
             ),
           );
           run(

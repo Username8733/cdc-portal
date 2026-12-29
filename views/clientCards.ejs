@@ -1,0 +1,10 @@
+<% for(const n of news.filter(n=>n.kind==="flash")){ %>
+<section class="panel pad stack flashCard"><div class="line"><strong>ϟ <%= L("Flash-meddelande","Flash message") %></strong><%- include("mark",{value:n.ack?L("Kvitterat","Acknowledged"):n.reminded>n.seen?L("Påminnelse","Reminder"):n.seen?L("Läst","Read"):L("Oläst","Unread"),tone:"TI"}) %></div>
+<b><%= n.title %></b><p><%= n.summary||n.body.slice(0,200) %></p>
+<div class="line"><a class="secondary" href="/poc/messages/<%= n.id %>"><%= L("Läs mer","Read more") %> ›</a>
+<% if(!n.ack&&has("ackFlash")){ if(n.seen){ %><form method="post" action="/poc/messages/<%= n.id %>/ack"><input type="hidden" name="version" value="<%= n.version %>"><button class="primary"><%= L("Kvittera läsning","Acknowledge") %></button></form><% }else{ %><a class="primary" href="/poc/messages/<%= n.id %>#receipt"><%= L("Läs och kvittera","Read and acknowledge") %></a><% }} %></div></section><% } %>
+<%- include("serviceCard") %>
+<% if(can("read")){ %><section class="panel pad stack"><h2><%= L("Din SDM","Your SDM") %></h2>
+<div class="identity"><span class="portrait" data-tone="SDM"><%= (customers[0].manager||"—").slice(0,2).toUpperCase() %></span><b><%= customers[0].manager||L("Ej tilldelad","Unassigned") %></b></div><a href="/poc/meetings/<%= customers[0].cid %>"><%= L("Möten och journal","Meetings and minutes") %> ›</a></section>
+<section class="panel pad stack"><h2><a href="/poc/reports"><%= tr("Rapporter") %> ›</a></h2>
+<% for(const p of publications){ %><a href="/poc/registry/<%= p.kind %>?cid=<%= p.cid %>&amp;id=<%= p.id %>"><%= p.title %> · <%= date(p.at) %></a><% } if(!publications.length){ %><small><%= L("Inga publicerade underlag.","No publications.") %></small><% } %></section><% } %>

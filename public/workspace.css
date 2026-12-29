@@ -1,0 +1,1516 @@
+:root {
+  --pad: 16px;
+  --gap: 14px;
+  --row: 10px;
+  --head: 60px;
+  --rail: 212px;
+}
+[data-tone="SOC"],
+[data-tone="group0"] {
+  --tag: #dbeafe;
+  --fg: #004182;
+}
+[data-tone="IRT"],
+[data-tone="group1"] {
+  --tag: #ccfbf1;
+  --fg: #115e59;
+}
+[data-tone="TI"],
+[data-tone="group2"] {
+  --tag: #cffafe;
+  --fg: #155e75;
+}
+[data-tone="SDM"],
+[data-tone="group3"] {
+  --tag: #ede9fe;
+  --fg: #5b21b6;
+}
+[data-tone="Manager"],
+[data-tone="group4"] {
+  --tag: #f3e8ff;
+  --fg: #7e22ce;
+}
+[data-tone="Admin"] {
+  --tag: #e0e7ff;
+  --fg: #3730a3;
+}
+[data-tone="Pentest"] {
+  --tag: #ffedd5;
+  --fg: #9a3412;
+}
+[data-tone="Kund"] {
+  --tag: #dcfce7;
+  --fg: #166534;
+}
+[data-tone="Kundläsare"] {
+  --tag: #f1f5f9;
+  --fg: #475569;
+}
+.token,
+.portrait {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 5px;
+  background: var(--tag, var(--hover));
+  color: var(--fg, var(--muted));
+  font-size: 12px;
+  line-height: 1.35;
+  font-weight: 625;
+  padding: 3px 7px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+[data-mode="dark"] :is(.token, .portrait)[data-tone] {
+  background: color-mix(in srgb, var(--fg, var(--muted)) 44%, var(--surface));
+  color: var(--tag, #eff8ff);
+}
+.portal2 [data-tone="active"] {
+  background: var(--good);
+  color: var(--positive);
+}
+.portal2 .token:is([data-tone="active"], [data-tone="off"]) {
+  border-radius: 18px;
+}
+.token:is([data-tone="active"], [data-tone="off"]):before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  background: currentColor;
+  border-radius: 50%;
+}
+.tokens,
+.identity,
+.saveBar,
+.pager,
+.bulkBar,
+.panelTabs,
+.memberLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tokens {
+  gap: 4px;
+}
+.identity {
+  flex-wrap: nowrap;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.portrait {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  justify-content: center;
+  flex: none;
+  font-size: 14px;
+}
+.identity small,
+.directoryTable td > small {
+  display: block;
+  font-weight: 400;
+}
+body.portal2 main {
+  padding: 20px;
+  line-height: 1.45;
+}
+.portal2 main h1 {
+  font-size: clamp(24px, 2.1vw, 32px);
+  line-height: 1.17;
+  letter-spacing: -0.03em;
+}
+.portal2 main h2 {
+  font-size: 17px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.portal2 main h3 {
+  font-size: 15px;
+  line-height: 1.35;
+}
+.portal2 main :is(h1, h2, h3) {
+  color: var(--ink);
+  font-weight: 725;
+}
+.portal2 .section-heading {
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.portal2 main small {
+  font-size: 12px;
+  line-height: 1.45;
+}
+.portal2 main :is(th, td) {
+  line-height: 1.38;
+  text-align: left;
+  vertical-align: middle;
+}
+.portal2 main th {
+  font-weight: 650;
+  color: var(--ink);
+  letter-spacing: 0;
+  text-transform: none;
+  font-size: 13px;
+  background: color-mix(in srgb, var(--bg-page) 60%, var(--surface));
+}
+.portal2 main tbody tr:hover td {
+  background: var(--hover);
+}
+.portal2 main .stat strong {
+  font-size: 26px;
+  letter-spacing: -0.025em;
+}
+.portal2 main .stat {
+  padding: 14px 16px;
+}
+.portal2 main .stat span {
+  font-size: 14px;
+  font-weight: 600;
+}
+.portal2 main [hidden] {
+  display: none !important;
+}
+.portal2 :is(input, select, button, textarea) {
+  font: inherit;
+}
+.portal2 main :is(button, .secondary, .primary) {
+  font-size: 13px;
+  font-weight: 620;
+  padding: 8px 13px;
+  min-height: 36px;
+}
+.portal2 :is(button, a, input, select, textarea) {
+  transition:
+    background-color 0.12s,
+    border-color 0.12s;
+}
+.portal2 input[type="checkbox"] {
+  accent-color: var(--brand-primary);
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.portal2
+  main
+  :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+  padding: 8px 10px;
+  font-size: 14px;
+  min-height: 36px;
+}
+.portal2 main .register {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+.register.split {
+  --side: clamp(325px, 28%, 450px);
+}
+.register.split.groupRegister {
+  --side: clamp(425px, 39%, 650px);
+}
+.portal2 main .register.split {
+  grid-template-columns: minmax(0, 1fr) var(--side);
+}
+.portal2 main .listing,
+.portal2 main form:is(.filterBar, .person-form, .groupEdit) {
+  min-width: 0;
+  background: transparent;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.portal2 main .inspector {
+  margin: -20px -20px 0 0;
+  padding: 18px 20px 0;
+  background: var(--surface);
+  border-left: 1px solid var(--line);
+  position: sticky;
+  top: var(--head);
+  height: calc(100dvh - var(--head));
+  overflow: auto;
+  overflow-wrap: anywhere;
+  scroll-padding-bottom: 75px;
+}
+.portal2 .inspector .section-heading {
+  display: flex;
+  flex-wrap: nowrap;
+  margin: 0 0 12px;
+  justify-content: space-between;
+}
+.portal2 .inspector h2 {
+  font-size: 21px;
+  margin: 0;
+}
+.inspector .portrait {
+  width: 54px;
+  height: 54px;
+  font-size: 21px;
+}
+.inspector h3,
+.inspector details {
+  margin: 14px 0 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+.inspector summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.inspector .dismiss {
+  font-size: 26px;
+  line-height: 1.1;
+  padding: 2px 6px;
+}
+.inspector .role-picker {
+  padding: 9px;
+  margin: 12px 0 0;
+  min-width: 0;
+}
+.inspector .role-picker .line label {
+  padding: 4px 5px;
+}
+.inspector .override-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 7px;
+}
+.inspector .saveBar {
+  background: var(--surface);
+  padding: 12px 0;
+  position: sticky;
+  bottom: 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  z-index: 2;
+}
+.portal2 main form.filterBar {
+  display: grid;
+  gap: 7px;
+  grid-template-columns: 1.45fr repeat(5, 1fr) auto;
+  margin: 14px 0 16px;
+}
+.portal2 main form.groupFilters {
+  grid-template-columns: auto 1.4fr 1fr 1fr auto;
+}
+.portal2 main .filterBar :is(label, input, select) {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+}
+.portal2 main .filterBar :is(input, select) {
+  height: 38px;
+  padding-inline: 7px;
+}
+.portal2 main .finder {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.finder svg {
+  width: 16px;
+  position: absolute;
+  left: 10px;
+  color: var(--muted);
+}
+.portal2 main .finder input {
+  padding-left: 32px;
+}
+.portal2 main .bulkBar {
+  padding: 9px 13px;
+  margin: 0 0 14px;
+  background: var(--soft);
+  border-radius: 7px;
+  color: var(--ink);
+}
+.portal2 main .bulkBar button,
+.portal2 main button.dots,
+.portal2 main .panelTabs button {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  box-shadow: none;
+  padding: 5px 8px;
+  min-height: 30px;
+}
+.portal2 main .bulkBar button:hover,
+.portal2 main button.dots:hover {
+  background: var(--surface);
+  color: var(--brand);
+}
+.portal2 main button.dots {
+  letter-spacing: 2px;
+  padding: 4px;
+}
+.portal2 main .directoryTable table {
+  min-width: 0;
+  width: 100%;
+  table-layout: auto;
+}
+.portal2 main .directoryTable :is(th, td) {
+  padding: 10px 7px;
+  white-space: normal;
+  font-size: 13px;
+  max-width: 230px;
+}
+.directoryTable th:first-child,
+.directoryTable td:first-child {
+  padding-left: 12px !important;
+}
+.portal2 main .directoryTable :is(th a, .rowOpen) {
+  color: var(--ink);
+}
+.directoryTable tbody tr {
+  cursor: pointer;
+}
+.portal2 .directoryTable tr:is(.picked, :has(input:checked)) td {
+  background: var(--soft);
+}
+.portal2 .directoryTable tr.picked td:first-child {
+  box-shadow: inset 3px 0 var(--brand);
+}
+.portal2 .rowMenu {
+  margin: 0;
+  width: 210px;
+  border: 1px solid var(--line);
+  padding: 12px;
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 10px 35px #06183226;
+}
+.rowMenu a {
+  display: block;
+  padding: 8px;
+}
+.rowMenu a:hover {
+  background: var(--hover);
+}
+.pager {
+  margin: 12px 0;
+  color: var(--muted);
+  justify-content: flex-end;
+  font-size: 13px;
+  gap: 14px;
+}
+.pager span {
+  margin-right: auto;
+}
+.pager b {
+  background: var(--soft);
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+.portal2 main .pager label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.panelTabs {
+  border-bottom: 1px solid var(--line);
+  gap: 4px;
+}
+.portal2 main .panelTabs button {
+  border-radius: 0;
+  padding: 10px 8px;
+  border-bottom: 3px solid transparent;
+}
+.portal2 main .panelTabs button[aria-pressed="true"] {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.scopeSummary,
+.notice,
+.memberLine {
+  padding: 11px;
+  line-height: 1.5;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  margin: 12px 0;
+  font-size: 13px;
+}
+.scopeSummary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.notice {
+  background: var(--hover);
+}
+.memberLine {
+  justify-content: space-between;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 7px;
+}
+.portal2 main .grantGrid table {
+  min-width: 0;
+  width: 100%;
+}
+.portal2 main .grantGrid :is(td, th) {
+  font-size: 12px;
+  white-space: normal;
+  padding: 5px 4px;
+}
+.grantGrid :is(td, th):not(:first-child, :last-child) {
+  text-align: center;
+}
+.grantGrid .directGrant {
+  display: none;
+}
+.grantGrid tr:has(input:checked) .directGrant {
+  display: block;
+  color: var(--positive);
+  font-weight: 700;
+}
+@media (min-width: 1051px) and (max-width: 1340px) {
+  .portal2 main .split .filterBar {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1050px) {
+  .portal2 main .register.split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal2 main .inspector {
+    position: relative;
+    top: 0;
+    grid-row: 1;
+    margin: 0;
+    padding: 15px;
+    height: auto;
+    max-height: 85dvh;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+  }
+  .portal2 main form.filterBar,
+  .portal2 main form.groupFilters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 650px) {
+  body.portal2 main {
+    padding: 14px;
+  }
+  .portal2 main form.filterBar,
+  .portal2 main form.groupFilters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filterBar .finder {
+    grid-column: 1/-1;
+  }
+  .inspector {
+    min-width: 0;
+  }
+  .portal2 main .section-heading {
+    display: flex;
+    align-items: flex-start;
+  }
+  .portal2 main .section-heading .line {
+    flex-wrap: wrap;
+  }
+}
+
+.portal2
+  main
+  :is(.directoryTable, .grantGrid, .weekplan, .liveQueue, .miniGrid)
+  td:first-child {
+  min-width: 0;
+}
+.portal2 main .grantGrid th,
+.portal2 main .directoryTable th {
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.directoryTable .token,
+.directoryTable .identity {
+  overflow-wrap: normal;
+}
+.directoryTable td:has(.identity) {
+  min-width: 110px;
+}
+.directoryTable td:has(input) {
+  width: 32px;
+}
+.portal2 main .directoryTable td .identity div {
+  overflow-wrap: anywhere;
+  min-width: 55px;
+}
+.portal2 main .directoryTable td .portrait {
+  width: 30px;
+  height: 30px;
+}
+.portal2 main .directoryTable :is(th, td) {
+  padding: 9px 5px;
+}
+.portal2 main .directoryTable td:nth-last-child(2) {
+  min-width: 75px;
+}
+.portal2 main .directoryTable .token {
+  padding: 3px 5px;
+}
+.portal2 main .bulkBar button:disabled {
+  opacity: 0.42;
+}
+.portal2 main .grantGrid table {
+  table-layout: auto;
+}
+.portal2 main .grantGrid td:first-child {
+  width: 24%;
+  overflow-wrap: normal;
+}
+.portal2 main .grantGrid td:last-child {
+  width: 30%;
+}
+.portal2 .inspector .person-form {
+  display: grid;
+  grid-template-columns: 100%;
+  gap: 8px;
+}
+.portal2 .inspector .person-form .role-picker details {
+  border: 0;
+  margin: 6px 0;
+  padding: 0;
+  font-size: 12px;
+}
+.portal2 main .inspector h3 {
+  margin: 10px 0 7px;
+  padding-top: 8px;
+}
+.portal2 .inspector .saveBar button {
+  padding-inline: 9px;
+}
+.portal2 main .register .listing .section-heading .line a:not(.primary) {
+  padding-inline: 8px;
+}
+.portal2 .inspector .memberLine label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.portal2 main .grantGrid td:not(:first-child, :last-child) {
+  text-align: center;
+}
+.portal2 main .inspector .tokens {
+  min-height: 20px;
+}
+.portal2 main .portrait {
+  padding: 0;
+  white-space: nowrap;
+}
+.portal2 main .directoryTable th {
+  font-size: 12px;
+}
+.portal2 main .directoryTable td:has(.identity) {
+  min-width: 120px;
+}
+.portal2 main .directoryTable td:has(.dots) {
+  width: 35px;
+}
+.portal2 main #filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1.3fr)) repeat(
+      5,
+      minmax(0, 1fr)
+    ) auto;
+  gap: 7px;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+.portal2 main #filters :is(select, input) {
+  width: 100%;
+  font-size: 13px;
+  padding: 6px;
+}
+.graphShell,
+.yearBoard,
+.dashboardSplit,
+.opsCards,
+.staffBoard {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr) minmax(270px, 27%);
+  margin: 14px 0;
+  align-items: start;
+}
+.graphShell > * {
+  min-width: 0;
+}
+.portal2 main .graphShell #canvas {
+  width: 100%;
+  height: clamp(440px, 55vh, 720px);
+  background-color: var(--surface);
+  background-image: radial-gradient(var(--line) 0.8px, transparent 1px);
+  background-size: 18px 18px;
+  border: 0;
+}
+#tools button,
+#tools a {
+  min-height: 32px;
+  padding: 6px 10px;
+}
+#graphState {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 8px 0;
+}
+#legend {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  font-weight: 650;
+  margin-top: 8px;
+}
+#legend span {
+  color: var(--brand);
+}
+#legend [data-type="t"] {
+  color: var(--critical);
+}
+#legend [data-type="r"] {
+  color: var(--warn);
+}
+.portal2 main .graphAside {
+  max-height: calc(55vh + 137px);
+  overflow: auto;
+}
+.graphAside #nodes {
+  width: 100%;
+  max-width: 100%;
+}
+.graphAside #metadata {
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  margin-top: 12px;
+  display: grid;
+  gap: 8px;
+  grid-template-columns: minmax(0, 1fr);
+}
+.portal2 main .edgeFact {
+  width: 100%;
+  display: block;
+  text-align: left;
+  background: var(--hover);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  overflow-wrap: anywhere;
+}
+.edgeFact small {
+  display: block;
+  font-weight: 400;
+}
+@media (max-width: 1300px) {
+  .portal2 main #filters {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+@media (max-width: 960px) {
+  .graphShell,
+  .opsCards,
+  .staffBoard,
+  .dashboardSplit,
+  .yearBoard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal2 main #filters {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 550px) {
+  .portal2 main #filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.portal2 main form:is(.calendarBar, .capacityBar) {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+  padding: 10px;
+}
+.portal2 main form:is(.calendarBar, .capacityBar) :is(input, select, label) {
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  width: 100%;
+  font-size: 13px;
+}
+.portal2 main form:is(.calendarBar, .capacityBar) > :is(input, select, label) {
+  flex: 1 1 98px;
+}
+.portal2 main form:is(.calendarBar, .capacityBar) input[type="date"] {
+  flex-basis: 135px;
+}
+.portal2 main .calendarBar label:has(input[type="date"]) {
+  flex-basis: 148px;
+}
+.yearBoard {
+  grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  align-items: stretch;
+}
+.yearBoard h2:first-letter {
+  text-transform: uppercase;
+}
+.wheelBody {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.portal2 .wheelBody svg.wheel {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  max-height: 348px;
+  height: auto;
+  stroke: none;
+}
+.wheel text {
+  fill: var(--ink);
+  font:
+    600 14px Roboto,
+    sans-serif;
+  text-anchor: middle;
+  text-transform: capitalize;
+}
+.wheel text.year {
+  font-size: 26px;
+}
+.wheel a:hover text {
+  fill: var(--brand);
+  text-decoration: underline;
+}
+.wheel a:hover path {
+  stroke-width: 19px;
+}
+.portal2 .wheelBody .hue0,
+.hue0 {
+  --hue: #008585;
+}
+.hue1 {
+  --hue: #727add;
+}
+.hue2 {
+  --hue: #bc74d8;
+}
+.hue3 {
+  --hue: #e5a331;
+}
+.hue4 {
+  --hue: #388bd7;
+}
+.hue5 {
+  --hue: #69a83e;
+}
+.hue6 {
+  --hue: #ea8054;
+}
+.hue7 {
+  --hue: #538bc9;
+}
+.hue8 {
+  --hue: #9d76c5;
+}
+.hue9 {
+  --hue: #159895;
+}
+.portal2 main .wheelBody a[class] {
+  color: var(--hue, var(--brand)) !important;
+}
+.wheelKey a,
+.wheelKey b {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 9px 0;
+  font-size: 13px;
+}
+.wheelKey span {
+  color: var(--ink);
+}
+.wheelKey i {
+  background: currentColor;
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+.miniMonth {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+}
+.miniMonth > * {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 4px;
+  font-size: 12px;
+}
+.miniMonth > div {
+  min-height: 56px;
+}
+.miniMonth b,
+.miniMonth .chosen {
+  background: var(--hover);
+}
+.miniMonth .calendarDot {
+  display: block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-left: 3px solid var(--hue);
+  padding-left: 3px;
+  background: color-mix(in srgb, var(--hue) 16%, var(--surface));
+  color: var(--ink) !important;
+}
+.monthLinks {
+  padding: 9px;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+.portal2 main .roster .slot {
+  padding: 5px 8px;
+  background: color-mix(in srgb, var(--brand-secondary) 18%, var(--surface));
+  border-left: 3px solid var(--brand-secondary);
+}
+.portal2 main .roster .slot[data-shift="Secondary"],
+.portal2 main .roster .slot[data-shift="Evening"] {
+  background: var(--soft);
+  border-color: var(--brand);
+}
+.portal2 main .roster .slot.exception {
+  background: var(--amber);
+  border-color: var(--warn);
+}
+.portal2 main .roster .slot small {
+  font-size: 12px;
+}
+.portal2 main .roster .weekplan :is(td, th) {
+  padding: 5px;
+  vertical-align: top;
+}
+.slotLegend {
+  margin-top: 12px;
+}
+.staffLoad {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: 65px 1fr 48px;
+  align-items: center;
+  margin: 14px 0;
+}
+.staffLoad progress,
+.portal2 .bar progress {
+  width: 100%;
+  height: 10px;
+  accent-color: var(--brand-secondary);
+}
+.staffBoard > * {
+  min-width: 0;
+}
+.portal2 main .staffBoard #staffing table {
+  min-width: 640px !important;
+}
+.portal2 main .staffBoard #staffing td,
+.portal2 main .staffBoard #staffing th {
+  padding: 9px 6px;
+}
+.portal2 .skillmatrix td:first-child {
+  min-width: 110px;
+}
+.portal2 .skillmatrix tbody tr:hover td {
+  background: var(--hover);
+}
+@media (max-width: 1050px) {
+  .yearBoard,
+  .staffBoard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 600px) {
+  .wheelBody {
+    display: block;
+  }
+  .wheelKey {
+    display: flex;
+    gap: 7px;
+    flex-wrap: wrap;
+  }
+  .miniMonth > * {
+    padding: 2px;
+  }
+  .miniMonth > div {
+    min-height: 38px;
+  }
+}
+.portal2
+  main
+  .token:is(
+    [data-tone="Late"],
+    [data-tone="Critical"],
+    [data-tone="Forbidden"],
+    [data-tone="Offline"]
+  ) {
+  background: var(--bad);
+  color: var(--critical);
+}
+.portal2
+  main
+  .token:is(
+    [data-tone="High"],
+    [data-tone="Approval"],
+    [data-tone="At risk"],
+    [data-tone="Testing"]
+  ) {
+  background: var(--amber);
+  color: var(--warn);
+}
+.portal2
+  main
+  .token:is(
+    [data-tone="Active"],
+    [data-tone="Allowed"],
+    [data-tone="On time"]
+  ) {
+  background: var(--good);
+  color: var(--positive);
+}
+.portal2 main .case-three-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.94fr) minmax(305px, 1fr);
+  align-items: start;
+  gap: 14px;
+}
+.case-three-columns .detail-aside {
+  grid-column: 2;
+  grid-row: 1/3;
+  min-width: 0;
+  position: sticky;
+  top: calc(var(--head) + 10px);
+  max-height: calc(100dvh - var(--head) - 25px);
+  overflow: auto;
+}
+.case-three-columns .case-column,
+.case-three-columns .case-updates-column {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-column: 1;
+  min-width: 0;
+  gap: 14px;
+}
+.portal2 main .case-header {
+  padding: 5px 0;
+  margin: 0;
+}
+.portal2 main .case-header h1 {
+  margin: 4px 0 10px;
+}
+.portal2 main .case-labels,
+.portal2 main .caseSignals {
+  display: inline-flex;
+  margin: 5px 0;
+  gap: 8px;
+}
+.portal2 main .case-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 6px 0 12px;
+  padding: 0;
+}
+.portal2 main .case-actions a.secondary {
+  font-size: 13px;
+  padding: 5px 9px;
+  min-height: 30px;
+}
+.portal2 main .sectionLinks {
+  margin: 6px 0 10px;
+}
+.portal2 main .case-column .panel {
+  margin: 0;
+  padding: 16px;
+}
+.portal2 main #dialog .panel-title {
+  padding: 0 0 10px;
+}
+.portal2 main #dialog .timeline-list {
+  border-left: 2px solid var(--line);
+  margin: 7px 0 16px 9px;
+  padding-left: 17px;
+}
+.portal2 main #dialog .timeline-entry {
+  border: 0;
+  position: relative;
+  background: var(--hover);
+  padding: 10px;
+  border-radius: 6px;
+  margin: 8px 0;
+}
+.portal2 main #dialog .timeline-entry:before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 14px;
+  width: 10px;
+  height: 10px;
+  border-radius: 100%;
+  background: var(--brand-secondary);
+  border: 2px solid var(--surface);
+}
+.portal2 main #dialog .timeline-entry.internal:before {
+  background: var(--brand);
+}
+.portal2 main #dialog .comment-body {
+  background: transparent;
+  font-size: 14px;
+}
+.portal2 main #case-profile > div {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.portal2 main #case-profile > div p {
+  margin: 4px 0;
+}
+.portal2 main .work-side {
+  gap: 9px;
+}
+.portal2 main #case-profile small {
+  display: block;
+}
+
+.portal2 main:has(.profileCards) .work-nav {
+  margin: 5px 0;
+  gap: 6px;
+}
+.portal2 main:has(.profileCards) .work-nav a {
+  min-height: 30px;
+  padding: 5px 10px;
+}
+.portal2 main .profileCards section {
+  gap: 8px;
+  margin: 0;
+}
+.profileCards section > div:not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.profileCards section > div > a:first-child {
+  margin-right: auto;
+}
+.profileCards section > div small {
+  width: 100%;
+}
+.portal2 main .profileCards .secondary {
+  min-height: 26px;
+  padding: 3px 7px;
+}
+.portal2 main .profileCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+.portal2 main .profileCards h2 {
+  margin: 0;
+}
+.portal2 main .profileCards h2 a {
+  color: var(--ink);
+}
+.portal2 main .opsStats .stat {
+  margin: 0;
+}
+.portal2 main .opsLayout {
+  grid-template-columns: minmax(0, 2.25fr) minmax(285px, 1fr);
+}
+.portal2 main .opsLayout .queuePanel .panel-title {
+  padding: 12px 15px;
+}
+.portal2 main .opsLayout .liveQueue :is(th, td) {
+  padding: 7px 9px;
+}
+.portal2 main .opsLayout .liveQueue a span:not(.chip) {
+  -webkit-line-clamp: 1;
+}
+.portal2 main .opsCards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+.portal2 main .opsCards .row,
+.portal2 main .actionGrid .row {
+  padding: 9px 0;
+}
+.columnBars {
+  display: flex;
+  justify-content: space-around;
+  align-items: end;
+  gap: 8px;
+  border-bottom: 1px solid var(--line);
+}
+.columnBars a {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+.columnBars svg {
+  width: 44px;
+  height: 75px;
+  fill: var(--brand-secondary);
+  stroke: none;
+}
+.columnBars a:nth-child(even) svg {
+  fill: var(--brand);
+}
+.portal2 .moreNav {
+  position: relative;
+}
+.moreNav summary {
+  cursor: pointer;
+  white-space: nowrap;
+  list-style: none;
+  padding: 10px;
+  font-weight: 620;
+}
+.clientShell #rail:has(.moreNav[open]) {
+  overflow: visible;
+}
+.moreNav > div {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  background: var(--surface);
+  padding: 7px;
+  box-shadow: 0 8px 32px #051c3824;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.portal2 main .noticeTop {
+  color: var(--critical);
+  background: var(--bad);
+  border: 1px solid var(--critical);
+  border-left-width: 5px;
+  margin: 0 0 16px;
+}
+.portal2 main .noticeItem {
+  color: var(--critical) !important;
+}
+.portal2 main .noticeItem b {
+  color: #fff;
+  background: #ab1732;
+  padding: 6px 14px;
+  border-radius: 5px;
+}
+.portal2 main .noticeItem strong {
+  font-size: 16px;
+}
+.dashboardSplit > * {
+  min-width: 0;
+}
+.portal2 main .customerAside .flashCard {
+  background: var(--hover);
+  border-color: var(--brand-secondary);
+  gap: 10px;
+}
+.portal2 main .flashCard .line {
+  justify-content: space-between;
+}
+.portal2 main .flashCard p {
+  margin: 0;
+}
+.portal2 main .dashboardSplit .stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.portal2 main .actionGrid {
+  margin-bottom: 14px;
+}
+.portal2 main .dashboardSplit .actionGrid section:first-child {
+  grid-column: 1/-1;
+}
+.portal2 main .actionGrid section:first-child .row {
+  display: block;
+}
+.portal2 main .actionGrid section:first-child .row small {
+  float: right;
+}
+.portal2 main .dashboardSplit .stat {
+  padding: 12px;
+}
+@media (max-width: 1130px) {
+  .portal2 main .opsLayout {
+    grid-template-columns: 1fr;
+  }
+  .opsLayout > .stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1080px) {
+  .moreNav > div {
+    position: static;
+    box-shadow: none;
+  }
+  .portal2 main .profileCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 960px) {
+  .portal2 main .case-three-columns {
+    display: flex;
+    flex-direction: column;
+  }
+  .portal2 main .case-three-columns > * {
+    width: 100%;
+    max-height: none;
+    position: static;
+  }
+  .portal2 main .dashboardSplit .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .customerAside {
+    grid-row: 1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 680px) {
+  .portal2 main .profileCards,
+  .portal2 main .opsCards,
+  .opsLayout > .stack,
+  .customerAside {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal2 main .opsLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .portal2 main .actionGrid section:first-child .row small {
+    float: none;
+    display: block;
+  }
+  .portal2 main .case-three-columns .case-column {
+    min-width: 0;
+  }
+  .moreNav summary {
+    padding: 12px;
+  }
+}
+.portal2 main .detail-aside > .panel {
+  flex: none;
+  max-height: none;
+  overflow: visible;
+}
+.portal2 main .detail-aside {
+  gap: 12px;
+}
+.portal2 main .detail-aside section.panel {
+  margin: 0;
+}
+.portal2 main .profileCards > [data-kind] {
+  order: 4;
+  align-self: stretch;
+}
+.portal2 main .profileCards > [data-kind="tool"],
+.portal2 main .profileCards > [data-kind="contact"],
+.portal2 main .profileCards > [data-kind="mandate"] {
+  order: 0;
+}
+.portal2 main .profileCards > [data-kind="asset"] {
+  order: 1;
+}
+.portal2 main .profileCards > .nextTasks {
+  order: 2;
+}
+.portal2 main .profileCards > .nextReview {
+  order: 3;
+}
+.portal2 main .profileCards .stack {
+  justify-content: flex-start;
+}
+.portal2 main .profileCards .stack > div:not(:first-child) {
+  gap: 4px;
+  padding-top: 6px;
+}
+.portal2 main .statWithIcon {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+.statWithIcon i {
+  grid-row: 1/4;
+  display: grid;
+  place-items: center;
+  background: var(--soft);
+  color: var(--brand);
+  border-radius: 8px;
+  height: 40px;
+}
+.statWithIcon > :not(i) {
+  grid-column: 2;
+}
+.portal2 main .statWithIcon small {
+  display: block;
+}
+.portal2 main #summary {
+  margin-bottom: 14px;
+}
+.portal2 main .staffBoard .panel,
+.portal2 main .opsCards .panel,
+.portal2 main .customerAside > .panel {
+  margin: 0;
+}
+.portal2 main .opsCards .row {
+  font-size: 13px;
+}
+.portal2 main .stats .statWithIcon:nth-child(2) i {
+  background: var(--bad);
+  color: var(--critical);
+}
+.portal2 main .dashboardSplit .stats {
+  gap: 9px;
+}
+.portal2 main .dashboardSplit .statWithIcon {
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 4px 8px;
+}
+.portal2 main .dashboardSplit .statWithIcon i {
+  height: 31px;
+}
+.portal2 main .dashboardSplit .statWithIcon strong {
+  font-size: 22px;
+}
+.portal2 main .dashboardSplit .stats .statWithIcon:nth-child(2) i {
+  background: var(--good);
+  color: var(--positive);
+}
+@media (max-width: 700px) {
+  .portal2 main .statWithIcon {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .statWithIcon i {
+    display: none;
+  }
+  .statWithIcon > :not(i) {
+    grid-column: 1;
+  }
+}
+.portal2 main .inspector .section-heading {
+  flex-direction: row;
+  align-items: center;
+}
+.portal2 main .inspector {
+  scroll-margin-top: calc(var(--head) + 10px);
+}
+@media (max-width: 960px) {
+  .portal2 main .dashboardSplit .customerAside {
+    display: contents;
+  }
+  .dashboardSplit > .customerAside .flashCard {
+    grid-row: 1;
+  }
+  .dashboardSplit > div {
+    grid-row: 2;
+  }
+}
+@media (max-width: 650px) {
+  :root,
+  :root[data-density="compact"] {
+    --head: 105px;
+    --pad: 12px;
+  }
+  .portal2 main .directoryTable table,
+  .portal2 main .directoryTable :is(thead, tbody) {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .portal2 main .directoryTable tr {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    padding: 11px 9px;
+    position: relative;
+  }
+  .portal2 main .directoryTable :is(td, th) {
+    border: 0;
+    min-width: 0 !important;
+    max-width: 100%;
+    font-size: 13px;
+    padding: 2px !important;
+  }
+  .portal2 main .directoryTable tr:has(.picked),
+  .portal2 main .directoryTable tr:is(.picked, :has(input:checked)) {
+    background: var(--soft);
+  }
+  .portal2 main .directoryTable tr :is(td, th) {
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  .portal2 main .directoryTable td:has(.dots) {
+    position: absolute;
+    right: 6px;
+    top: 7px;
+  }
+  .portal2 main .directoryTable td.userIdentity {
+    width: calc(100% - 85px);
+  }
+  .portal2 main .directoryTable td.lastLogin {
+    display: block;
+    width: 100%;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .lastLogin:before {
+    content: attr(data-label) " · ";
+  }
+  .portal2 main .groupTable thead {
+    display: none;
+  }
+  .groupTable td:first-child {
+    width: 90%;
+  }
+  .memberCount:after {
+    content: " " attr(data-label);
+  }
+  .portal2 main .rowOpen .identity {
+    padding: 0;
+  }
+  .portal2 main .inspector {
+    padding: 12px;
+    max-height: calc(100dvh - var(--head) - 25px);
+  }
+  .portal2 main .inspector .saveBar {
+    flex-wrap: wrap;
+  }
+  .portal2 main .inspector .grantGrid :is(td, th) {
+    font-size: 12px;
+    padding: 5px 3px;
+  }
+  .portal2 main .inspector .grantGrid td:first-child {
+    overflow-wrap: anywhere;
+  }
+  .portal2 main .groupFilters .primary {
+    grid-row: 2;
+  }
+  .portal2 main .dashboardSplit .statWithIcon {
+    padding: 10px;
+  }
+}

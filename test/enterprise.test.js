@@ -151,6 +151,17 @@ test("Enterprise isolerad HTTPS", async (ctx) => {
     await a.post("/access", { name: "soc", acl: "1" });
     await s.post("/new", report);
     const url = "/cases/81";
+    const lookup = "/api/options?kind=work&cid=C01&ticket=81&term=";
+    await a.get(lookup + "soc", 404);
+    await k.get(lookup + "soc", 404);
+    assert.deepEqual(JSON.parse(await s.get(lookup + "admin")).rows, []);
+    assert.equal(JSON.parse(await s.get(lookup + "irt")).rows[0].value, "irt");
+    await s.post(url + "/tag", { person: "admin" }, 404);
+    await s.post(
+      "/actions/81/shift",
+      { recipient: "admin", body: "skift" },
+      400,
+    );
     for (const u of [s, irt, ti]) assert.match(await u.get(url), /RED-KANEL/);
     await s.post(
       url + "/files",
@@ -1375,6 +1386,47 @@ test("Enterprise isolerad HTTPS", async (ctx) => {
     },
   );
 
+  await ctx.test(
+    "Directory • status review, restricted targets, rollback, replay and session revocation",
+    async () => {
+      const path = "/admin/status";
+      await a.get("/admin/roles");
+      await k.get("/admin/roles", 403);
+      await k.post(path, { account: "las02", state: 0 }, 403);
+      await a.post(path, { account: "admin", state: 0 }, 409);
+      await a.post(path, { account: "las02", state: 0, confirm: "none" }, 409);
+      const target = client();
+      await target.login("las02");
+      const rows = [
+        ["account", "las02"],
+        ["account", "las03"],
+        ["state", "0"],
+      ];
+      async function prepare(list) {
+        const { text } = await a.post(path, list, 200);
+        return ["confirm", text.match(/name="confirm" value="([a-f0-9]+)"/)[1]];
+      }
+      const token = await prepare(rows);
+      await target.get("/account");
+      await a.post(path, [rows[0], rows[2], token], 409);
+      const ok = await prepare(rows);
+      await a.post(path, [...rows, ok]);
+      await target.get("/account", 401);
+      await a.post(path, [...rows, ok], 409);
+      assert.equal(
+        sql("select * from users where name in ('las02','las03') and active=0")
+          .length,
+        2,
+      );
+      rows[2][1] = "1";
+      await a.post(path, [...rows, await prepare(rows)]);
+      assert.equal(
+        sql("select * from ledger where action='users.status'").length,
+        4,
+      );
+      await target.login("las02");
+    },
+  );
   await ctx.test(
     "Groups • tenant, role inheritance, explicit deny, immediate session revocation and RED",
     async () => {
@@ -2779,4 +2831,57 @@ test("RED i flera led, bilagor, kanalhistorik och export efter återkallning", a
     assert.equal((await reviewer.response(route, 404)).cache, "no-store");
   assert.notEqual(await audit(false), before);
   assert.match(await admin.get(paths.at(-1)), /Endast granskargruppen/);
+});
+
+test("Sökval, avgränsning, inaktivering och manipulerade medlemskap", async (ctx) => {
+  const { path } = await lab(ctx);
+  const db = new DatabaseSync(path + "/cdc.sqlite");
+  ctx.after(() => db.close());
+  const a = client(),
+    k = client(),
+    soc = client();
+  await a.login("admin");
+  await k.login("kund01");
+  await soc.login("soc");
+  const url = "/api/options?kind=";
+  const rows = async (c, params) => JSON.parse(await c.get(url + params)).rows;
+  await a.get(url + "staff&term=", 400);
+  await a.get(url + "staff&term=a&term=b", 400);
+  await soc.get(url + "member&term=irt", 403);
+  await k.get(url + "subject&term=admin", 403);
+  await k.get(url + "case&cid=C02&term=1", 404);
+  await k.get(url + "registry&model=contact&field=person&term=admin", 403);
+  assert.deepEqual(await rows(k, "recipient&term=admin"), []);
+  assert.deepEqual(await rows(k, "recipient&term=kund02"), []);
+  assert.deepEqual(
+    (await rows(a, "member&cid=C01&term=kund")).map((x) => x.value),
+    ["kund01"],
+  );
+  assert.deepEqual(await rows(a, "member&term=admin"), []);
+  db.prepare(
+    "insert or replace into people(name,display,email) values(?,?,?)",
+  ).run("irt", "Åsa Test", "synthetic@example.test");
+  const found = await rows(a, "staff&term=synthetic%40");
+  assert.equal(found[0].value, "irt");
+  assert.deepEqual(await rows(soc, "staff&term=synthetic%40"), []);
+  assert.equal((await rows(soc, "staff&term=%C3%A5s"))[0].detail, "");
+  const body = { title: "Analys", member: "irt" };
+  await a.post("/admin/groups", body);
+  const g = db
+    .prepare("select id,version from access_groups where title=?")
+    .get(body.title);
+  db.exec("update users set active=0 where name='irt'");
+  assert.deepEqual(await rows(a, "member&term=irt"), []);
+  await a.post("/admin/groups", { ...body, title: "Inaktiv" }, 403);
+  await a.post("/admin/groups", { ...body, ...g, member: "kund02" }, 403);
+  await a.post("/admin/groups", { ...body, ...g, title: "Analysgrupp" });
+  assert.ok(
+    db
+      .prepare("select 1 from access_members where gid=? and name='irt'")
+      .get(g.id),
+  );
+  await a.post("/access", { name: "soc", mode: "limited", scopeList: "C01:*" });
+  await soc.get(url + "recipient&cid=C02&term=kund", 404);
+  await soc.get(url + "staff&term=a", 403);
+  assert.equal((await rows(soc, "customer&term=C0")).length, 1);
 });

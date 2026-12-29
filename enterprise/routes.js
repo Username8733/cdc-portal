@@ -63,17 +63,6 @@ export function panel(t, u, l) {
   const meta = get("select * from case_meta where ticket=?", t.id);
   const acl = query("select * from red where ticket=?", t.id);
   return {
-    eligible: cap(u, "acl")
-      ? query("select name from users where active and cid is null").filter(
-          (x) => {
-            const p = person(x.name);
-            return (
-              covers(p, t.cid, meta?.mission || t.team) &&
-              chain(t.id).every((y) => y.id === t.id || visible(p, y.id))
-            );
-          },
-        )
-      : [],
     workLabel: (k) => (l.en ? models[k].en : models[k].sv),
     ...slaPanel(t, u),
     meta,
@@ -129,15 +118,16 @@ export function enterprise(router, helpers) {
       cap(r.u, "scope") && !get("select 1 from limited where name=?", r.u.name),
       403,
     );
-    const subjects = [
-      ...query("select name from users order by name").map((x) => x.name),
-      ...query("select name from groups").map((x) => "@" + x.name),
-    ];
-    const target = r.query.name || subjects[0];
-    must(subjects.includes(target));
+    const target =
+      r.query.name || get("select name from users order by name limit 1").name;
+    must(
+      typeof target === "string" &&
+        (target.startsWith("@")
+          ? get("select 1 from groups where name=?", target.slice(1))
+          : person(target)),
+    );
     view(s, "access", {
       target,
-      subjects,
       caps,
       grants: query("select * from grants where name=?", target),
       limited: get("select 1 from limited where name=?", target),

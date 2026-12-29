@@ -460,9 +460,6 @@ export function modelRoutes(router, { view, go, scope, ticket }) {
       total: rows.length,
       q,
       caseId: r.query.ticket || current?.ticket || "",
-      staffList: query("select name from users where active").filter(
-        (x) => covers(person(x.name), cid) && read(person(x.name)),
-      ),
     });
   });
   router.post("/registry/:kind", (r, s) => {

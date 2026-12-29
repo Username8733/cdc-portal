@@ -1,0 +1,249 @@
+.portal2 [hidden] {
+  display: none !important;
+}
+.picker,
+.pickBody {
+  display: grid;
+  min-width: 0;
+  max-width: 100%;
+  gap: 3px;
+  align-content: start;
+  text-align: left;
+  color: var(--ink);
+  font-weight: 400;
+}
+.line > .picker {
+  flex: 1 1 152px;
+  max-width: 100%;
+}
+.pickField,
+.pickChips {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+.pickChips:empty,
+.pickStatus:empty,
+.pickPager:empty {
+  display: none;
+}
+.pickChips {
+  display: contents;
+}
+.pickField {
+  background: var(--surface);
+  color: var(--ink);
+  padding: 3px 6px;
+  border: 1px solid var(--muted);
+  border-radius: 7px;
+  min-height: 38px;
+  cursor: text;
+}
+.pickField:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.portal2 main form .picker .pickField input[role="combobox"] {
+  min-height: 27px !important;
+  min-width: 22px !important;
+  width: 0 !important;
+  flex: 1 1 24px;
+  padding: 2px !important;
+  margin: 0;
+  height: 27px;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none;
+  background: transparent;
+  color: inherit;
+  font-size: 14px;
+}
+.pickField input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.pickStatus {
+  font-size: 13px;
+  color: var(--muted);
+}
+.portal2 .picker .pickChip {
+  padding: 0 2px 0 7px;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.portal2 main .picker .pickChip button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  padding: 0;
+  min-width: 26px;
+  min-height: 26px;
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+}
+.portal2 main .picker .pickChip button:hover {
+  background: var(--surface);
+}
+.pickMenu {
+  position: fixed;
+  z-index: 10000;
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 9px 24px #001c3b25;
+  border-radius: 10px;
+  border: 1px solid var(--muted);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.pickItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  line-height: 1.35;
+}
+.pickItem:hover,
+.pickItem[aria-selected="true"] {
+  background: var(--hover);
+  box-shadow: inset 4px 0 var(--focus);
+}
+.pickMenu .portrait {
+  background: var(--soft);
+  color: var(--brand);
+  flex-shrink: 0;
+}
+.pickBody small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.pickPager {
+  display: flex;
+  gap: 8px;
+  position: sticky;
+  bottom: 0;
+  background: var(--surface);
+  padding: 6px;
+  border-top: 1px solid var(--line);
+}
+[data-density="compact"] .pickField {
+  min-height: 33px;
+  padding: 2px 5px;
+}
+.portal2 .picker button:focus-visible,
+.portal2 .pickPager button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+@media (max-width: 600px) {
+  .portal2 main form .picker .pickField input[role="combobox"] {
+    font-size: 16px;
+  }
+  .portal2 main .picker .pickChip button {
+    min-width: 32px;
+    min-height: 32px;
+  }
+}
+.portal2 main button.helpKey {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  width: 25px;
+  height: 25px;
+  min-height: 25px;
+  min-width: 25px;
+  padding: 0;
+  margin-inline-start: 6px;
+  border-radius: 50%;
+  border: 1px solid var(--brand);
+  background: var(--surface);
+  color: var(--brand);
+  font-weight: 700;
+  font-size: 14px;
+  cursor: help;
+  box-shadow: none;
+}
+.portal2 main button.helpKey:hover {
+  background: var(--soft);
+}
+.portal2 main button.helpKey:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.contextHelp {
+  max-width: min(420px, calc(100vw - 32px));
+  margin: auto;
+  border-radius: 14px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: 0 12px 40px #06192f44;
+  line-height: 1.55;
+}
+.contextHelp::backdrop {
+  background: #071d3659;
+}
+.contextHelp h2 {
+  color: var(--ink);
+  margin: 0;
+  font-size: 21px;
+}
+.contextHelp details {
+  margin: 12px 0 18px;
+  border-block: 1px solid var(--line);
+  padding-block: 10px;
+}
+.contextHelp summary {
+  cursor: pointer;
+  color: var(--brand);
+  font-weight: 600;
+}
+.portal2 .overviewFilters > .picker {
+  min-width: min(146px, 100%);
+  max-width: min(100%, 235px);
+  flex: 1 1 152px;
+}
+.portal2 .overviewFilters .picker input {
+  max-width: 100%;
+}
+@media (max-width: 768px) {
+  .portal2 .overviewFilters > .picker {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+.portal2 main button.helpKey::before {
+  content: "?";
+}
+.pickMenu .portrait {
+  padding: 0;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  line-height: 1;
+}
+.pickMenu .pickItem {
+  scroll-margin-bottom: 56px;
+}
+.portal2 .picker .pickChip {
+  align-items: center;
+}
+.portal2 .picker .pickChip button {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.portal2 .contextHelp details p {
+  margin-block: 14px 6px;
+}

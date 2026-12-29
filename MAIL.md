@@ -1,4 +1,4 @@
-# Funktionspost i CDC Portal 2.0.0
+# Funktionspost i CDC Portal 2.0.1
 
 Endast personal väljer svarskanal. Kundsvar går via portalen. Externa kopieadresser i formuläret används aldrig för utskick.
 

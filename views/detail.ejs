@@ -2,7 +2,7 @@
 <a class="text-button" href="<%= backToQueue %>"><%= tr("Till ärenden") %></a>
 <div class="case-header"><span class="eyebrow"><%= customer.name %> · <%= t.cid %></span>
 <h1><%= num(t.id) %> · <%= t.title %></h1>
-<div class="line"><span class="chip purple"><%= statuses[t.status] %></span><span class="chip <%= ["Critical","High"].includes(t.priority)?"red":"" %>"><%= priorities[t.priority] %></span><span class="chip"><%= t.team %></span><span class="chip"><%= tr(t.kind) %></span></div></div>
+<div class="line caseSignals"><% const earliest=clocks.filter(c=>!c.stop).sort((a,b)=>a.due-b.due)[0];for(const [title,val,tone] of [[L("Allvar","Severity"),priorities[meta?.severity],meta?.severity],[tr("Prioritet"),priorities[t.priority],t.priority],["Status",statuses[t.status],"SOC"],["SLA",earliest?slaLabel(risk(earliest)):null,earliest?risk(earliest):""],["Team",t.team,t.team],[tr("Ansvar"),t.owner,"SDM"]]){if(val){ %><%- include("mark",{value:title+" · "+val,tone}) %><% }} %><span class="chip"><%= tr(t.kind) %></span></div></div>
 <% if(classification){ %><div class="line case-labels">
 <% if(classification.tlp){ %><strong class="tlp" data-tlp="<%= classification.tlp %>"><%= classification.tlp %></strong><% } %>
 <% if(classification.technique){ %><span class="chip">MITRE ATT&amp;CK · <%= classification.technique.split(", ").map(t=>[t,techniques[t]].filter(Boolean).join(" ")).join(" · ") %></span><% } %></div><% } %>
@@ -10,8 +10,20 @@
 <div class="case-actions"><a class="secondary" href="/poc/graph?node=t:<%= t.id %>&cid=<%= t.cid %>"><%= L("Relationsgraf","Graph") %></a><a class="secondary" href="/poc/customers/<%= t.cid %>"><%= tr("Kundprofil") %></a><a href="#coord" class="secondary"><%= tr("Incident och samarbete") %></a><% if(can("work")){ %><a href="#assign" class="secondary"><%= tr("Delegera") %></a><a href="#tasks" class="secondary"><%= tr("Uppgifter") %></a><% } %>
 <a class="secondary" href="#tags"><%= tr("Taggar") %></a><a href="#ioc" class="secondary"><%= can("ioc")?tr("Lägg till IOC"):tr("IOC:er") %></a><a href="#dialog" class="secondary"><%= tr("Dialog") %></a><a href="#files" class="secondary"><%= tr("Bilagor") %></a><a href="#links" class="secondary"><%= tr("Relaterade ärenden") %></a></div>
 <div class="detail-grid case-three-columns">
-<div class="case-column"><div class="column-heading"><span class="eyebrow"><%= tr("UTREDNING") %></span><h2><%= staff?tr("Analys"):tr("Ärende") %></h2></div>
+<div class="case-column">
 <script defer src="/poc/static/indicators.js"></script><section id="overview" class="panel description"><h2><%= tr("Ärendebeskrivning") %></h2><div><%= t.description %></div></section>
+<section class="panel" id="dialog"><div class="panel-title"><h2><%= tr("Uppdateringshistorik") %></h2></div>
+<div class="timeline-list"><% for(const e of events){ %>
+<details class="timeline-entry <%= e.internal?'internal':'' %>" <%= e===events[0]?'open':'' %>><summary><strong><%= e.author %></strong><time><%= date(e.at) %></time><span class="chip <%= e.internal?'purple':'green' %>"><%= e.internal?tr("Intern"):tr("Kundsynlig") %></span><span><%= tr(e.channel) %><%= e.mail?(e.channel.startsWith("SMTP")?tr(" · Inlämnat till SMTP"):tr(" · Signatur verifierad")):"" %></span></summary>
+<div class="comment-body"><%= e.body %></div><% if(e.mail){ %><a href="<%= path %>/mail/<%= e.id %>" class="text-button"><%= tr("Hämta krypterat brev (.eml)") %></a><% } %></details><% } %></div>
+<% if(can("reply")||can("work")){ %>
+<form method="post" action="<%= path %>/post" class="comment-form stack">
+<% if(staff&&can("reply")){ %><select id="template" aria-label="<%= tr("Svarsmall") %>"><option value=""><%= tr("Infoga svarsmall…") %></option><% for(const [name,text] of Object.entries(templates)){ %><option value="<%= tr(text).replace('{id}',num(t.id)) %>"><%= tr(name) %></option><% } %></select><script src="/poc/static/template.js" defer></script><% } %>
+<% if(staff){ %><small><%= L("Kontrollera kanalen. Portalsvar blir synliga för kunden.","Check the channel. Portal replies are visible to the customer.") %></small><% } %>
+<textarea name="body" aria-label="<%= tr("Kommentar") %>" required maxlength="10000" rows="4" placeholder="<%= tr("Skriv en kommentar…") %>"></textarea>
+<div class="line"><% if(staff){ %><select name="mode" aria-label="<%= tr("Kanal") %>"><% if(can("work")){ %><option value="Intern"><%= tr("Intern anteckning") %></option><% } if(can("reply")){ %><option value="Portal"><%= tr("Kundsynlig kommentar") %></option><% if(can("mail")&&!secure){ %><option value="S/MIME"><%= tr("E-post · S/MIME") %></option><option value="OpenPGP"><%= tr("E-post · OpenPGP") %></option><% if(external){ %><option value="SMTP S/MIME"><%= tr("SMTP · S/MIME till") %> <%= external %></option><option value="SMTP OpenPGP"><%= tr("SMTP · OpenPGP till") %> <%= external %></option><% } %><% }} %></select><% } %><button class="primary"><%= tr("Skicka") %></button></div>
+<% if(staff&&!secure&&can("mail")&&can("reply")){ %><small><%= tr("Lokal e-post går mellan") %> <%= t.team.toLowerCase() %><%= tr("@cdc.example och") %> <%= t.cid.toLowerCase() %><%= tr("@cdc.example i demon. Kunden ser brevet i dialogen.") %></small><% } %>
+</form><% } %></section>
 <section class="panel narrative-panel"><h2><%= tr("Händelsedetaljer") %></h2><div class="event-facts">
 <% for(const [k,v] of [[tr("Ärende"),num(t.id)],[tr("Kund"),t.cid],[tr("Registrerad"),date(t.created)],[tr("Tjänst / funktion"),t.team]]){ %><div><div class="fact-label"><%= k %></div><div class="fact-value"><%= v %></div></div><% } %></div></section>
 <%- include("coord") %>
@@ -32,20 +44,9 @@
 <form method="post" action="<%= path %>/task" class="stack"><input required name="title" placeholder="<%= tr("Nästa åtgärd") %>" aria-label="<%= tr("Uppgift") %>"><div class="line"><select name="team" aria-label="<%= tr("Tilldela team") %>"><% for(const g of teams){ %><option><%= g %></option><% } %></select><button class="secondary"><%= tr("Tilldela uppgift") %></button></div></form></section><% } %>
 <section class="panel narrative-panel" id="links"><h2><%= tr("Relaterade ärenden") %></h2>
 <% for(const l of links){ %><a class="row" href="/poc/cases/<%= l.id %>"><%= num(l.id) %> · <%= tr(l.kind) %> · <%= l.title %></a><% } if(!links.length){ %><p><%= tr("Inga länkar ännu.") %></p><% } if(can("work")){ %>
-<form method="post" action="<%= path %>/link" class="line"><input required name="other" placeholder="<%= tr("Ärende-ID inom samma kund") %>" aria-label="<%= tr("Ärendenummer") %>"><button class="secondary"><%= tr("Länka") %></button></form><% } %></section>
+<form method="post" action="<%= path %>/link" class="line"><input required name="other" data-pick="case" data-cid="<%= t.cid %>" data-skip="<%= t.id %>" placeholder="<%= tr("Ärende-ID inom samma kund") %>" aria-label="<%= tr("Ärendenummer") %>"><button class="secondary"><%= tr("Länka") %></button></form><% } %></section>
 </div>
-<div class="case-column case-updates-column"><div class="column-heading"><span class="eyebrow"><%= tr("SAMARBETE") %></span><h2><%= tr("Uppdateringar") %></h2></div>
-<section class="panel" id="dialog"><div class="panel-title"><h2><%= tr("Uppdateringshistorik") %></h2></div>
-<div class="timeline-list"><% for(const e of events){ %>
-<details class="timeline-entry <%= e.internal?'internal':'' %>" <%= e===events[0]?'open':'' %>><summary><strong><%= e.author %></strong><time><%= date(e.at) %></time><span class="chip <%= e.internal?'purple':'green' %>"><%= e.internal?tr("Intern"):tr("Kundsynlig") %></span><span><%= tr(e.channel) %><%= e.mail?(e.channel.startsWith("SMTP")?tr(" · Inlämnat till SMTP"):tr(" · Signatur verifierad")):"" %></span></summary>
-<div class="comment-body"><%= e.body %></div><% if(e.mail){ %><a href="<%= path %>/mail/<%= e.id %>" class="text-button"><%= tr("Hämta krypterat brev (.eml)") %></a><% } %></details><% } %></div>
-<% if(can("reply")||can("work")){ %>
-<form method="post" action="<%= path %>/post" class="comment-form stack">
-<% if(staff&&can("reply")){ %><select id="template" aria-label="<%= tr("Svarsmall") %>"><option value=""><%= tr("Infoga svarsmall…") %></option><% for(const [name,text] of Object.entries(templates)){ %><option value="<%= tr(text).replace('{id}',num(t.id)) %>"><%= tr(name) %></option><% } %></select><script src="/poc/static/template.js" defer></script><% } %>
-<textarea name="body" aria-label="<%= tr("Kommentar") %>" required maxlength="10000" rows="4" placeholder="<%= tr("Skriv en kommentar…") %>"></textarea>
-<div class="line"><% if(staff){ %><select name="mode" aria-label="<%= tr("Kanal") %>"><% if(can("work")){ %><option value="Intern"><%= tr("Intern anteckning") %></option><% } if(can("reply")){ %><option value="Portal"><%= tr("Kundsynlig kommentar") %></option><% if(can("mail")&&!secure){ %><option value="S/MIME"><%= tr("E-post · S/MIME") %></option><option value="OpenPGP"><%= tr("E-post · OpenPGP") %></option><% if(external){ %><option value="SMTP S/MIME"><%= tr("SMTP · S/MIME till") %> <%= external %></option><option value="SMTP OpenPGP"><%= tr("SMTP · OpenPGP till") %> <%= external %></option><% } %><% }} %></select><% } %><button class="primary"><%= tr("Skicka") %></button></div>
-<% if(staff&&!secure&&can("mail")&&can("reply")){ %><small><%= tr("Lokal e-post går mellan") %> <%= t.team.toLowerCase() %><%= tr("@cdc.example och") %> <%= t.cid.toLowerCase() %><%= tr("@cdc.example i demon. Kunden ser brevet i dialogen.") %></small><% } %>
-</form><% } %></section>
+<div class="case-column case-updates-column">
 <section id="files" class="panel attachments"><h2><%= tr("Bilagor") %></h2>
 <% for(const f of files){ %><article class="row"><a class="text-button" href="<%= path %>/files/<%= f.id %>"><%= f.name %></a> · <%= f.internal?tr("Intern"):tr("Kundsynlig") %><br><small>SHA-256 · <%= f.sha %></small></article><% } %>
 <% if(can("reply")||can("work")){ %><form class="stack" method="post" enctype="multipart/form-data" action="<%= path %>/files"><label><%= tr("Syntetisk fil · högst 2 MiB") %><input name="file" type="file" required></label>
@@ -67,7 +68,7 @@
 <% if(fields.length===2&&can("work")){ %><details id="contact" class="pad"><summary><%= tr("Redigera kontakt och referens") %></summary><form method="post" class="stack" action="<%= path %>/contact"><label><%= tr("Kontakt") %><input name="contact" value="<%= t.contact %>"></label><label><%= tr("Referens") %><input name="ref" value="<%= t.ref %>"></label><button class="secondary"><%= tr("Spara") %></button></form></details><% } %></section><% } %>
 <% if(can("work")){ %>
 <form class="panel assignment-panel stack" id="assign" method="post" action="<%= path %>/assign"><h2><%= tr("Ansvar och delegering") %></h2><input type="hidden" name="revision" value="<%= t.revision %>">
-<% for(const [label,key,opts] of [[tr("Funktion"),"team",teams],[tr("Ansvarig"),"owner",["",...people.map(p=>p.name)]],[tr("Ärendetyp"),"kind",kinds],[tr("Prioritet"),"priority",priorities],["Status","status",statuses]]){ %>
-<label><%= label %><select name="<%= key %>"><% for(const [k,v] of Array.isArray(opts)?opts.map(o=>[o,o||tr("Ej tilldelat")]):Object.entries(opts)){ %><option value="<%= k %>" <%= t[key]===k?"selected":"" %>><%= key==="kind"?tr(v):v %></option><% } %></select></label><% } %>
+<% for(const [label,key,opts] of [[tr("Funktion"),"team",teams],[tr("Ansvarig"),"owner",null],[tr("Ärendetyp"),"kind",kinds],[tr("Prioritet"),"priority",priorities],["Status","status",statuses]]){ %>
+<label><%= label %><% if(!opts){ %><input data-pick="work" data-ticket="<%= t.id %>" data-cid="<%= t.cid %>" name="owner" value="<%= t.owner %>"><% }else{ %><select name="<%= key %>"><% for(const [k,v] of Array.isArray(opts)?opts.map(o=>[o,o||tr("Ej tilldelat")]):Object.entries(opts)){ %><option value="<%= k %>" <%= t[key]===k?"selected":"" %>><%= key==="kind"?tr(v):v %></option><% } %></select><% } %></label><% } %>
 <button class="primary"><%= tr("Spara ändringar") %></button></form><% } %>
 </aside></div>

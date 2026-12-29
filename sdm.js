@@ -1,3 +1,4 @@
+import { person, covers } from "./enterprise/security.js";
 import {
   all,
   one,
@@ -5,7 +6,6 @@ import {
   transaction,
   allowed,
   personal,
-  internalUsers,
   memberships,
   audit,
 } from "./store.js";
@@ -71,7 +71,7 @@ function openQueue(customers, u) {
 }
 export function customerContext(customers, u) {
   // Reevaluate assignments on every request, including if an account lost access.
-  const managers = personal(u) && allowed(u, "admin") ? internalUsers() : [];
+
   for (const c of customers) {
     const manager = one(
       "select u.name,u.role,u.active,u.cid,u.rules from managers m join users u on u.name=m.person where m.cid=? and u.cid is null",
@@ -85,7 +85,6 @@ export function customerContext(customers, u) {
   return {
     services,
     serviceKeys,
-    managers,
     mine,
     pending,
     states,
@@ -143,7 +142,14 @@ export function attachSDM(
     can(r, "admin");
     const c = customer(r, s, r.params.cid);
     const name = field(r.body.manager, 50, 0);
-    check(!name || internalUsers().some((p) => p.name === name));
+    const candidate = name && person(name);
+    check(
+      !name ||
+        (candidate &&
+          !candidate.cid &&
+          allowed(candidate, "read") &&
+          covers(candidate, c.cid)),
+    );
     transaction(() => {
       check(
         run(

@@ -1,7 +1,5 @@
 <fieldset data-required-message="<%= tr('Välj minst en roll.') %>" class="role-picker">
 <legend><%= tr("Roller · välj minst en") %></legend>
-<div class="line"><% for(const g of roleOptions(customerRole)){ %>
-<label><input name="role" type="checkbox" value="<%= g %>" <%= selected.includes(g)?"checked":"" %>> <%= tr(g) %></label>
-<% } %></div>
-<small><%= customerRole?tr("Kundläsare kan som standard läsa ärenden och se nyckeltal. Kund ger även skrivrättigheter."):tr("SOC, IRT, TI och Pentest ger åtkomst till teamens arbete. SDM visar Mina kunder. Tilldela ansvar på kundkortet.") %></small>
+<select aria-label="<%= tr('Roller · välj minst en') %>" required multiple name="role" data-pick="local"><% for(const g of roleOptions(customerRole)){ %><option value="<%= g %>" <%= selected.includes(g)?"selected":"" %>><%= tr(g) %></option><% } %></select>
+<details><summary><%= L("Om rollerna","About roles") %></summary><small><%= customerRole?tr("Kundläsare kan som standard läsa ärenden och se nyckeltal. Kund ger även skrivrättigheter."):tr("SOC, IRT, TI och Pentest ger åtkomst till teamens arbete. SDM visar Mina kunder. Tilldela ansvar på kundkortet.") %></small></details>
 </fieldset>

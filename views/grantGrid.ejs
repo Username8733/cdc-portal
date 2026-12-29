@@ -1,0 +1,11 @@
+<% const defs=[
+ ["read",0,L("Ärenden","Cases")],["create",1,L("Ärenden","Cases")],["work",2,L("Delegering","Delegation")],["reply",2,L("Kunddialog","Replies")],["ioc",2,L("Indikatorer","Indicators")],
+ ["profile",0,L("Kundprofil","Client profile")],["edit",2,L("Register","Records")],["contracts",2,L("Avtal","Contracts")],["time",2,L("Tid","Time")],["hunt",2,L("Hotjakt","Hunting")],["detection",2,L("Detektion","Detection")],["request",1,L("Auditbegäran","Audit request")],["export",3,L("Export","Export")],["approve",3,L("Godkänna","Approve")],["ackFlash",3,L("Kvittera flash","Acknowledge flash")]
+]; %>
+<div class="table-wrap grantGrid"><table><thead><tr><% for(const n of [L("Funktion","Function"),L("Läsa","Read"),L("Skapa","Create"),L("Ändra","Edit"),L("Övr.","Other"),L("Källa","Source")]){ %><th><%= n %></th><% } %></tr></thead><tbody>
+<% for(const [k,col,label] of defs){
+ const mutable=groupRights(cid).includes(k), from=(g?.roles||[]).filter(n=>Object.hasOwn(rights,k)?JSON.parse(groups.find(x=>x.name===n).grants).includes(k):roleCapability(n,k)), yes=g?.permissions.includes(k);
+ if(!mutable&&!from.length)continue; %>
+<tr><td><%= label %></td><% for(let i=0;i<4;i++){ %><td><% if(i!==col){ %>·<% }else if(mutable){ %><input aria-label="<%= label+' · '+k %>" type="checkbox" name="permission" value="<%= k %>" <%= yes?"checked":"" %> <%= write?"":"disabled" %>><% }else{ %>✓<% } %></td><% } %>
+<td><% if(mutable){ %><span class="directGrant"><%= L("Explicit","Explicit") %></span><% } %><%= from.length?L("Ärvd","Inherited")+" · "+from.join(" / "):"" %></td></tr><% } %></tbody></table></div>
+<small><%= L("Kryssrutor styr gruppens egna tillägg. ✓ visar enbart rollarv. Källan visar vilka medlemsroller som ger rättigheten, även när rutan är tom. Personliga avslag och uppdrag gäller per medlem.","Boxes grant group permissions. ✓ indicates role inheritance only. Source lists member roles granting access even with unchecked boxes. Individual denials and assignments still apply.") %></small>

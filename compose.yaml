@@ -2,7 +2,7 @@ name: cdc-portal2-lab
 services:
   portal:
     build: .
-    image: cdc-poc:2.0.0
+    image: cdc-poc:2.0.1
     environment:
       CDC_EXERCISE: ${CDC_EXERCISE:-0}
       CDC_CHAT: ${CDC_CHAT:-}

@@ -2,8 +2,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <% const current=nav.active(page==="rota"?(soc?"soc":"duty"):page,page==="capacity"&&internalHome?"internal":typeof m!=="undefined"?m?.kind:null),group=nav.menu.find(g=>g.id===current?.area),ico=icon=>include("icon",{icon}) %>
 <title><%= portal.label %> · <%= current?.label||tr("Min profil") %></title>
-<% for(const f of ["portal","app","brand","shell"]){ %><link rel="stylesheet" href="/poc/static/<%= f %>.css"><% } %>
-<script src="/poc/static/shell.js" defer></script></head><body class="portal2">
+<% for(const f of ["portal","app","brand","shell","workspace"]){ %><link rel="stylesheet" href="/poc/static/<%= f %>.css"><% } %>
+<script src="/poc/static/shell.js" defer></script><% if(["admin","groups"].includes(page)){ %><script src="/poc/static/directory.js" defer></script><% } %><link rel="stylesheet" href="/poc/static/picker.css"><script defer src="/poc/static/picker.js"></script><script defer src="/poc/static/guidance.js"></script></head><body class="portal2">
 <a class="skip" href="#content"><%= L("Gå till innehållet","Skip to content") %></a>
 <header class="top">
 <% if(nav.menu.length){ %><button id="navButton" aria-controls="rail" aria-expanded="false" aria-label="<%= tr('Huvudmeny') %>"><%- ico("menu") %></button><% } %>
@@ -24,10 +24,10 @@
 <nav id="rail" aria-label="<%= L('Arbetsytor','Workspaces') %>">
 <% for(const g of nav.menu){ %><div class="<%= g===group?'selectedGroup':'otherGroup' %>">
 <% if(staff){ %><h2><%= g.label %></h2><% } %>
-<% for(const x of g.items){ %><a href="/poc<%= x.path %>" <%- x===current?'aria-current="page"':'' %>><%- ico(x.icon) %><%= x.label %></a><% } %>
+<% const mainIds=["home","cases","services","bulletin","reports","inbox"],more=staff?[]:g.items.filter(x=>!mainIds.includes(x.id));for(const x of g.items.filter(x=>!more.includes(x))){ %><a href="/poc<%= x.path %>" <%- x===current?'aria-current="page"':'' %>><%- ico(x.icon) %><%= x.label %></a><% }if(more.length){ %><details class="moreNav"><summary><%= more.includes(current)?current.label:L("Mer","More") %> ⌄</summary><div><% for(const x of more){ %><a href="/poc<%= x.path %>" <%- x===current?'aria-current="page"':'' %>><%- ico(x.icon) %><%= x.label %></a><% } %></div></details><% } %>
 </div><% } %>
 </nav>
-<main><span tabindex="-1" id="content"></span>
+<main data-page="<%= page %>" data-staff="<%= staff %>" data-model="<%= typeof m==='undefined'?'':m?.kind %>"><span tabindex="-1" id="content"></span>
 <% if(typeof news!=="undefined"&&news.length){ %><%- include("news") %><% } %>
 <% if(page==="locked"){ %><%= tr("Ingen vy tilldelad. Kontakta administratören.") %><% }else{ %><%- include(page) %><% } %>
 <footer class="workspace-footer"><span><%= tr("Intern utvärdering · Enbart syntetiska data") %></span><span><%= portal.contact %></span></footer>

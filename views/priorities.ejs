@@ -1,5 +1,5 @@
 <% const work=open.filter(t=>staff?t.owner===me:t.status==="WaitingCustomer"),incidents=open.filter(t=>t.kind==="Incident"),marks={ack:L("Kvittens","Acknowledgement"),analysis:L("Analys","Analysis"),notify:L("Notifiering","Notification"),contain:L("Inneslutning","Containment"),resolve:L("Lösning","Resolution"),update:L("Uppdatering","Update")}, cases=arr=>{ for(const t of arr.slice(0,5)){ %><a href="/poc/cases/<%= t.id %>" class="row pad"><b><%= num(t.id) %></b> · <%= t.title %><small> · <%= tr(statuses[t.status]) %></small></a><% } if(!arr.length){ %><p><%= L("Inga aktuella ärenden","No current cases") %></p><% }} %>
-<div class="pair">
+<div class="pair actionGrid">
 <section class="panel pad"><h2><%= staff?L("Mina öppna ärenden","My open cases"):L("Vi behöver ert svar","Your reply is needed") %> · <%= work.length %></h2><% cases(work) %>
 <a href="/poc/cases?<%= staff?'mine=1&status=open':'status=WaitingCustomer' %>&amp;cid=<%= encodeURIComponent(q.cid||'') %>&amp;days=<%= encodeURIComponent(q.days||'') %>"><%= tr("Visa alla") %> ›</a></section>
 <section class="panel pad"><h2><%= L("Närmast SLA-frist","Upcoming SLA deadlines") %></h2>
@@ -8,11 +8,5 @@
 <section class="panel pad"><h2><%= L("Aktiva incidenter","Active incidents") %> · <%= incidents.length %></h2><% cases(incidents) %></section>
 <% if(staff){ %>
 <section class="panel pad"><h2><%= L("Saknar ansvarig","Unassigned") %></h2><% cases(open.filter(t=>!t.owner)) %></section>
-<% }else{ %><section class="panel pad stack"><h2><%= L("Er kundleverans","Your service delivery") %></h2>
-<b>SDM · <%= customers[0].manager||L("Ej tilldelad","Unassigned") %></b>
-<a href="/poc/meetings/<%= customers[0].cid %>"><%= L("Möten och journal","Meetings and minutes") %> ›</a>
-<a href="/poc/services"><%= tr("Tjänster") %> ›</a>
-<a href="/poc/reports"><%= tr("Rapporter") %> ›</a>
-<% for(const p of publications){ %><a href="/poc/registry/<%= p.kind %>?cid=<%= p.cid %>&amp;id=<%= p.id %>"><%= p.title %> · <%= date(p.at) %></a><% } %>
-</section><% } %></div>
+<% } %></div>
 <% if(!staff){ %><section class="panel pad"><h2><%= L("Senast registrerade ärenden","Recently opened cases") %></h2><% cases(rows) %></section><% } %>

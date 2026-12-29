@@ -1,0 +1,5 @@
+<section class="panel pad entry-form stack"><h1><%= L("Granska ändring","Review change") %></h1>
+<p><%= review.state==="1"?L("Aktivera följande konton","Enable these accounts"):L("Inaktivera följande konton och avsluta deras sessioner","Disable these accounts and end their sessions") %></p>
+<form action="/poc/admin/status" method="post" class="stack"><input type="hidden" name="state" value="<%= review.state %>">
+<ul><% for(const n of review.names){ %><li><b><%= n %></b><input type="hidden" name="account" value="<%= n %>"></li><% } %></ul>
+<div class="line"><button class="primary" name="confirm" value="<%= review.key %>"><%= L("Bekräfta ändring","Confirm changes") %></button><a class="secondary" href="/poc/admin"><%= tr("Avbryt") %></a></div></form></section>

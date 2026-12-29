@@ -1,6 +1,6 @@
-# Testprotokoll för CDC Portal 2.0.0
+# Testprotokoll för CDC Portal 2.0.1
 
-**29 december 2026 · Schema 11 · Syntetisk testmiljö**
+**30 december 2026 · Schema 11 · Syntetisk testmiljö**
 
 Versionen är avsedd för intern utvärdering. Testerna gäller de scenarier som beskrivs här. Den fullständiga övningen startar med 10 kunder, 30 konton, 83 ärenden, 269 registerposter, 18 aktiviteter, 179 observationer och 438 relationer. Antal och tidsfrister kan ändras under användning.
 
@@ -10,15 +10,17 @@ Versionen är avsedd för intern utvärdering. Testerna gäller de scenarier som
 
 | Prov | Resultat |
 |---|---|
-| Node.js 26.7.0 lokalt och 24.24.0 i Docker | 72 av 72 godkända i varje miljö, inga överhoppade |
-| Chromium i ljust och mörkt tema | 195 av 195 per tema, nio konton, svenska i 390 och 1440 px, engelska i 768 px |
+| Node.js 26.7.0 lokalt och 24.24.0 i Docker | 74 av 74 godkända i varje miljö, inga överhoppade |
+| Chromium i ljust och mörkt tema | 204 av 204 per tema, nio konton, svenska i 390 och 1440 px, engelska i 768 px |
 | Användarflöden i separat övning | 10 av 10 godkända, inklusive mobil kvittens och kontroll av kundläsare |
-| Indikatorer och graf | 357 behöriga ärendelänkar, 117 detaljläsningar, 357 grafanrop och 357 JSON-exporter. Samtliga 5 367 förväntade avvisningar gav 404 |
-| Blandade läsningar och exporter | 12 konton, 92 anrop på 1 031 ms i en lokal körning. Median 124 ms, p95 279 ms, max 304 ms. Inloggning ingår inte |
-| Kontroller av testinstallationen | 200 kontroller med 12 roller före växling, följt av 200 via HTTPS inklusive 62 väntade avvisningar per körning |
-| Uppgradering i isolering | Tidigare scheman 7, 9 och 10 till 11, upprepade starter och återgång i separata prov. Dessutom 120 HTTPS-kontroller med nio konton mot en tillfälligt uppgraderad övningskopia |
-| Funktionspost | Lokal GreenMail 2.1.19 med Java 21 för S/MIME och OpenPGP, SMTP och IMAP. Signatur och dekryptering med GnuPG 2.2.40 i separat prov |
-| Bildguide | 152 unika PNG-filer från två nya övningar |
+| Indikatorer och graf i 2.0.0 | 357 behöriga ärendelänkar, 117 detaljläsningar, 357 grafanrop och 357 JSON-exporter. Samtliga 5 367 förväntade avvisningar gav 404 |
+| Blandade läsningar och exporter i 2.0.0 | 12 konton, 92 anrop på 1 031 ms i en lokal körning. Median 124 ms, p95 279 ms, max 304 ms. Inloggning ingår inte |
+| Kontroller av testinstallationen | 12 roller via intern HTTPS. Se även [visuell granskning](portal2/visual-review/README.md) |
+| Tidigare prov av schema 11 i isolering | Tidigare scheman 7, 9 och 10 till 11, upprepade starter och återgång i separata prov. Dessutom 120 HTTPS-kontroller med nio konton mot en tillfälligt uppgraderad övningskopia |
+| Funktionspost, tidigare prov i 2.0 | Lokal GreenMail 2.1.19 med Java 21 för S/MIME och OpenPGP, SMTP och IMAP. Signatur och dekryptering med GnuPG 2.2.40 i separat prov |
+| Bildguide | 228 unika PNG-filer från två nya övningar |
+
+[Personval, 3 000 interna konton och 19 kompletterande skärmbilder](portal2/usability/README.md)
 
 ## Vad har kontrollerats?
 
@@ -52,13 +54,13 @@ Tabellen visar exempel från startkonfigurationen. Roller, gruppmedlemskap, kund
 
 ## Status per kravområde
 
-| Område | Verifiering i 2.0.0 |
+| Område | Verifiering i 2.0.1 |
 |---|---|
 | Navigation, språk, teman, mobil | Delvis. De redovisade Chromium-vyerna och tangentbordsproven är godkända. Fullständig granskning med hjälpmedel och fysiska enheter återstår |
 | Intern och extern åtkomst, administration, audit | Godkänt i testade rollkombinationer och kundgränser, inklusive nekade anrop |
 | Jour, SOC-schema, kapacitet, årshjul och möten | Godkänt i övningen inklusive tidsomställning, undantag och kalenderurval |
 | Banner, flash, kritiska incidenter, kundkort och ärenden | Godkänt med lokala mottagare. Externa kanaler ingår inte i övningen |
-| Indikatorer och graf | Godkänt med syntetiskt underlag. Externa källor har inte provats i drift |
+| Indikatorer och graf i 2.0.0 | Godkänt med syntetiskt underlag. Externa källor har inte provats i drift |
 | Driftsättning | Ny installation, isolerad migrering, omstarter och återgång provade. Löpande säkerhetskopiering och återläsning ingår inte i demon |
 
 ## Upprepa proven

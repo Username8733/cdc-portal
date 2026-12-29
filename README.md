@@ -1,10 +1,10 @@
 # CDC Portal 2.0
 
-**Version 2.0.0 · Intern demo · Svenska och engelska**
+**Version 2.0.1 · Intern demo · Svenska och engelska**
 
 Prova hur en säkerhetsincident går från kundens första rapport till en samordnad insats. Följ samma ärende som kund, analytiker och incidentledare. Se vilka uppgifter rollerna får dela, vem som ansvarar för nästa åtgärd och när kunden behöver ett svar.
 
-[Kom igång](#starta-en-övning) · [Användarguide](docs/PORTAL_2.md) · [Alla bilder](docs/VIEWS_2.md) · [Bygg och installation](docs/BUILD_2.md) · [Tester och behörigheter](docs/ACCEPTANCE_2.md)
+[Kom igång](#starta-en-övning) · [Användarguide](docs/PORTAL_2.md) · [Alla bilder](docs/VIEWS_2.md) · [Före och efter](docs/portal2/visual-review/README.md) · [Bygg och installation](docs/BUILD_2.md) · [Tester och behörigheter](docs/ACCEPTANCE_2.md)
 
 ![Lägesbild för SOC med ärendekö och tidsfrister](docs/portal2/light/soc-home-1440.png)
 
@@ -51,6 +51,22 @@ npm start
 Öppna [https://localhost:8443/poc/](https://localhost:8443/poc/). Kontrollera och betro övningens certifikat `$STATE/web-localhost.crt` i testprofilen. Kontona genereras i `$STATE/konton.json`. Skydda katalogen och behåll samma sökväg för omstart. Övningen fyller endast en ny databas. Stoppa med Ctrl+C. Välj en ny, tom katalog för en oberoende övning.
 
 Det finns också en [Docker-guide](docs/BUILD_2.md) och [anvisningar för ett förberett offlinepaket](docs/PACKAGE_2.md). Kör `npm test` för isolerade funktionstester.
+
+## Sökbara val och hjälp
+
+Öppna Skapa ärende och skriv en bokstav under Kopia till. Välj konto med Enter eller tryck på namnet. Öppna frågetecknet bredvid Prioritet. [Se personval, hjälp och testresultat](docs/portal2/usability/README.md).
+
+![Sök efter gruppmedlemmar](docs/portal2/usability/members-light-1440.png)
+
+## Visuell uppdatering i 2.0.1
+
+Öppna **Administration → Användare** och välj ett namn för att arbeta i sidopanelen. Välj **Grupper → SOC · Analys → Behörigheter** i en ny övning. Matrisen visar vilka rättigheter medlemsrollerna redan ger och vilka tillägg administratören kan spara för gruppen.
+
+| Användare och kontodetaljer | Gruppens behörigheter |
+|---|---|
+| ![Vald användare och markering](docs/portal2/light/admin-admin-selected-1440.png) | ![Öppen gruppmatris](docs/portal2/dark/admin-admin-groups-permissions-1440.png) |
+
+[Årshjul](docs/portal2/light/manager-calendar-1440.png) · [Intern verksamhet](docs/portal2/dark/manager-internal-1440.png) · [Kundportal](docs/portal2/light/kund01-home-1440.png)
 
 ## Nytt i 2.0
 

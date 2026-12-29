@@ -1,12 +1,18 @@
-<section class="panel pad stack work-side" id="case-profile"><h2><%= L("Allvarlighetsgrad","Severity") %> · <%= priorities[meta?.severity] %></h2>
+<% if(has("profile")){ %><section class="panel pad stack work-side" id="case-profile"><% if(staff&&has("profile")){ %><h2><a href="/poc/work?cid=<%= t.cid %>">Customer 360 · <%= t.cid %> →</a></h2>
+<% if(route.missing.length){ %><small><%= L("Saknas","Missing") %> · <%= route.missing.join(", ") %></small><% } %>
+<% for(const x of route.schedule){ %><strong><%= x.d.team %> · <%= x.d.substitute||x.d.person %></strong><% }} %>
+<% if(has("profile")){for(const kind of ["contact","mandate","tool","escalation","asset","agreement","playbook","maintenance","doc"]){const list=relevant(kind);if(kind==="contact")list.sort((a,b)=>Number(!!b.d.address)-Number(!!a.d.address));if(!staff&&!list.length)continue; %>
+<div><a href="/poc/registry/<%= kind %>?cid=<%= t.cid %>"><%= workLabel(kind) %> →</a><% if(!list.length){ %><small><%= kind==="mandate"?L("Godkännande krävs","Approval required"):L("Uppgifter saknas","No data") %></small><% } %>
+<% for(const [idx,o] of list.slice(0,5).entries()){if(idx===2){ %><details><summary><%= L("Visa fler","More") %></summary><% } %><p><a href="/poc/registry/<%= kind %>?cid=<%= t.cid %>&amp;id=<%= o.id %>"><%= o.title %></a> <%= o.d.decision?({Allowed:L("Tillåtet","Allowed"),Approval:L("Godkännande krävs","Approval required"),Forbidden:L("Ej tillåtet","Forbidden")})[o.d.decision]||L("Okänt mandat","Unknown authority"):o.d.address||o.d.step||o.d.level||"" %>
+<% if(o.d.url){ %><a href="<%= o.d.url %>" target="_blank" rel="noopener noreferrer">↗ <%= L("Öppna","Open") %></a><% } %><small>v<%= o.version %> · <%= date(o.at) %></small></p><% }if(list.length>2){ %></details><% } %></div><% }} %></section><% } %><section class="panel pad stack work-side"><h2><%= L("Allvarlighetsgrad","Severity") %> · <%= priorities[meta?.severity] %></h2>
 <a class="secondary" href="/poc/operations?cid=<%= t.cid %>&ticket=<%= t.id %>">Major Incident →</a>
 <% if(has("request")){ %><a href="/poc/requests?ticket=<%= t.id %>"><%= L("Begär auditunderlag","Request audit evidence") %> →</a><% } %>
 <% if(canShare){ %><details><summary><%= L("Delningskrets","Sharing controls") %> · TLP</summary>
 <form method="post" class="stack" action="/poc/security/<%= t.id %>">
 <input type="hidden" name="version" value="<%= meta?.version %>">
 <select name="tlp"><% for(const v of tlps){ %><option <%= v===(classification?.tlp||"TLP:AMBER")?"selected":"" %>><%= v %></option><% } %></select>
-<label>TLP:RED · <%= L("Behöriga","Readers") %><input list="acl-users" name="acl" value="<%= acl.length?acl.map(x=>x.name).join(', '):me %>"></label>
-<datalist id="acl-users"><% for(const p of eligible){ %><option value="<%= p.name %>"></option><% } %></datalist><small><%= L("Välj namngivna konton och skilj dem åt med kommatecken.","Select named accounts separated by commas.") %></small><label><%= L("Förvaltare","Steward") %><input name="owner" value="<%= acl.find(x=>x.steward)?.name||me %>"></label>
+<label>TLP:RED · <%= L("Behöriga","Readers") %><input data-pick="acl" data-multi="csv" data-ticket="<%= t.id %>" data-cid="<%= t.cid %>" name="acl" value="<%= acl.length?acl.map(x=>x.name).join(', '):me %>"></label>
+<small><%= L("RED kräver namngivna läsare. Förvaltaren måste finnas bland dem.","RED requires named readers including the steward.") %></small><label><%= L("Förvaltare","Steward") %><input data-pick="steward" data-ticket="<%= t.id %>" data-cid="<%= t.cid %>" name="owner" value="<%= acl.find(x=>x.steward)?.name||me %>"></label>
 <label><%= L("Motivering","Reason") %><input name="reason" required></label>
 <small><%= L("Tidigare nedladdningar kan inte återkallas.","Earlier downloads cannot be recalled.") %></small>
 <button class="secondary"><%= tr("Spara") %></button></form></details><% } %></section>
@@ -21,10 +27,4 @@
 <% if(staff&&has("command")&&j.state==="conflict"){ %> · <%= j.recipient %> · <%= JSON.parse(j.payload).routePaused?L("Ändrad mottagare","Recipient changed"):L("Kontrollera åtkomst","Check access") %><% } %>
 <% if(["sent","queued"].includes(j.state)){ %> · <%= date(j.next) %><% }else if(j.ack){ %> · <%= date(j.ack) %><% } %>
 <% if(["sent","queued"].includes(j.state)){ %><form method="post" action="/poc/service/<%= t.id %>"><button name="job" value="<%= j.id %>" class="secondary"><%= L("Kvittera","Acknowledge") %></button></form><% } %></div><% } %>
-<% if(staff&&has("profile")){ %><h2><a href="/poc/work?cid=<%= t.cid %>">Customer 360 →</a></h2>
-<% if(route.missing.length){ %><small><%= L("Saknas","Missing") %> · <%= route.missing.join(", ") %></small><% } %>
-<% for(const x of route.schedule){ %><strong><%= x.d.team %> · <%= x.d.substitute||x.d.person %></strong><% }} %>
-<% if(has("profile")){for(const kind of ["contact","escalation","agreement","mandate","asset","tool","playbook","maintenance","doc"]){const list=relevant(kind);if(!staff&&!list.length)continue; %>
-<div><a href="/poc/registry/<%= kind %>?cid=<%= t.cid %>"><%= workLabel(kind) %> →</a><% if(!list.length){ %><small><%= kind==="mandate"?L("Godkännande krävs","Approval required"):L("Uppgifter saknas","No data") %></small><% } %>
-<% for(const o of list.slice(0,5)){ %><p><a href="/poc/registry/<%= kind %>?cid=<%= t.cid %>&amp;id=<%= o.id %>"><%= o.title %></a> <%= o.d.decision?({Allowed:L("Tillåtet","Allowed"),Approval:L("Godkännande krävs","Approval required"),Forbidden:L("Ej tillåtet","Forbidden")})[o.d.decision]||L("Okänt mandat","Unknown authority"):o.d.address||o.d.step||o.d.level||"" %>
-<% if(o.d.url){ %><a href="<%= o.d.url %>" target="_blank" rel="noopener noreferrer">↗ <%= L("Öppna","Open") %></a><% } %><small>v<%= o.version %> · <%= date(o.at) %></small></p><% } %></div><% }} %></section>
+</section>

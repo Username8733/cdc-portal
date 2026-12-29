@@ -8,13 +8,13 @@
 <input name="search" placeholder="<%= L('Sök objekt','Find object') %>"><input name="source" placeholder="<%= L('Källa','Source') %>"><input name="confidence" min="0" max="100" type="number" placeholder="Confidence">
 <input type="date" name="start" aria-label="<%= L("Från","From") %>"><input type="date" name="end" aria-label="<%= L("Till","To") %>">
 <button class="primary"><%= L("Filtrera","Filter") %></button></form>
-<section class="panel pad"><div class="line" id="tools">
+<div class="graphShell"><section class="panel pad"><div class="line" id="tools">
 <button id="expand" class="secondary"><%= L("Expandera","Expand") %></button><button id="fold" class="secondary"><%= L("Minimera","Collapse") %></button>
 <button id="center" class="secondary"><%= L("Centrera","Centre") %></button>
 <button class="secondary" id="fit"><%= L("Anpassa","Fit") %></button><button class="secondary" id="zoomIn" aria-label="<%= L("Zooma in","Zoom in") %>">＋</button><button class="secondary" id="zoomOut" aria-label="<%= L("Zooma ut","Zoom out") %>">−</button>
 <a class="primary" id="open" href="<%= current.url %>"><%= L("Öppna","Open") %> ↗</a>
 <% if(has("export")){ %><button type="button" class="secondary" id="download" aria-label="<%= L("Exportera graf som JSON","Export graph as JSON") %>">JSON ↓</button><% } %>
 </div><p id="graphState" role="status" aria-live="polite"></p><div id="canvas" role="region" aria-label="<%= L("Relationsgraf","Knowledge graph") %>"></div>
-<div class="line"><select id="nodes" aria-label="<%= L("Valt objekt","Selected object") %>"></select><button class="secondary" id="more"><%= L("Ladda fler","Load more") %></button></div><details class="graph-list"><summary><%= L("Synliga relationer","Visible links") %></summary><div id="visibleEdges"></div></details><section id="metadata" class="break" aria-live="polite"></section></section>
+<div id="legend"></div></section><aside class="panel pad graphAside"><h2><%= L("Valt objekt","Selected object") %></h2><div class="line"><select id="nodes" data-pick="local" aria-label="<%= L("Valt objekt","Selected object") %>"></select><button class="secondary" id="more"><%= L("Ladda fler","Load more") %></button></div><section id="metadata" class="break" aria-live="polite"></section></aside></div><details class="graph-list panel pad"><summary><%= L("Synliga relationer","Visible links") %></summary><div id="visibleEdges"></div></details>
 <div class="work-grid"><%- include("watch") %><% if(can("ioc")){ %><%- include("relation") %><% } %></div>
 <script defer src="/poc/static/cytoscape.js"></script><script defer src="/poc/static/graph.js"></script>

@@ -292,11 +292,6 @@ export function attachRota(router, { view, go, can, field }) {
         teamAccess(r.u, k.split(" ")[0]) &&
         (!r.query.team || k.startsWith(r.query.team + " ")),
     );
-    const available = plan
-      ? query(
-          "select name from users where active and cid is null order by name",
-        )
-      : [];
     const options = plan
       ? slots().filter(
           (x) =>
@@ -320,7 +315,6 @@ export function attachRota(router, { view, go, can, field }) {
       roles,
       rows: display,
       selected,
-      available,
       options,
       edit,
       local,

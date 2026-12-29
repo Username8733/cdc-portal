@@ -1,7 +1,7 @@
 <form method="post" class="panel pad stack" action="/poc/relation" id="relation">
 <h2><%= L("Relation","Relationship") %></h2>
 <input type="hidden" name="id"><input type="hidden" name="version"><input type="hidden" name="src" value="<%= key %>">
-<label><%= L("Ärendets numeriska ID","Case ID") %><input name="ticket" type="number" value="<%= typeof items==='undefined'?'':items[0].ticket %>" required></label>
+<label><%= L("Ärendets numeriska ID","Case ID") %><input name="ticket" data-pick="case" data-cid="<%= cid %>" value="<%= typeof items==='undefined'?'':items[0].ticket %>" required></label>
 <label><%= L("Målobjekt","Target") %><input name="dst" list="objects" placeholder="t:81" required></label><datalist id="objects"><% for(const o of typeof choices==="undefined"?[]:choices){ %><option value="<%= o.id %>"><%= o.label %></option><% } %></datalist>
 <label><%= L("Samband","Relation") %><select name="kind"><option value="possible"><%= L("Möjligt","Possible") %></option><option value="confirmed"><%= L("Bekräftat","Confirmed") %></option><option value="co-observed"><%= L("Observerade tillsammans","Co-observed") %></option></select></label>
 <select name="direction" aria-label="<%= L("Riktning","Direction") %>"><option value="out">→</option><option value="in">←</option><option value="both">↔</option></select>

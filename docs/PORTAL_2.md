@@ -1,6 +1,8 @@
-# Användarguide för CDC Portal 2.0.0
+# Användarguide för CDC Portal 2.0.1
 
 [Starta övningen](../README.md) · [Bildguide](VIEWS_2.md) · [Testresultat och avgränsningar](ACCEPTANCE_2.md)
+
+[Söka personer, välja flera objekt och använda fälthjälp](portal2/usability/README.md)
 
 ## Använda portalen
 
@@ -13,6 +15,18 @@ Välj arbetsyta i sidhuvudet. På telefon öppnar menyknappen sidans navigation.
 * Global portalvisning omfattar även nytillkomna kunder under giltighetstiden. E-postkön skapas vid bekräftelse för då valda godkända kontakter med e-post som kontaktväg. Ändrat urval före bekräftelse kräver ny förhandsgranskning. Vid leverans prövas fortsatt åtkomst och kontaktväg. Kontakter som tillkommer efter bekräftelse får ingen automatisk kopia. En ny version ersätter den gamla och har egna kvitton. Återkallande avbryter återstående kö. Historiken visar kanalstatus per mottagare.
 * **Kundens startsida** visar egna svarskrav, incidenter, frister, SDM och länkar till möten och rapporter. Flash visas även i meddelandecentret. Öppna för att läsa. Kvittera separat om du har rättigheten. Första behöriga kvittensen räknas för kunden, varje individuellt kvitto sparas. Påminnelse begränsas till en per dygn och mottagare före kvittens. Kvittensen godkänner ingen åtgärd.
 * **Administration** har separata sidor för Användare och Grupper. Välj en användare för att granska roller och personliga undantag. Välj kund innan en kundgrupp skapas. Interna grupper tar bara interna medlemmar. Ny gruppadministration kräver även scope. Gruppens rättigheter adderas inom befintlig omfattning. Personligt avslag har företräde. TLP:RED kräver alltid namngiven ACL, även för en administratör. Klicka på en medlem för att granska rättighetens källa. Arkivering tar bort gruppens bidrag till effektiv åtkomst.
+
+## Användare och grupper
+
+Välj **Administration → Användare**. Sök på konto, visningsnamn eller e-post. Kombinera med roll, grupp, typ, aktiv status eller kundkod och uppdrag. Välj en rad för att se profilen intill listan. Under Effektiva behörigheter ser du roll, grupp och personligt beslut. Sparade kontoändringar loggar ut användaren. Gruppmedlemskap ändras via gruppens flik Medlemmar. Kunduppdrag ändras via Hantera omfattning.
+
+Med administratörsroll och behörighet för omfattning kan du markera aktiva eller inaktiva konton på en sida, granska listan och bekräfta ett statusbyte inom fem minuter. Markera en status åt gången. Det egna kontot och administratörer är skyddade. Om ändringen skulle lämna ett RED-ärende utan behörig förvaltare avvisas hela urvalet.
+
+Välj **Grupper → Ny grupp**. För en kundgrupp väljer du först kund och byter omfattning före inmatning. I panelen finns Översikt, Medlemmar och Behörigheter. Välj konton inom samma omfattning. Matrisen skiljer personernas rollarv från explicita grupptillägg. Ett tomt kryss återkallar bara gruppens tillägg. Öppna en medlems effektiva rättigheter för att kontrollera personliga undantag. TLP:RED tilldelas separat. Grundroller administreras under **Administration → Grundroller**.
+
+När CDC_EXERCISE är aktivt och en märkt övning helt saknar grupper skapas sju övningsgrupper utan extra rättigheter. Befintliga grupper och användarprofiler lämnas orörda. Schema 11 är oförändrat.
+
+Årshjulets månadsnamn öppnar månaden. En färgad båge öppnar den aktuella kategorin för månaden. Använd pilarna för att byta månaden intill hjulet. Kalenderexporten följer urvalet.
 
 ## Arbeta med ärenden och hotinformation
 

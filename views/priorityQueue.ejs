@@ -1,5 +1,5 @@
 <% const rank=t=>["Critical","High","Medium","Low"].indexOf(t.severity),due=t=>t.deadlines[0]?.due??Infinity
-const top=[...open].sort((a,b)=>rank(a)-rank(b)||due(a)-due(b)||b.id-a.id).slice(0,7) %>
+const top=[...open].sort((a,b)=>rank(a)-rank(b)||due(a)-due(b)||b.id-a.id).slice(0,5) %>
 <section class="panel queuePanel">
 <div class="panel-title"><h2><%= L("Prioriterad ärendekö","Priority queue") %></h2><a href="<%= queueLink({onlyOpen:'1',sort:'severity',dir:'asc'}) %>"><%= tr("Visa alla") %> ›</a></div>
 <div class="table-wrap"><table class="liveQueue"><thead><tr><th><%= tr("Ärende") %></th><th><%= tr("Kund") %></th><th><%= L("Allvar","Severity") %></th><th>SLA</th><th><%= tr("Ansvar") %></th></tr></thead><tbody>
@@ -7,5 +7,5 @@ const top=[...open].sort((a,b)=>rank(a)-rank(b)||due(a)-due(b)||b.id-a.id).slice
 <tr><td><a href="/poc/cases/<%= t.id %>"><b><%= num(t.id) %></b><span><%= t.title %></span></a></td><td><%= t.cid %><small><%= statuses[t.status] %></small></td>
 <td><span class="chip <%= t.severity==='Critical'?'red':t.severity==='High'?'orange':'purple' %>"><%= priorities[t.severity]||"—" %></span></td>
 <td><a href="/poc/cases/<%= t.id %>#sla"><span class="chip <%= t.sla==='Late'?'red':t.sla==='At risk'?'orange':t.sla==='On time'?'green':'' %>"><%= slaLabel(t.sla) %></span><% if(d){ %><small><%= date(d.due) %></small><% } %></a></td>
-<td><%= t.team %><small><%= t.owner||tr("Ej tilldelat") %></small></td></tr><% } %>
+<td><%- include("mark",{value:t.team,tone:t.team}) %><small><%= t.owner||tr("Ej tilldelat") %></small></td></tr><% } %>
 </tbody></table></div><% if(!top.length){ %><p class="pad"><%= tr("Inga matchande ärenden.") %></p><% } %></section>

@@ -20,14 +20,26 @@
           .replace("@", "[@]")
       : value;
   }
-  const palette = [
-    "#004182",
-    "#326b85",
-    "#79409d",
-    "#11735b",
-    "#bc540f",
-    "#63457a",
-  ];
+  const styles = {
+    t: ["△", "#b71c38", "#ff8793"],
+    i: ["◎", "#285e9a", "#9dc7f3"],
+    r: ["◇", "#7139a5", "#d49aff"],
+    o: ["⊕", "#007470", "#46dbca"],
+    Malware: ["⚠", "#9c2c3a", "#ff9c9b"],
+    Path: ["↪", "#176148", "#74d6ae"],
+    Client: ["▣", "#254b93", "#84c8ff"],
+    Account: ["♙", "#8d4a0f", "#efbb77"],
+    Server: ["▥", "#185996", "#8ac7ff"],
+    Hunt: ["⌕", "#057064", "#5ee3d6"],
+    "ATT&CK": ["✧", "#1e4a91", "#96bbff"],
+    File: ["▤", "#167043", "#6ee6ac"],
+    SHA256: ["#", "#754716", "#f4b474"],
+    Campaign: ["⚑", "#703c97", "#d9a7ff"],
+    Detection: ["◈", "#92410d", "#f0b066"],
+  };
+  const family = (n) => styles[n.data("type")] || styles[n.id()[0]] || styles.o;
+  const clipped = (text, max = 20) =>
+    text.length > max ? text.slice(0, max - 1) + "…" : text;
   const cy = cytoscape({
     container: $("canvas"),
     minZoom: 0.15,
@@ -38,22 +50,20 @@
         selector: "node",
         style: {
           label: (n) =>
-            typeName(n.data("type")) + "\n" + showLabel(n).slice(0, 23),
+            family(n)[0] +
+            "  " +
+            typeName(n.data("type")) +
+            "\n" +
+            clipped(showLabel(n)),
           "text-wrap": "wrap",
-          "text-margin-y": 5,
-          "font-size": 12,
-          color: "#003259",
-          "background-color": (n) =>
-            palette[n.data("type").charCodeAt(0) % palette.length],
-          shape: (n) =>
-            ({
-              t: "round-rectangle",
-              i: "diamond",
-              r: "hexagon",
-              o: "ellipse",
-            })[n.id()[0]],
-          width: 42,
-          height: 42,
+          "text-valign": "center",
+          "text-halign": "center",
+          "font-weight": 600,
+          "font-size": 15,
+          "line-height": 1.35,
+          shape: "round-rectangle",
+          width: 187,
+          height: 62,
         },
       },
       {
@@ -66,8 +76,15 @@
             e.data("direction") === "in" ? "none" : "triangle",
           "source-arrow-shape": (e) =>
             e.data("direction") === "out" ? "none" : "triangle",
-          label: showLabel,
-          "font-size": 10,
+          label: (e) =>
+            e.data("label") === "co-observed"
+              ? lang
+                ? "Samobservation"
+                : "Co-observed"
+              : showLabel(e),
+          "font-size": 13,
+          "text-background-padding": 3,
+          "text-background-shape": "roundrectangle",
           "text-background-color": "white",
           "text-background-opacity": 1,
         },
@@ -84,12 +101,36 @@
   });
   function graphTheme() {
     const dark = document.documentElement.dataset.mode === "dark";
+    for (const entry of $("legend").children) {
+      const sample = cy
+        .nodes()
+        .find((n) => n.data("type") === entry.dataset.kind);
+      if (sample) entry.style.color = family(sample)[dark ? 2 : 1];
+    }
     cy.style()
       .selector("node")
       .style({
         color: dark ? "#e1efff" : "#132f4d",
-        "border-width": 1,
-        "border-color": dark ? "#91b5d7" : "#ffffff",
+        "border-width": (n) => (n.selected() ? 4 : 2),
+
+        "background-opacity": 1,
+        "background-color": (n) => {
+          const h = family(n)[dark ? 2 : 1];
+          const mix = n.selected() ? 0.21 : 0.09;
+          return (
+            "rgb(" +
+            [1, 3, 5]
+              .map((i, j) =>
+                Math.round(
+                  parseInt(h.slice(i, i + 2), 16) * mix +
+                    (dark ? [15, 28, 44][j] : 255) * (1 - mix),
+                ),
+              )
+              .join(",") +
+            ")"
+          );
+        },
+        "border-color": (n) => family(n)[dark ? 2 : 1],
       })
       .selector("edge")
       .style({
@@ -120,6 +161,31 @@
         showLabel(el.target());
     if (el.isNode()) title.href = d.url;
     panel.append(title);
+    if (el.isNode()) {
+      cy.nodes().unselect();
+      el.select();
+      const links = el.connectedEdges(),
+        heading = document.createElement("h3");
+      heading.textContent =
+        (lang ? "Synliga samband" : "Visible links") + " · " + links.length;
+      panel.append(heading);
+      for (const edge of links) {
+        const other =
+          edge.source().id() === el.id() ? edge.target() : edge.source();
+        const b = document.createElement("button"),
+          note = document.createElement("small");
+        b.type = "button";
+        b.className = "edgeFact";
+        note.textContent =
+          showLabel(edge) + " · " + edge.data("confidence") + " %";
+        b.append(
+          note,
+          document.createTextNode(family(other)[0] + " " + showLabel(other)),
+        );
+        b.onclick = () => present(edge);
+        panel.append(b);
+      }
+    }
     if (el.isEdge()) {
       const facts = document.createElement("dl");
       const stamp = (ms) =>
@@ -203,6 +269,7 @@
     if (el.isNode()) {
       key = el.id();
       $("nodes").value = key;
+      $("nodes").dispatchEvent(new Event("picker-sync"));
       $("open").href = el.data("url");
       $("more").disabled = !pages.get(key);
       if (edit) {
@@ -244,6 +311,7 @@
       edit.src.value = d.source;
       edit.dst.value = d.target;
     }
+    edit?.ticket.dispatchEvent(new Event("picker-sync"));
   }
   function graphStatus() {
     $("graphState").textContent = cy.edges().length
@@ -270,24 +338,60 @@
     retry.className = "secondary";
     retry.href = location.pathname + location.search;
     retry.textContent = lang ? "Försök igen" : "Try again";
+    for (const menu of document.querySelectorAll(".pickMenu")) menu.remove();
     document.querySelector("main").replaceChildren(message, retry);
     message.focus();
   }
   function layout() {
     graphStatus();
-    const centre = cy.getElementById(key);
-    const adjacent = centre.neighborhood().nodes();
-    cy.layout({
-      name: "concentric",
-      concentric: (n) => (n.id() === key ? 3 : adjacent.has(n) ? 2 : 1),
-      levelWidth: () => 1,
-      minNodeSpacing: 92,
-      avoidOverlap: true,
-      padding: 48,
-    }).run();
-    if (cy.zoom() < 0.64) {
-      cy.zoom(0.64);
-      cy.center(centre);
+    const focus = cy.getElementById(key);
+    // Keep the dominant hub in the middle when expanding a leaf.
+    const centre = cy
+      .nodes()
+      .reduce((best, n) => (n.degree() > best.degree() ? n : best), focus);
+    const others = cy.nodes().filter((n) => n.id() !== centre.id());
+    // Perimeter positions keep wide labels apart on both the top and side rows.
+    const count = others.length;
+    const cols = Math.max(2, Math.ceil(count / 4)),
+      side = Math.max(0, Math.ceil((count - 2 * cols) / 2));
+    const dx = Math.max(225, Math.min(312, (cy.width() - 210) / (cols - 1)));
+    const dy = Math.max(116, Math.min(197, (cy.height() - 94) / (side + 1)));
+    const rx = Math.max(255, ((cols - 1) * dx) / 2),
+      ry = Math.max(178, ((side + 1) * dy) / 2);
+    const points = [];
+    for (const dir of [-1, 1]) {
+      for (let i = 0; i < cols; i++)
+        points.push([dir * rx * (1 - (2 * i) / (cols - 1)), dir * ry]);
+      for (let i = 1; i <= side; i++)
+        points.push([-dir * rx, dir * ry * (1 - (2 * i) / (side + 1))]);
+    }
+    centre.position({ x: 0, y: 0 });
+    others.forEach((n, i) => {
+      const [x, y] = points[Math.floor((i * points.length) / count)];
+      n.position({ x, y });
+    });
+    cy.resize();
+    cy.fit(cy.nodes(), 22);
+    if (cy.zoom() > 1.1) {
+      cy.zoom(1.1);
+      cy.center();
+    }
+    if (cy.zoom() < 0.67) {
+      cy.zoom(0.67);
+      cy.center(focus);
+    }
+    const legend = $("legend");
+    legend.replaceChildren();
+    for (const type of new Set(cy.nodes().map((n) => n.data("type")))) {
+      const sample = cy.nodes().find((n) => n.data("type") === type);
+      const entry = document.createElement("span");
+      entry.style.color =
+        family(sample)[
+          document.documentElement.dataset.mode === "dark" ? 2 : 1
+        ];
+      entry.dataset.kind = type;
+      entry.textContent = family(sample)[0] + " " + typeName(type);
+      legend.append(entry);
     }
     const list = $("visibleEdges");
     list.replaceChildren();
@@ -322,6 +426,7 @@
     $("canvas").setAttribute("aria-busy", "true");
     $("tools").inert = true;
     $("nodes").disabled = true;
+    $("nodes").parentElement.inert = true;
     $("more").disabled = true;
     const q = new URLSearchParams(new FormData(form));
     q.set("node", id);
@@ -358,6 +463,7 @@
         $("canvas").removeAttribute("aria-busy");
         $("tools").inert = false;
         $("nodes").disabled = false;
+        $("nodes").parentElement.inert = false;
         $("more").disabled = !pages.get(key);
       }
     }
@@ -410,6 +516,7 @@
     $("nodes").replaceChildren();
     $("visibleEdges").replaceChildren();
     $("metadata").replaceChildren();
+    $("legend").replaceChildren();
     $("relation")?.reset();
     $("objects")?.replaceChildren();
     load(key);

@@ -24,7 +24,7 @@
 <h2><%= tr("Klassning") %></h2>
 <label><%= en?"Severity":"Allvarlighetsgrad" %><select name="severity"><% for(const [key,val] of Object.entries(priorities)){ %><option value="<%= key %>" <%= key==="Medium"?"selected":"" %>><%= val %></option><% } %></select></label>
 <% if(staff){ %><label><%= en?"Assignment (default team)":"Uppdrag (förvalt team)" %><input name="mission" maxlength="60"></label><% } %>
-<% if(has("acl")){ %><label>TLP:RED · <%= en?"Named staff, comma separated":"Namngiven personal, kommaseparerade" %><input name="acl" list="staff-names"></label><datalist id="staff-names"><% for(const x of directory.filter(p=>!p.cid)){ %><option value="<%= x.name %>"></option><% } %></datalist><% } %>
+<% if(has("acl")){ %><label>TLP:RED · <%= L("Namngiven personal","Named staff") %><input name="acl" data-pick="acl" data-multi="csv"></label><% } %>
 <label>Traffic Light Protocol · TLP 2.0<select name="tlp"><option value=""><%= tr("Ej klassat") %></option><% for(const code of tlps.filter(c=>c!=="TLP:RED"||has("acl"))){ %><option value="<%= code %>"><%= code %> · <%= tr({"TLP:RED":"Endast mottagarna","TLP:AMBER+STRICT":"Endast inom organisationen","TLP:AMBER":"Organisation och kunder vid behov","TLP:GREEN":"Inom berörd gemenskap","TLP:CLEAR":"Fri spridning"}[code]) %></option><% } %></select></label>
 <small><%= L("TLP styr delning. RED kräver namngivna interna mottagare och begränsar läsning av hela ärendet.","TLP governs sharing. RED restricts the entire case to named internal recipients.") %></small>
 <label>MITRE ATT&amp;CK<input name="technique" list="techniques" placeholder="T1071.004, T1078" maxlength="220" pattern="[Tt][0-9]{4}([.][0-9]{3})?([,; ]+[Tt][0-9]{4}([.][0-9]{3})?)*"></label>
@@ -36,11 +36,9 @@
 <section class="panel pad stack">
 <h2><%= tr("Kopia till") %></h2>
 <small><%= tr("Valda konton får en notis med länk till ärendet.") %></small>
-<div class="check-list" data-people="copy">
-<% for(const u of directory){ %><label><input type="checkbox" name="copy" value="<%= u.name %>"><%= u.display?u.display+" · "+u.name:u.name %></label><% } %>
-</div>
+<label><%= tr("Kopia till") %><input name="copy" data-pick="recipient" data-multi="repeat"></label>
 <label><%= tr("Externa e-postadresser") %><input name="external" type="email" multiple maxlength="2000" placeholder="team@example.com, info@example.com"></label>
-<small><%= tr("Separera adresser med komma. Adresserna sparas utan att mejl skickas.") %></small>
+<small><%= L("Separera med komma. Adresserna sparas utan utskick och ger ingen åtkomst.","Separate with commas. Addresses are stored without sending mail or granting access.") %></small>
 </section>
 <section class="panel pad stack">
 <h2><%= tr("Tagga personer och grupper") %></h2>

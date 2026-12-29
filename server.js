@@ -193,13 +193,18 @@ router.use((r, s, next) => {
     return r.method === "GET"
       ? s.status(r.path === "/" ? 200 : 401).render("login", { error: false })
       : s.sendStatus(401);
-  const u = r.u,
-    staff = personal(u);
+  const u = r.u;
   if (
     get("select 1 from limited where name=?", u.name) &&
     /^\/(admin|settings|mailboxes)(\/|$)/i.test(r.path)
   )
     check(false, 403);
+  next();
+});
+attachOptions(router);
+router.use((r, s, next) => {
+  const u = r.u,
+    staff = personal(u);
   const customers = all(
     "select c.*,p.prefix,p.services,p.revision,p.description from organisations c join profiles p on p.cid=c.cid where (? is null or c.cid=?) order by c.cid",
     u.cid,
@@ -276,6 +281,7 @@ router.post("/logout", (r, s) => {
   go(s, "/");
 });
 
+import { attachOptions } from "./enterprise/options.js";
 attachShell(router, { go });
 enterprise(router, { ticket, view, can, scope, go, check, field });
 attachPreferences(router, { can, check, view, field, go, sessions });
@@ -320,7 +326,20 @@ router.get("/", (r, s) => {
           .sort((a, b) => b.at - a.at)
           .slice(0, 5)
       : [];
+  const serviceTools =
+    access && cap(r.u, "profile")
+      ? [...new Set(cid ? [cid] : rows.map((t) => t.cid))].flatMap((id) =>
+          listFor(r.u, id, "tool")
+            .filter((o) => active(o.d) && !o.ticket)
+            .map((o) => ({
+              cid: id,
+              status: o.d.status,
+              platform: o.d.platform,
+            })),
+        )
+      : [];
   view(s, "home", {
+    serviceTools,
     ...result,
     deadlines,
     publications,
@@ -442,9 +461,7 @@ router.get("/customers", (r, s) => {
 router.get("/new", (r, s) => {
   can(r, "create");
   can(r, "read");
-  const cid = r.u.cid || s.locals.customers[0]?.cid;
   view(s, "new", {
-    directory: directory(r.u, cid),
     techniques: {
       ...techniques,
       ...Object.fromEntries(
@@ -465,7 +482,18 @@ router.get("/new/people", (r, s) => {
     s.locals.customers.some((c) => c.cid === cid),
     404,
   );
-  s.json(directory(r.u, cid));
+  const term = String(r.query.term || "")
+    .trim()
+    .toLowerCase();
+  s.json(
+    term
+      ? directory(r.u, cid)
+          .filter((x) =>
+            [x.name, x.display].some((v) => v?.toLowerCase().includes(term)),
+          )
+          .slice(0, 10)
+      : [],
+  );
 });
 router.post("/new/indicators", (r, s) => {
   can(r, "create");
@@ -587,11 +615,6 @@ router.get("/cases/:id", (r, s) => {
     id,
     t.cid,
   );
-  const people = staff
-    ? all(
-        "select name,role,rules,active,cid from users where active and cid is null",
-      ).filter((u) => allowed(u, "work") && allowed(u, "read"))
-    : [];
   view(s, "detail", {
     backToQueue: "/poc/cases?" + filters(r.query),
     t,
@@ -603,10 +626,8 @@ router.get("/cases/:id", (r, s) => {
     ...panel(t, r.u, s.locals),
     classification: one("select * from classification where ticket=?", id),
     recipients: recipients(t, r.u),
-    directory: allowed(r.u, "reply") ? directory(r.u, t.cid) : [],
     external: staff && !restricted(id) ? destination(t) : null,
     links,
-    people,
     customer: s.locals.customers.find((c) => c.cid === t.cid),
   });
 });
@@ -879,6 +900,16 @@ import {
   directory as userDirectory,
 } from "./enterprise/groups.js";
 attachGroups(router, { view, go, can, field });
+router.get("/admin/roles", (r, s) => {
+  can(r, "admin");
+  view(s, "baseRoles", {
+    groups: all("select * from groups"),
+    users: all("select name,role from users").map((u) => ({
+      ...u,
+      selected: memberships(u),
+    })),
+  });
+});
 router.get(["/admin", "/admin/user", "/admin/customer"], (r, s) => {
   can(r, "admin");
   const mode =
@@ -931,8 +962,70 @@ router.post("/admin/:op", (r, s) => {
   can(r, "admin");
   const b = r.body;
   let destination = "/admin";
+  let affected = [];
+  if (r.params.op === "status") {
+    check(r.u.role === "Admin" && !r.u.cid && cap(r.u, "scope"), 403);
+    const names = [...new Set([b.account].flat())];
+    const state = pick(b.state, ["0", "1"]);
+    check(
+      names.length > 0 &&
+        names.length <= 50 &&
+        names.every((n) => typeof n === "string"),
+    );
+    const session = sessions.get(sid(r));
+    const valid = () =>
+      names.every((n) => {
+        const u = person(n);
+        return (
+          u &&
+          u.name !== r.u.name &&
+          u.role !== "Admin" &&
+          !allowed(u, "admin") &&
+          !JSON.parse(u.rules).admin &&
+          u.active !== +state
+        );
+      });
+    check(valid(), 409);
+    if (!b.confirm) {
+      session.review = {
+        names,
+        state,
+        key: randomBytes(24).toString("hex"),
+        until: Date.now() + 300000,
+      };
+      return view(s, "statusReview", { review: session.review });
+    }
+    const review = session.review;
+    delete session.review;
+    check(
+      review &&
+        review.key === b.confirm &&
+        review.state === state &&
+        review.until > Date.now() &&
+        JSON.stringify(review.names) === JSON.stringify(names),
+      409,
+    );
+    affected = names;
+    destination = "/admin?changed=1";
+  }
   transaction(() => {
     switch (r.params.op) {
+      case "status": {
+        for (const n of affected) {
+          const u = person(n);
+          run("update users set active=? where name=?", +b.state, n);
+          accountAudit(
+            u.cid,
+            r.u.name,
+            "Kontostatus · " +
+              n +
+              " · " +
+              (b.state === "1" ? "aktivt" : "inaktivt"),
+          );
+          journal("users.status", n, u.cid, null, "ok", { active: +b.state });
+        }
+        break;
+      }
       case "customer": {
         const cid = field(b.cid, 7).toUpperCase();
         check(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(field(b.email)));
@@ -959,7 +1052,13 @@ router.post("/admin/:op", (r, s) => {
           serviceKeys.filter((x) => b[x] === "yes"),
         );
         if (b.manager) {
-          check(s.locals.managers.some((x) => x.name === b.manager));
+          const manager = user(b.manager);
+          check(
+            manager &&
+              !manager.cid &&
+              allowed(manager, "read") &&
+              covers(manager, cid),
+          );
           assign(cid, b.manager, r.u.name);
         }
         break;
@@ -1006,6 +1105,7 @@ router.post("/admin/:op", (r, s) => {
         break;
       }
       case "group": {
+        destination = "/admin/roles";
         const role = pick(b.role, Object.keys(roles));
         check(role !== "Admin");
         const grants = Object.keys(rights).filter(
@@ -1103,8 +1203,9 @@ router.post("/admin/:op", (r, s) => {
         409,
       );
   });
-  if (r.params.op === "person")
-    for (const [id, v] of sessions) if (v.name === b.name) sessions.delete(id);
+  if (r.params.op === "person") affected = [b.name];
+  for (const [id, v] of sessions)
+    if (affected.includes(v.name)) sessions.delete(id);
   go(s, destination);
 });
 app.use((e, r, s, next) => {

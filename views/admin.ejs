@@ -1,7 +1,8 @@
 <% const manage=mode==="manage", org=mode==="customer", client=mode==="user"; %>
-<div class="section-heading"><div><span class="eyebrow">ADMINISTRATION</span>
+<% if(manage){ %><div class="register <%= directory.selected?'split':'' %>"><section class="listing"><% } %>
+<div class="section-heading"><div>
 <h1><%= manage?L("Användare","Users"):org?tr("Ny kund"):client?tr("Nytt kundkonto"):tr("Nytt internt konto") %></h1>
-<p><%= manage?tr("Rollernas rättigheter kombineras. Personliga undantag har företräde."):org?tr("Skapa organisationen först. Lägg sedan till användare på kundkortet."):client?tr("Kontot får endast åtkomst till den valda kunden."):tr("Intern personal kan arbeta med alla kunder.") %></p></div>
+<p><%= manage?L("Hantera konton, roller och åtkomst.","Manage accounts, roles and access."):org?tr("Skapa organisationen först. Lägg sedan till användare på kundkortet."):client?tr("Kontot får endast åtkomst till den valda kunden."):tr("Intern personal kan arbeta med alla kunder.") %></p></div>
 <div class="line">
 <% if(manage){ %>
 <a class="primary" href="/poc/admin/user"><%= L("+ Ny användare","+ New user") %></a>
@@ -20,7 +21,7 @@
 </div>
 <small><%= tr("Utan angivet prefix används SK följt av siffrorna i kund-ID:t.") %></small>
 <label><%= tr("Kontaktadress") %><input name="email" type="email" maxlength="200" required></label>
-<label><%= tr("Kundansvarig") %><select name="manager"><option value=""><%= tr("Ej tilldelad") %></option><% for(const p of managers){ %><option value="<%= p.name %>"><%= p.name %> · <%= memberships(p).join(" · ") %></option><% } %></select></label>
+<label><%= tr("Kundansvarig") %><input name="manager" data-pick="manager" data-cid=""></label>
 <fieldset class="role-picker"><legend><%= tr("Avtalade tjänster") %></legend><div class="line"><% for(const g of serviceKeys){ %><label><input type="checkbox" name="<%= g %>" value="yes" <%= teams.includes(g)?"checked":"" %>> <%= services[g].name %></label><% } %></div></fieldset>
 <button class="primary"><%= tr("Skapa kund") %></button></form>
 <% }else if(!manage){ %>
@@ -38,23 +39,26 @@
 <button class="primary"><%= tr("Skapa konto") %></button></form>
 <% }else{ %>
 <%- include("directory",directory) %>
-<section class="panel pad"><h2><%= L("Användare ·","Users ·") %> <%= users.length %></h2><p><%= tr("Välj ett konto för att ändra roller och undantag. När du sparar loggas personen ut.") %></p>
-<% for(const u of [directory.selected].filter(Boolean)){ const editable=u.role!=="Admin"&&u.name!==me&&(role==="Admin"||!JSON.parse(u.rules).admin); %>
-<details class="row" open id="person-<%= u.name %>" <%= u.name===saved?"open":"" %>>
-<summary><%= u.name %> · <%= u.selected.map(tr).join(" · ") %> · <%= u.cid?customers.find(c=>c.cid===u.cid).name+" ("+u.cid+")":tr("Intern personal") %> <%= JSON.parse(u.rules).admin?tr("· Administratör"):"" %> <%= u.active?"":tr("· Inaktiv") %></summary>
+</section><% for(const u of [directory.selected].filter(Boolean)){ const editable=u.role!=="Admin"&&u.name!==me&&(role==="Admin"||!JSON.parse(u.rules).admin); %>
+<aside class="inspector" id="person-<%= u.name %>">
+<div class="section-heading"><h2><%= u.display||u.name %></h2><a class="dismiss" href="<%= directory.link({}) %>" aria-label="<%= tr('Avbryt') %>">×</a></div>
+<%- include("personBadge",{u}) %><p><%= [u.display?u.name:"",u.phone].filter(Boolean).join(" · ") %></p>
+<div class="tokens"><%- include("mark",{value:u.cid?tr("Kund"):L("Intern","Staff"),tone:u.cid?"Kund":"SOC"}) %><%- include("mark",{value:u.active?tr("Aktiv"):L("Inaktiv","Inactive"),tone:u.active?"active":"off"}) %></div>
 <% if(u.name===saved){ %><p class="feedback" role="status"><%= tr("Kontot har sparats.") %></p><% } %>
-<%- include("matrix",directory) %>
-<% if(has("scope")){ %><a href="/poc/access?name=<%= encodeURIComponent(u.name) %>"><%= L("Hantera omfattning","Manage scope") %></a><% } %>
-<% for(const h of directory.history){ %><small><%= date(h.at) %> · <%= h.actor %> · <%= h.action %></small><% } %>
+<h3><%= tr("Roller") %></h3><div class="tokens"><% for(const n of u.selected){ %><%- include("mark",{value:tr(n),tone:n}) %><% } %></div>
+<h3><%= L("Grupptillhörighet","Membership") %></h3><div class="tokens"><% for(const t of u.teams){ %><a href="/poc/admin/groups?id=<%= t.id %>&amp;tab=members"><%- include("mark",{value:t.title,tone:"group"+t.id%5}) %></a><% } %><%= u.teams.length?"":"—" %></div>
+<h3><%= L("Kundåtkomst och uppdrag","Customers and assignments") %></h3><p><%= u.scopes.map(x=>x==="*"?tr("Alla kunder"):x).join(", ")||"—" %></p>
+<% if(has("scope")){ %><a href="/poc/access?name=<%= encodeURIComponent(u.name) %>"><%= L("Hantera omfattning","Manage scope") %> ›</a><% } %>
+<details id="effective"><summary><%= L("Effektiva behörigheter","Effective access") %></summary><%- include("matrix",directory) %>
+<% for(const h of directory.history){ %><small><%= date(h.at) %> · <%= h.actor %> · <%= h.action %></small><% } %></details>
 <% if(editable){ %>
 <form method="post" action="/poc/admin/person" class="stack person-form">
 <input type="hidden" name="name" value="<%= u.name %>">
 <%- include("rolePicker",{customerRole:!!u.cid, selected:u.selected}) %>
-<div class="override-grid"><% for(const k of u.cid?roles.Kund:roles.SOC){const override=JSON.parse(u.rules)[k] %>
-<label><%= rights[k] %><select name="<%= k %>"><option value=""><%= tr("Ärv") %></option><option value="yes" <%= override===true?"selected":"" %>><%= tr("Tillåt") %></option><option value="no" <%= override===false?"selected":"" %>><%= tr("Neka") %></option></select></label><% } %></div>
+<details><summary><%= L("Personliga undantag","Individual overrides") %></summary><div class="override-grid"><% for(const k of u.cid?roles.Kund:roles.SOC){const override=JSON.parse(u.rules)[k] %>
+<label><%= rights[k] %><select name="<%= k %>"><option value=""><%= tr("Ärv") %></option><option value="yes" <%= override===true?"selected":"" %>><%= tr("Tillåt") %></option><option value="no" <%= override===false?"selected":"" %>><%= tr("Neka") %></option></select></label><% } %></div></details>
 <% if(!u.cid&&role==="Admin"){ %><label><input type="checkbox" name="admin" value="yes" <%= JSON.parse(u.rules).admin?"checked":"" %>> <%= tr("Administratörsrättigheter") %></label><% } %>
 <label><%= tr("Nytt lösenord (valfritt)") %><input type="password" name="password" minlength="12" autocomplete="new-password"></label>
-<div class="line"><label><input name="active" type="checkbox" value="yes" <%= u.active?"checked":"" %>> <%= tr("Aktiv") %></label><button class="primary"><%= L("Spara användare","Save user") %></button></div></form>
-<% }else{ %><p><%= tr("Kontots behörigheter kan inte ändras med din inloggning.") %></p><% } %></details><% } %></section>
+<div class="saveBar"><label><input name="active" type="checkbox" value="yes" <%= u.active?"checked":"" %>> <%= tr("Aktiv") %></label><button class="primary"><%= L("Spara ändringar","Save changes") %></button><a href="<%= directory.link({}) %>"><%= tr("Avbryt") %></a></div></form>
+<% }else{ %><p><%= tr("Kontots behörigheter kan inte ändras med din inloggning.") %></p><% } %></aside><% } %></div>
 <% } %>
-<script src="/poc/static/roles.js" defer></script>

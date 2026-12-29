@@ -1,4 +1,4 @@
-# Flyttbar testversion 2.0.0
+# Flyttbar testversion 2.0.1
 
 [Starta övningen](../README.md) · [Docker och tillstånd](BUILD_2.md) · [Kontroller](ACCEPTANCE_2.md)
 

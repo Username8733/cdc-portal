@@ -6,7 +6,7 @@
 <section id="manager" class="panel pad stack"><div class="line"><div class="grow"><span class="eyebrow"><%= tr("KUNDANSVARIG · SDM") %></span><h2><%= c.manager||tr("Ej tilldelad") %></h2></div><a class="secondary" href="/poc/services?cid=<%= c.cid %>"><%= tr("Tjänster") %></a><a class="primary" href="/poc/meetings/<%= c.cid %>"><%= tr("Mötesjournal") %></a></div>
 <% if(can("admin")){ %><details><summary><%= tr("Ändra kundansvarig") %></summary>
 <form class="line" action="/poc/manager/<%= c.cid %>" method="post"><input type="hidden" name="revision" value="<%= c.revision %>">
-<select aria-label="<%= tr("Kundansvarig") %>" name="manager"><option value=""><%= tr("Ej tilldelad") %></option><% for(const u of managers){ %><option value="<%= u.name %>" <%= u.name===c.manager?"selected":"" %>><%= u.name %> · <%= memberships(u).join(" · ") %></option><% } %></select>
+<input name="manager" aria-label="<%= tr("Kundansvarig") %>" data-pick="manager" data-cid="<%= c.cid %>" value="<%= c.manager %>">
 <button class="secondary"><%= tr("Spara kundansvar") %></button></form><small><%= tr("Öppna förfrågningar och åtkomst till interna mötesanteckningar följer med vid bytet.") %></small></details><% } %></section>
 <section class="panel pad stack"><h2><%= tr("Avtalade tjänster") %></h2>
 <div class="line"><% for(const g of serviceKeys){ if(c.services.split(",").includes(g)){ %><span class="service <%= g %>"><%= services[g].name %> · <%= tr(services[g].title) %></span><% }} if(!c.services){ %><p><%= tr("Inga tjänster angivna") %></p><% } %></div>

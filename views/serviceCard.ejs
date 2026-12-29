@@ -1,0 +1,4 @@
+<section class="panel pad"><h2><%= L("Tjänstehälsa","Service health") %></h2>
+<% if(serviceTools.length){ %><small><%= L("Registrerad verktygsstatus","Recorded tool status") %></small>
+<% for(const [name,items] of Object.entries(Object.groupBy(serviceTools,x=>x.status||"Unknown"))){ %><div class="memberLine"><%- include("mark",{value:L(({Active:"Aktiv",Testing:"Test",Offline:"Frånkopplad",Unknown:"Okänd"})[name]||name,name),tone:name==="Active"?"active":name==="Offline"?"Critical":"High"}) %><b><%= items.length %></b></div><% }}else{ %><p><%= L("Ingen publicerad status i urvalet.","No published status in scope.") %></p><% } %>
+<% if(can("read")){ %><a href="/poc/services"><%= tr("Tjänster") %> ›</a><% } %></section>

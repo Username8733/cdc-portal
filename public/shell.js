@@ -70,25 +70,3 @@ document.querySelector(".themeSwitch").onclick = async function () {
     this.disabled = false;
   }
 };
-{
-  const section = document.querySelector("#audience");
-  if (section) {
-    const choices = [...section.querySelectorAll("input[name=cid]")];
-    function update() {
-      const term = section
-          .querySelector("input[type=search]")
-          .value.toLowerCase(),
-        all = section.querySelector("input[name=global]")?.checked;
-      for (const c of choices) {
-        c.parentElement.hidden = !c.parentElement.textContent
-          .toLowerCase()
-          .includes(term);
-        c.disabled = !!all;
-      }
-      section.querySelector("output").value =
-        choices.filter((c) => all || c.checked).length + " / " + choices.length;
-    }
-    section.addEventListener("input", update);
-    update();
-  }
-}

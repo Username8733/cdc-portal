@@ -6,14 +6,11 @@ const removed = new Set();
 let items = [],
   timer,
   version = 0,
-  contacts = 0,
   pending = false,
-  loading = false,
-  previewError = false,
-  directoryError = false;
+  previewError = false;
 function status() {
-  error.hidden = !(previewError || directoryError);
-  send.disabled = pending || loading || !error.hidden;
+  error.hidden = !previewError;
+  send.disabled = pending || !error.hidden;
 }
 function draw() {
   list.replaceChildren();
@@ -82,50 +79,10 @@ function refresh() {
     }
   }, 180);
 }
-async function loadPeople() {
-  const id = ++contacts;
-  if (!form.elements.cid) return;
-  loading = true;
-  directoryError = false;
-  status();
-  try {
-    const res = await fetch(
-      "/poc/new/people?cid=" + encodeURIComponent(form.elements.cid.value),
-    );
-    if (!res.ok) throw Error();
-    const people = await res.json();
-    if (id !== contacts) return;
-    for (const box of form.querySelectorAll("[data-people]")) {
-      const selected = new Set(
-        [...box.querySelectorAll("input:checked")].map((x) => x.value),
-      );
-      box.replaceChildren();
-      for (const u of people) {
-        const label = document.createElement("label"),
-          input = document.createElement("input");
-        input.type = "checkbox";
-        input.name = box.dataset.people;
-        input.value = u.name;
-        input.checked = selected.has(u.name);
-        label.append(input, u.display ? u.display + " · " + u.name : u.name);
-        box.append(label);
-      }
-    }
-  } catch {
-    if (id === contacts) directoryError = true;
-  } finally {
-    if (id === contacts) {
-      loading = false;
-      status();
-    }
-  }
-}
-form.elements.cid?.addEventListener("change", loadPeople);
 for (const key of ["title", "description", "manual"])
   form.elements[key].addEventListener("input", refresh);
 error.querySelector("button").addEventListener("click", () => {
   refresh();
-  loadPeople();
 });
 form.addEventListener("submit", (e) => {
   if (send.disabled) e.preventDefault();
